@@ -6,8 +6,6 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import Button from "../atoms/button";
-import Image from "next/image";
-// import lightLogo from "/assets/logo-light.svg";
 
 export default function Header() {
   const pathname = usePathname();
