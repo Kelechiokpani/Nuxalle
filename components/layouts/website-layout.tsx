@@ -4,7 +4,7 @@ import Footer from "../organisms/footer";
 
 export function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="h-screen overflow-auto">
+    <main className="">
       <Header />
       {children}
       <Footer />
