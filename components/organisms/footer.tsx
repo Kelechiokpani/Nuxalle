@@ -72,7 +72,7 @@ export default function Footer() {
   ];
   return (
     <div className="bg-dark">
-      <div className="container mx-auto">
+      <div className="container">
         <div className="space-y-10 py-10">
           <div className="flex justify-between items-center">
             <div className="space-y-2">
