@@ -1,5 +1,6 @@
 import React from "react";
 import { SiteLayout } from "./website-layout";
+import LetsChat from "../molecules/lets-chat";
 
 export default function PageLayout({
   children,
@@ -29,11 +30,7 @@ export default function PageLayout({
 
       {chat ? (
         <div className="bg-dark py-16">
-          <div className="container mx-auto bg-primary rounded-xl">
-            <h1 className="text-white text-4xl text-center">
-              lets chat component
-            </h1>
-          </div>
+          <LetsChat />
         </div>
       ) : null}
     </SiteLayout>
