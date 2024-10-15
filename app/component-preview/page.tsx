@@ -1,4 +1,6 @@
 import PageLayout from "@/components/layouts/page-layout";
+import LetsChat from "@/components/molecules/lets-chat";
+import Team from "@/components/molecules/team";
 import React from "react";
 
 export default function Page() {
@@ -9,7 +11,10 @@ export default function Page() {
       }}
       chat={false}
     >
-      <div className="p-20">Component preview contents here</div>
+      <div className="p-20">
+        <LetsChat />
+        <Team />
+      </div>
     </PageLayout>
   );
 }
