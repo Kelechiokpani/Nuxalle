@@ -79,7 +79,7 @@ export default function Team() {
     },
   ];
   return (
-    <div className="container">
+    <div className="">
       {/* Heading */}
       <div className="flex items-center justify-center mt-5 mb-2">
         <div className="h-[2px] w-8 bg-black"></div>
@@ -91,7 +91,7 @@ export default function Team() {
       </h3>
 
       {/* Team  */}
-      <section className="gap-4 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:container ">
+      <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container ">
         {teamMembers.map(
           ({
             id,
@@ -104,31 +104,34 @@ export default function Team() {
             mail,
             mailAddress,
           }) => (
-            <div
-              key={id}
-              className="flex flex-col items-center shadow-xl rounded-md p-4 "
-            >
+            <div key={id} className=" flex flex-col items-center ">
               <Image
                 src={image}
                 alt=""
-                className="rounded-full border-[5px] border-primary w-24 h-24"
+                width={150}
+                height={150}
+                className="rounded-full border-[5px] border-primary -mb-16"
               />
-              <p className="text-[#B0B0B0] text-xs mt-3">{role}</p>
-              <p className="font-bold mb-3 text-lg">{fullName}</p>
-              <p className="text-center text-sm">{bio}</p>
+              <div className="flex flex-col flex-grow gap-8 items-center shadow-[0_2px_4px_0_#00000040] rounded-b-lg rounded-t-[20px] p-6 pt-20">
+                <div>
+                  <h2 className="text-[#B0B0B0] text-sm text-center">{role}</h2>
+                  <h1 className="font-bold text-xl text-center">{fullName}</h1>
+                </div>
+                <p className="text-center text-sm">{bio}</p>
 
-              <div className="flex gap-2 my-3">
-                <a href={link} target="_blank" rel="noopener noreferrer">
-                  {" "}
-                  <Image src={linkedIn} alt="" width={30} />
-                </a>
-                <a
-                  href={`mailto:${mailAddress}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Image src={mail} alt="Email" width={30} />
-                </a>
+                <div className="flex gap-2">
+                  <a href={link} target="_blank" rel="noopener noreferrer">
+                    {" "}
+                    <Image src={linkedIn} alt="" width={30} />
+                  </a>
+                  <a
+                    href={`mailto:${mailAddress}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Image src={mail} alt="Email" width={30} />
+                  </a>
+                </div>
               </div>
             </div>
           )

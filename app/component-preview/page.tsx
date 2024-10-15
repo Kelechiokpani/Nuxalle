@@ -11,7 +11,7 @@ export default function Page() {
       }}
       chat={false}
     >
-      <div className="p-20">
+      <div className="py-20 container">
         <LetsChat />
         <Team />
       </div>
