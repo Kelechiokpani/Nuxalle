@@ -38,7 +38,7 @@ export default function Header() {
   ];
   return (
     <div className="bg-dark py-5 sticky top-0">
-      <div className="container mx-auto text-white flex justify-between">
+      <div className="container text-white flex justify-between">
         <Logo />
 
         <ul className="flex items-center">
