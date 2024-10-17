@@ -8,8 +8,12 @@ import Okpani from "../../public/assets/Emmanuel Okpani.png";
 import Alex from "../../public/assets/Alex Okoji.png";
 import Emmanuel from "../../public/assets/Emmalex Sampson.png";
 import Williams from "../../public/assets/Williams Cherechi 1.png";
+import { HeadingComponent } from "./HeadingComponent";
 
 export default function Team() {
+  const title = "The Team";
+  const subtitle = "Creative People Fueled With Passion";
+  
   const teamMembers = [
     {
       id: 1,
@@ -81,14 +85,7 @@ export default function Team() {
   return (
     <div className="">
       {/* Heading */}
-      <div className="flex items-center justify-center mt-5 mb-2">
-        <div className="h-[2px] w-8 bg-black"></div>
-        <p className="font-medium text-xs px-1 text-primary">The Team</p>
-        <div className="h-[2px] w-8 bg-black"></div>
-      </div>
-      <h3 className="font-bold text-2xl text-center">
-        Creative People Fueled With Passion
-      </h3>
+      <HeadingComponent title={title} subtitle={subtitle} />
 
       {/* Team  */}
       <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container ">
