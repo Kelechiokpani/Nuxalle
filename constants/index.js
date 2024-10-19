@@ -93,3 +93,48 @@ export const contentBlocks = [
         imageAlt: "Businesses Image",
     },
 ];
+
+export const productTabs = [
+    {value: "All", label: "All"},
+    {value: "In Progress", label: "In Progress"},
+    {value: "Completed", label: "Completed"},
+]
+
+export const productData = [
+    {
+        id: "1",
+        title: "SickFashion",
+        description:
+            "The easiest way to shop as a physically impaired individual",
+        avatar: "/assets/images/product/avatar-01.png",
+        productCover: "/assets/images/product/product-01.png",
+        // status: "inprogress",
+    },
+    {
+        id: "2",
+        title: "SickFashion",
+        description:
+            "The easiest way to shop as a physically impaired individual",
+        avatar: "/assets/images/product/avatar-01.png",
+        productCover: "/assets/images/product/product-02.png",
+        // status: "inprogress",
+    },
+    {
+        id: "3",
+        title: "SickFashion",
+        description:
+            "The easiest way to shop as a physically impaired individual",
+        avatar: "/assets/images/product/avatar-01.png",
+        productCover: "/assets/images/product/product-01.png",
+        // status: "inprogress",
+    },
+    {
+        id: "4",
+        title: "SickFashion",
+        description:
+            "The easiest way to shop as a physically impaired individual",
+        avatar: "/assets/images/product/avatar-01.png",
+        productCover: "/assets/images/product/product-02.png",
+        // status: "inprogress",
+    },
+];

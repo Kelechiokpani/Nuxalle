@@ -37,7 +37,7 @@ export default function Header() {
     },
   ];
   return (
-    <div className="bg-dark py-5 sticky top-0">
+    <div className="bg-dark py-5 sticky top-0 z-50">
       <div className="container text-white flex justify-between">
         <Logo />
 
