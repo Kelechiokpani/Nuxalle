@@ -71,7 +71,7 @@ export default function Page() {
     <PageLayout
         header={{
         title: "Services",  
-        sub_title: "We are helping real people build brands and businesses that matter" // Custom subtitle
+        sub_title: "We are helping real people build brands and businesses that matter"
       }}
     >
         <div className='pt-20'>
