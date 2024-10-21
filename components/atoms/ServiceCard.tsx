@@ -1,7 +1,8 @@
-import Image from "next/image";
+import Image, { StaticImageData } from 'next/image';
+
 
 interface Props {
-    icon: string;
+    icon: string | StaticImageData
     title: string;
     description: string;
 }

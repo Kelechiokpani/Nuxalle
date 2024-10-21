@@ -10,7 +10,7 @@ import Emmanuel from "../../public/assets/Emmalex Sampson.png";
 import Williams from "../../public/assets/Williams Cherechi 1.png";
 import { HeadingComponent } from "./HeadingComponent";
 
-export default function Team() {
+const TeamMate =()=> {
   const title = "The Team";
   const subtitle = "Creative People Fueled With Passion";
   
@@ -40,9 +40,9 @@ export default function Team() {
     {
       id: 3,
       image: Okpani,
-      role: "Front-End Developer",
+      role: "Full-stack Developer",
       fullName: "Emmanuel Okpani",
-      bio: "Our code wizard, Emmanuel.  Turns ideas into seamless digital experiences with his front-end expertise.",
+      bio:"Emmanuel specializes in transforming ideas into seamless digital solutions. With experience in both front-end and back-end development.",
       linkedIn: linkedin,
       link: "https://google.com/",
       mail: mail,
@@ -137,3 +137,5 @@ export default function Team() {
     </div>
   );
 }
+
+export default TeamMate
