@@ -3,9 +3,11 @@ import React from "react";
 export const HeadingComponent = ({
   title,
   subtitle,
+  textSize,
 }: {
   title: string;
   subtitle: string;
+  textSize: string;
 }) => {
   return (
     <>
@@ -14,7 +16,9 @@ export const HeadingComponent = ({
         <p className="font-medium text-xs px-1 text-primary">{title}</p>
         <div className="h-[2px] w-8 bg-black"></div>
       </div>
-      <h3 className="font-bold text-2xl text-center">{subtitle}</h3>
+      <h3 className={`font-bold ${textSize} text-center`}>{subtitle}</h3>
+
+
     </>
   );
 };

@@ -13,7 +13,8 @@ import { HeadingComponent } from "./HeadingComponent";
 export default function Team() {
   const title = "The Team";
   const subtitle = "Creative People Fueled With Passion";
-  
+  const textSize = "text-2xl";
+
   const teamMembers = [
     {
       id: 1,
@@ -85,7 +86,7 @@ export default function Team() {
   return (
     <div className="">
       {/* Heading */}
-      <HeadingComponent title={title} subtitle={subtitle} />
+      <HeadingComponent title={title} subtitle={subtitle} textSize={textSize} />
 
       {/* Team  */}
       <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container ">
