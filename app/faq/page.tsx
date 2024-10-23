@@ -60,7 +60,7 @@ export default function Page() {
 
         {/* FAQ Section */}
 
-        <div>
+        <div className="max-w-[900px] mx-auto">
           {faqData.map((data, index) => (
             <div
               key={index}
