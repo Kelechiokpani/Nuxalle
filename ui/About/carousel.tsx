@@ -1,13 +1,10 @@
 "use client"
 import Image from "next/image";
 import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
 import "swiper/css";
 import 'swiper/css/pagination';
-// import { Scrollbar } from 'swiper/modules';
-
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-expect-error
-import { Scrollbar, Swiper as SwiperType } from 'swiper/modules';
+import { Scrollbar } from 'swiper/modules';
 import {useRef} from "react";
 import forward from "../../public/assets/about/ion_arrow-forward-outline.png"
 import backward from "../../public/assets/about/ion_arrow-forward-outline2.png"
@@ -59,20 +56,19 @@ const slidesData: Slide[] = [
 
 
 const Carousel =()=> {
-
-    const swiperRef = useRef<never | SwiperType | null>(null);
+    const swiperRef = useRef<SwiperType | null>(null);
 
     const handleNext = () => {
         if (swiperRef.current) {
-            swiperRef.current.swiper.slideNext();
-            // swiperRef.current.slideNext();
+            // swiperRef.current.swiper.slideNext();
+            swiperRef.current.slideNext();
         }
     };
 
     const handlePrev = () => {
         if (swiperRef.current) {
-            swiperRef.current.swiper.slidePrev();
-            // swiperRef.current.slidePrev();
+            // swiperRef.current.swiper.slidePrev();
+            swiperRef.current.slidePrev();
         }
     };
 
@@ -80,7 +76,10 @@ const Carousel =()=> {
     return (
         <div className="p-4 lg:m-8">
             <Swiper
-                ref={swiperRef}
+                // ref={swiperRef}
+                onSwiper={(swiper) => {
+                    swiperRef.current = swiper;
+                }}
                 scrollbar={{
                     hide: true,
                 }}

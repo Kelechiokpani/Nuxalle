@@ -6,11 +6,7 @@ import H4 from "../../public/assets/about/H4.png"
 
 
 
-interface CardData {
-    title?: string;
-    frontImage: string | StaticImageData;
-    backImage: string | StaticImageData;
-}
+
 
 
 const Section1 = () =>{
