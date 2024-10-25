@@ -46,16 +46,15 @@ export default function Header() {
                   </Link>
                 </li>
             ))}
+            <div className="hidden  lg:flex">
+              <Button label="Book a call"/>
+            </div>
           </ul>
 
           {/* Mobile/Tablet Menu Toggle Button */}
           <div className="lg:hidden">
-            <button onClick={toggleMenu} aria-label="Toggle menu">
-              {/*{isOpen ? (*/}
-              {/*    <AiOutlineClose className="w-8 h-8 text-white" />*/}
-              {/*) : (*/}
-              {/*    <AiOutlineMenu className="w-8 h-8 text-white" />*/}
-              {/*)}*/}
+          <button onClick={toggleMenu} aria-label="Toggle menu">
+
               {isOpen ? (
                   <AiOutlineClose className="w-8 h-8 text-white transition-transform duration-300 transform rotate-180" />
               ) : (
@@ -64,15 +63,9 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Mobile/Tablet Navigation for screens md and smaller */}
-          {/*<div*/}
-          {/*    className={cn(*/}
-          {/*        "absolute top-20 left-0 w-full bg-dark text-white flex flex-col items-center py-8 space-y-6 lg:hidden transition-transform duration-500 ease-in-out transform",*/}
-          {/*        isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"*/}
-          {/*    )}*/}
-          {/*>*/}
+
           {isOpen && (
-              <ul style={{background:"rgba(93,172,252,0.43)"}}
+              <ul style={{background: "rgba(93,172,252,0.43)"}}
                   className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform">
 
                 {navlinks.map((nav, index) => (
@@ -89,13 +82,16 @@ export default function Header() {
                       </Link>
                     </li>
                 ))}
+                <div className="flex">
+                  <Button label="Book a call"/>
+                </div>
               </ul>
           )}
-          </div>
-          {/* CTA Button for larger screens */}
-          <div className="hidden lg:block">
-            <Button label="Book a call" />
-          </div>
+        </div>
+        {/* CTA Button for larger screens */}
+        {/*<div className="hidden  lg:flex">*/}
+        {/*    <Button label="Book a call" />*/}
+        {/*  </div>*/}
         {/*</div>*/}
       </div>
   );
