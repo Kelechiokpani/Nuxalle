@@ -14,3 +14,30 @@
   }
 }
 
+.container { @apply xl:max-w-[1360px] mx-auto px-4 lg:px-16}
+.tab {
+  @apply flex flex-1 items-center gap-3 bg-white border border-[#E9EEF3] rounded-[62px] h-[53px] p-1 max-w-[495px] m-auto !important;
+}
+
+.tabsTrigger {
+  @apply flex flex-1 items-center gap-3 text-base text-[#A0A0A0] font-normal !important;
+}
+
+.tabsTrigger[data-state='active'] {
+  @apply bg-[#DEE5ED] text-dark font-bold rounded-[13px] border border-[#F8FAFB] shadow-[inset_0px_-1px_4px_rgba(0,0,0,0.07)] !important;
+}
+
+@layer components {
+
+    .form-label {
+        @apply text-base font-normal text-[#8d8d8d] !important;
+    }
+
+    .form-input {
+        @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+    }
+
+    .form-textarea {
+       @apply px-0 mt-3 py-0 min-h-[20px] placeholder:text-[#8D8D8D] text-base rounded-none shadow-none border-[#8D8D8D] text-[#8D8D8D] outline-none focus-visible:ring-0 dark:focus-visible:ring-0 resize-none !important;
+    }
+}

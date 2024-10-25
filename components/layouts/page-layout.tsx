@@ -19,7 +19,7 @@ export default function PageLayout({
 }) {
   return (
     <SiteLayout>
-      <div className="h-[350px] bg-dark flex flex-col justify-end pb-20">
+      <div className="h-[350px] bg-dark flex flex-col justify-end pb-20 bg-[url('/assets/global-bg.png')] bg-cover">
         <div className="container flex flex-col gap-4 items-center">
           <h1 className="text-white text-6xl font-bold text-center flex lg:gap-4">
             {header.title}  <Image src={vector} alt="vector" className="mb-9"/>

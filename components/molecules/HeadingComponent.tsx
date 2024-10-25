@@ -1,20 +1,29 @@
+import { cn } from "@/lib/utils";
 import React from "react";
 
 export const HeadingComponent = ({
   title,
   subtitle,
+  textSize = "text-2xl",
+  textColor,
+  dashColor,
 }: {
   title: string;
   subtitle: string;
+  textSize?: string;
+  textColor?: string;
+  dashColor?:string;
 }) => {
   return (
-    <div style={{marginBottom:"8rem", marginTop:"5rem"}} className="m-8">
+    <>
       <div className="flex items-center justify-center mt-5 mb-2">
-        <div className="h-[2px] w-8 bg-black mt-1"></div>
-        <p className="font-medium text-md px-2 text-primary">{title}</p>
-        <div className="h-[2px] w-8 bg-black mt-1"></div>
+        <div className={cn("h-[2px] w-8 bg-black", dashColor)}></div>
+        <p className="font-medium text-xs px-1 text-primary">{title}</p>
+        <div className={cn("h-[2px] w-8 bg-black", dashColor)}></div>
       </div>
-      <h3 className="font-bold text-3xl text-center">{subtitle}</h3>
-    </div>
+      <h3 className={cn(`font-bold ${textSize} text-center`, textColor)}>
+        {subtitle}
+      </h3>
+    </>
   );
 };
