@@ -1,8 +1,9 @@
-import Image from "next/image";
+
 import Button from "@/components/atoms/button";
+import Image, { StaticImageData } from 'next/image';
 
 interface Props {
-    icon: string;
+    icon: string | StaticImageData
     title: string;
     description: string;
     buttonLabel?: string;
