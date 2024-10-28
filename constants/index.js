@@ -1,4 +1,27 @@
 export const serviceLayerData = {
+    productCategory: [
+        {
+            id: 1,
+            icon: "/assets/icons/service/service-cat-01.svg",
+            title: "Digital Products",
+            description:
+                "We specialize in creating innovative digital products that solve real-world problems. Our team leverages cutting-edge technology and design principles to develop solutions that meet the unique needs of our clients. From conceptualization to deployment, we ensure that every product we build is of great quality and delivers exceptional value.",
+        },
+        {
+            id: 2,
+            icon: "/assets/icons/service/service-cat-02.svg",
+            title: "IT Consulting",
+            description:
+                "Our IT consulting services are designed to empower businesses with the strategies and tools they need to thrive in a digital world. We offer expert guidance on technology adoption, digital transformation, and IT infrastructure optimization. By reviewing your specific challenges and goals, we provide tailored solutions that enhance efficiency, productivity, and ROI.",
+        },
+        {
+            id: 3,
+            icon: "/assets/icons/service/service-cat-03.svg",
+            title: "Digital Services",
+            description:
+                "Our digital services are crafted to elevate your brand and maximize your online presence digital transformation efforts. We provide a comprehensive range of services like digital marketing, experience and interface design, and data analytics. Our approach is results-driven, ensuring that every campaign and project we undertake delivers measurable outcomes and drives business growth.",
+        },
+    ],
     digitalProducts: [
         {
             id: 1,
