@@ -71,6 +71,11 @@
         @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
     }
     
+
+    .form-input {
+        @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+    }
+
     .form-textarea {
        @apply px-0 mt-3 py-0 min-h-[20px] placeholder:text-[#8D8D8D] text-base rounded-none shadow-none border-[#8D8D8D] text-[#8D8D8D] outline-none focus-visible:ring-0 dark:focus-visible:ring-0 resize-none !important;
     }

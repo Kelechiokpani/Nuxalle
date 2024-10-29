@@ -161,3 +161,24 @@ export const productData = [
         // status: "inprogress",
     },
 ];
+
+//homepage nucord images
+export const rectangleShapes = [
+    { src: "/assets/images/home/rectangle-01.png", className: "absolute top-[0px] -left-[45px]", width: 460, height: 150 },
+    { src: "/assets/images/home/rectangle-02.png", className: "absolute -top-[32px] -left-[105px] -rotate-[4deg]", width: 460, height: 150 },
+    { src: "/assets/images/home/rectangle-03.png", className: "absolute top-[0px] -right-[45px]", width: 460, height: 150 },
+    { src: "/assets/images/home/rectangle-04.png", className: "absolute -top-[82px] -right-[136px] rotate-[5deg]", width: 460, height: 150 }
+];
+
+export const avatarImages = [
+    { src: "/assets/images/home/person-01.png", className: "top-[33px] left-[340px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-02.png", className: "top-[160px] left-[276px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-03.png", className: "top-[213px] left-[153px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-04.png", className: "top-[276px] left-[285px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-05.png", className: "top-[380px] left-[130px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-06.png", className: "top-[33px] right-[306px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-07.png", className: "top-[166px] right-[264px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-08.png", className: "top-[167px] right-[58px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-04.png", className: "top-[286px] right-[280px]", width: 40, height: 40 },
+    { src: "/assets/images/home/person-09.png", className: "top-[350px] right-[120px]", width: 40, height: 40 }
+];

@@ -3,7 +3,7 @@ import Button from "@/components/atoms/button";
 import Image from "next/image";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import ServiceCard from "@/components/atoms/ServiceCard";
-import { serviceLayerData } from "@/constants";
+import { serviceLayerData, rectangleShapes, avatarImages } from "@/constants";
 
 export default function Home() {
   return (
@@ -135,7 +135,7 @@ export default function Home() {
                     
                     <div className="pt-10">
                         <HeadingComponent
-                            title="Our Products"
+                            title="OUR PRODUCTS"
                             subtitle="Nuxalle Brings you the Best Digital Products"
                             textSize="text-3xl"
                             dashColor="bg-white"
@@ -152,108 +152,28 @@ export default function Home() {
                             </div>
                             
                             <div className="">
-                                <Image 
-                                    src="/assets/images/home/rectangle-01.png"
-                                    alt=""
-                                    width={460}
-                                    height={150}
-                                    className="absolute top-[0px] -left-[45px]"
-                                />
-                                <Image 
-                                    src="/assets/images/home/rectangle-02.png"
-                                    alt=""
-                                    width={460}
-                                    height={150}
-                                    className="absolute -top-[32px] -left-[105px] -rotate-[4deg]"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-01.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[33px] left-[340px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-02.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[160px] left-[276px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-03.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[213px] left-[153px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-04.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[276px] left-[285px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-05.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[380px] left-[130px]"
-                                />
+                               {rectangleShapes.map((shape, index) => (
+                                    <Image
+                                        key={index}
+                                        src={shape.src}
+                                        alt=""
+                                        width={shape.width}
+                                        height={shape.height}
+                                        className={shape.className}
+                                    />
+                                ))}
                                 
-                                <Image 
-                                    src="/assets/images/home/rectangle-03.png"
-                                    alt=""
-                                    width={460}
-                                    height={150}
-                                    className="absolute top-[0px] -right-[45px]"
-                                />
-                                <Image 
-                                    src="/assets/images/home/rectangle-04.png"
-                                    alt=""
-                                    width={460}
-                                    height={150}
-                                    className="absolute -top-[82px] -right-[136px] rotate-[5deg]"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-06.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[33px] right-[306px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-07.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[166px] right-[264px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-08.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[167px] right-[58px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-04.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[286px] right-[280px] rounded-full"
-                                />
-                                <Image 
-                                    src="/assets/images/home/person-09.png"
-                                    alt=""
-                                    width={40}
-                                    height={40}
-                                    className="absolute top-[350px] right-[120px]"
-                                />
-                            </div>
-                            
-                           
+                                 {avatarImages.map((avatar, index) => (
+                                    <Image
+                                        key={index}
+                                        src={avatar.src}
+                                        alt=""
+                                        width={avatar.width}
+                                        height={avatar.height}
+                                        className={`absolute rounded-full ${avatar.className}`}
+                                    />
+                                 ))}
+                            </div>  
                         </div>
                     </div>
                 </div> 
@@ -318,7 +238,7 @@ export default function Home() {
                 <div className="container">
                 
                     <HeadingComponent
-                        title="How We Work"
+                        title="HOW WE WORK"
                         subtitle="Our Process Workflow"
                         textSize="text-3xl"
                         dashColor="bg-white"
@@ -399,7 +319,7 @@ export default function Home() {
                     
                     <div className="pt-16 pb-16">
                         <HeadingComponent
-                            title="Testimonals"
+                            title="TESTIMONALS"
                             subtitle="What People Say About Us"
                             textSize="text-3xl"
                             dashColor="bg-white"
