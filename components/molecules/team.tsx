@@ -139,4 +139,4 @@ const TeamMate =()=> {
   );
 }
 
-export default TeamMate
+export default TeamMate;
