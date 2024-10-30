@@ -7,14 +7,7 @@ import { icons } from "@/public/assets/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -74,7 +67,7 @@ export default function Page() {
       <section className="py-28 px-6">
         <div className="container">
           <div className="relative flex flex-col md:flex-row bg-white rounded-[10px] shadow-[0px_0px_60px_30px_rgba(0,0,0,0.031)]">
-            <div className="relative bg-dark flex flex-col text-white w-[46%] rounded-[10px] py-8 m-2 px-12 after:absolute after:w-[138px] after:h-[138px] after:rounded-full after:bg-[#484848]/50 after:bottom-20 after:right-16">
+            <div className="relative bg-dark flex flex-col text-white w-full lg:w-[46%] rounded-[10px] py-8 m-2 px-12 after:absolute after:w-[138px] after:h-[138px] after:rounded-full after:bg-[#484848]/50 after:bottom-20 after:right-16">
               <div className="pb-10 pt-4 mb-10">
                 <h2 className="font-bold text-[25px] leading-9 capitalize">
                   contact information
@@ -129,7 +122,7 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="flex-1 pt-12 px-10 relative bg-[url('/assets/letter_send.png')] bg-no-repeat bg-auto bg-bottom">
+            <div className="w-full lg:flex-1 pt-12 px-10 relative bg-[url('/assets/letter_send.png')] bg-no-repeat bg-auto bg-bottom">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                   <div className="flex gap-6 mb-10">

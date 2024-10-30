@@ -163,7 +163,7 @@ export default function Home() {
                                     />
                                 ))}
                                 
-                                 {avatarImages.map((avatar, index) => (
+                                {avatarImages.map((avatar, index) => (
                                     <Image
                                         key={index}
                                         src={avatar.src}
@@ -172,7 +172,7 @@ export default function Home() {
                                         height={avatar.height}
                                         className={`absolute rounded-full ${avatar.className}`}
                                     />
-                                 ))}
+                                ))}
                             </div>  
                         </div>
                     </div>
@@ -236,7 +236,6 @@ export default function Home() {
             
             <section className="bg-dark text-white pt-10">
                 <div className="container">
-                
                     <HeadingComponent
                         title="HOW WE WORK"
                         subtitle="Our Process Workflow"
@@ -301,7 +300,6 @@ export default function Home() {
                                             </div>
                                         </div>
                                     </div>
-                            
                                 </div>
                             </div>
                         
