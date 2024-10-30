@@ -1,5 +1,4 @@
 import Button from "@/components/atoms/button";
-import Image from "next/image";
 import React from "react";
 import { HeadingComponent } from "../HeadingComponent";
 

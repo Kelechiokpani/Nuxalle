@@ -3,7 +3,7 @@ import Button from "@/components/atoms/button";
 import Image from "next/image";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import ServiceCard from "@/components/atoms/ServiceCard";
-import { serviceLayerData, rectangleShapes, avatarImages } from "@/constants";
+import { serviceLayerData } from "@/constants";
 import LetsChat from "@/components/molecules/lets-chat";
 import HeroSession from "@/components/molecules/home/hero-session";
 import OurProducts from "@/components/molecules/home/our-products";
