@@ -27,10 +27,10 @@ const Section2 = () => {
     const subtitle = "How We Started Doing What We Love";
 
     return (
-        <div className="flex justify-center items-center" style={{background:"#1A1A1A", color:"#fff", fontSize:"16px"}}>
-            <div>
-                <HeadingComponent title={title} subtitle={subtitle}  />
-                <Image_Text  content={content} imagePosition="right" />
+        <div className="flex justify-center items-center " style={{background:"#1A1A1A", color:"#fff", fontSize:"16px"}}>
+        <div className="container">
+                <HeadingComponent title={title} subtitle={subtitle} dashColor="bg-white" />
+                <Image_Text content={content} imagePosition="right" />
             </div>
         </div>
     );

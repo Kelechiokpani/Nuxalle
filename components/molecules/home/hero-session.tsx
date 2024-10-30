@@ -1,0 +1,83 @@
+import Button from "@/components/atoms/button";
+import { icons } from "@/public/assets/icons";
+import Image from "next/image";
+import React from "react";
+
+function HeroSession() {
+  return (
+    <div className="bg-dark pb-40 pt-20">
+      <section className="container">
+        <div className="flex flex-col md:flex-row gap-12 items-center w-full">
+          <div className="w-1/2">
+            <div className="text-white">
+              <h2 className="relative ml-[45px] mb-4 text-sm font-[500] text-primary before:absolute before:bg-white before:left-[-45px] before:top-1/2 before:transform before:-translate-y-1/2 before:w-[38px] before:h-0.5 before:mr-8 ">
+                Welcome to Nuxelle
+              </h2>
+              <h1 className="text-6xl leading-[72px] mb-6 font-bold capitalize">
+                We provide{" "}
+                <span className="text-primary">digital solution </span> for{" "}
+                <span className="text-primary relative after:absolute after:bg-primary after:h-[55px] after:w-2 after:left-full after:top-[59%] after:-translate-y-1/2">
+                  Business
+                </span>
+              </h1>
+              <p className="font-normal text-base text-[#B0B0B0] mb-10">
+                We are a digital transformation company with a globally
+                distributed team, working collaboratively with clients
+                worldwide. As dedicated experts, we are passionate about
+                creating user-friendly products that address real challenges.
+                Our commitment to excellence guarantees that our services remain
+                of the highest quality
+              </p>
+              <Button label="Contact Us" />
+            </div>
+          </div>
+
+          <div className="w-1/2">
+            <div className="relative flex justify-center ">
+              <div className="w-full max-w-[474px] h-[659px] object-cover relative before:absolute before:border-2 before:border-primary before:h-full before:w-full before:rounded-[23px] before:-right-[35px] before:top-[24px]">
+                <Image
+                  src="/assets/images/home/img-01.png"
+                  alt="home hero"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="flex items-center gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute top-[80px] -left-[32px]">
+                {icons.bulb}
+
+                <div className="flex-1">
+                  <h2 className="font-[500] text-base text-dark">
+                    At Nuxalle, We Reimages <br /> What is Possible{" "}
+                  </h2>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute bottom-[30px] -left-[55px]">
+                {icons.flash}
+
+                <div className="flex-1">
+                  <h2 className="font-[500] text-base text-dark">
+                    We always deliver{" "}
+                    <span className="block">Faster than Expected</span>{" "}
+                  </h2>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute top-[271px] -right-[38px]">
+                {icons.cube}
+                <div className="flex-1">
+                  <h2 className="font-[500] text-base text-dark">
+                    We Think Like there is no <span className="block">Box</span>{" "}
+                  </h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default HeroSession;

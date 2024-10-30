@@ -32,6 +32,10 @@
   @apply relative bg-[#F5F5F5] overflow-hidden;
 }
 
+.ReactCollapse--collapse {
+  transition: height 300ms;
+}
+
 .bg-custom-gradient::before,
 .bg-custom-gradient::after {
   content: "";
