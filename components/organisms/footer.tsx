@@ -48,11 +48,11 @@ export default function Footer() {
       links: [
         {
           label: "terms & condition ",
-          path: "/",
+          path: "/privacy-policy",
         },
         {
           label: "Privacy policy",
-          path: "/",
+          path: "/privacy-policy",
         },
       ],
     },
