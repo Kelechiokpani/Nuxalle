@@ -12,33 +12,32 @@ interface Props {
 const ProductCard = ({title, description, avatar, productCover}: Props) => {
     return (
         <div className="">
-            <div className="flex w-full flex-col justify-start bg-[#EDEDED] px-16 py-9 rounded-[30px] mb-10">
+            <div className="w-full flex flex-col justify-start bg-[#EDEDED] px-6 xl:px-16 py-9 rounded-[30px] mb-4 lg:mb-10">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="h-[50px] w-[50px] object-cover">
+                        <div className="relative h-[34px] w-[34px] sm:h-[50px] sm:w-[50px] object-cover">
                             <Image 
                                 src={avatar}
                                 alt="Avatar image"
-                                width={50}
-                                height={50}
+                                fill
                                 className="rounded-full object-cover"
                             />
                         </div>
                         <div className="flex-1">
-                            <h2 className="text-3xl font-semibold text-dark ">{title}</h2>
+                            <h2 className="text-2xl lg:text-3xl font-semibold text-dark ">{title}</h2>
                         </div>
                     </div>
                 </div>
-                <p className=" text-[25px] text-[#667085] font-[500] mt-3">{description}</p>
+                <p className="text-[20px] lg:text-[25px] text-[#667085] font-[500] mt-3">{description}</p>
                 <div className="flex mt-3 gap-3 mb-5">
-                    <p className="text-xl text-[#667085] font-normal ">Discover</p>
+                    <p className="text-[17px] lg:text-xl text-[#667085] font-normal ">Discover</p>
                     <Link
-                        href="/home"
+                        href="/product"
                     >
-                        <p className="underline flex-1 font-semibold text-xl text-primary">SickFashion</p>
+                        <p className="underline flex-1 font-semibold text-[17px] lg:text-xl text-primary">SickFashion</p>
                     </Link>
                 </div>
-                <div className="relative w-[479px] h-[360px] object-cover">
+                <div className="relative w-full h-[220px] lg:h-[360px] object-cover">
                     <Image
                         src={productCover}
                         alt="product image"

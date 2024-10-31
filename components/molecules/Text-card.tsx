@@ -12,7 +12,7 @@ interface WidgetProps {
 const Text_Card =({ content }: WidgetProps)=> {
     return (
         <div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 lg:p-28 pt-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/*<div className="flex flex-col md:flex-row justify-between p-6 lg:p-28 pt-10">*/}
                 {content.map((section, index) => (
                     <div key={index}

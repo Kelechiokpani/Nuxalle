@@ -22,9 +22,9 @@ interface ContentProps {
 const Image_Text =({ content, imagePosition = 'right' }: ContentProps)=> {
     return (
         <div
-            className={`flex flex-col md:flex-row ${
+            className={`flex flex-col gap-10 md:flex-row ${
                 imagePosition === 'left' ? 'md:flex-row-reverse' : 'md:flex-row'
-            } text-foreground p-6 lg:p-24`}
+            } text-foreground`}
         >
             <div className="md:w-1/2 mt-8 lg:p-8">
                 <h2 className="text-3xl font-bold mb-4">{content.heading}</h2>

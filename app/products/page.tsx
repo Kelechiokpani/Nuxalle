@@ -14,7 +14,7 @@ export default function Page() {
         sub_title: "Experience innovation with our advanced digital solutions"
       }}
     >
-        <div className='py-20 px-12'>
+        <div className='py-10 lg:py-20 lg:px-12'>
             <section className="container">
                 <div className="flex justify-center">
                     <Tabs defaultValue="All" className="w-full">
@@ -31,7 +31,7 @@ export default function Page() {
                                 key={`content-${tab.label}`} 
                                 value={tab.value}
                             >
-                            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 mt-20 pt-8">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 mt-6 lg:mt-20 pt-8">
                                 {productData.map((product,) => (
                                     <ProductCard
                                         key={product.id}

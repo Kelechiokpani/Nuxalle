@@ -84,7 +84,7 @@ const TeamMate =()=> {
     },
   ];
   return (
-    <div className="">
+    <div className="space-y-14 py-20">
       {/* Heading */}
       <HeadingComponent title={title} subtitle={subtitle} textSize={textSize} />
 
