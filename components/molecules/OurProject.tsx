@@ -6,7 +6,7 @@ import { icons } from "@/public/assets/icons";
 
 export const OurProject = () => {
   return (
-    <section className="flex flex-col justify-center items-center gap-10 md:flex-row">
+    <section className="flex flex-col justify-center py-2 items-center gap-10 md:flex-row">
       {/*  */}
       <div className="bg-[#EDEDED] rounded-[37px] w-1/2 flex items-center justify-center">
         <Image src={image} alt="" className="" />
