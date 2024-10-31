@@ -9,8 +9,7 @@ export default function Page() {
         title: "Our Products",
         sub_title: "Experience innovation with our advanced digital solutions",
       }}
-    >
-      <div className="container py-20">
+    >      <div className="container py-20">
         <OurProduct />
       </div>
     </PageLayout>

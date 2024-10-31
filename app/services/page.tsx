@@ -29,8 +29,8 @@ export default function Page() {
     <div className="pb-16">
       <HeadingComponent title={title} subtitle={subtitle} />
 
-      <div className="pt-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+      <div className="pt-10 lg:pt-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:mt-10">
           {data.map((card) => (
             <ServiceCard
               key={card.id}
@@ -52,15 +52,15 @@ export default function Page() {
     reverse = false,
   }: ContentBlockProps) => (
     <div
-      className={`flex flex-col lg:flex-row ${
-        reverse ? "lg:flex-row-reverse" : ""
-      } items-center gap-10 w-full text-white pb-24`}
+      className={`flex flex-col-reverse sm:flex-row ${
+        reverse ? "sm:flex-row-reverse" : ""
+      } items-center gap-14 sm:gap-10 w-full text-white pb-16 lg:pb-24`}
     >
-      <div className="w-1/2 px-4">
-        <h1 className="text-primary text-3xl font-bold mb-5">{title}</h1>
-        <p className="text-xl font-normal">{description}</p>
+      <div className="w-full sm:w-1/2 md:px-4">
+        <h1 className="text-primary text-2xl xl:text-3xl font-bold mb-5">{title}</h1>
+        <p className="text-sm md:text-base xl:text-xl font-normal">{description}</p>
       </div>
-      <div className="w-1/2 px-4">
+      <div className="w-full sm:w-1/2 md:px-4">
         <Image src={imageSrc} alt={imageAlt} width={508} height={322} />
       </div>
     </div>
@@ -74,36 +74,36 @@ export default function Page() {
           "We are helping real people build brands and businesses that matter",
       }}
     >
-      <div className="pt-20">
-        <section className="px-20 pb-10 container m-auto">
+      <div className="pt-10 xl:pt-20">
+        <section className="px-20 sm:pb-10 container m-auto">
           <ServiceBlock
-            title="Digital Products"
+            title="DIGITAL PRODUCTS"
             subtitle="We Bring your Digital Products to Life"
             data={serviceLayerData.digitalProducts}
           />
           <ServiceBlock
-            title="Digital Services"
+            title="DIGITAL SERVICES"
             subtitle="Our Digital Services are Top-Notch"
             data={serviceLayerData.digitalServices}
           />
           <ServiceBlock
-            title="IT Consulting"
+            title="IT CONSULTING"
             subtitle="We offer the Best IT Consultation"
             data={serviceLayerData.itConsulting}
           />
         </section>
 
         <section className="bg-dark">
-          <div className="px-20 pt-20 container m-auto">
+          <div className="px-20 pt-10 xl:pt-20 container m-auto">
             
             <HeadingComponent
               dashColor="bg-white"
               textColor="text-white"
-              title="Who we work with"
+              title="WHO WE WORK WITH"
               subtitle="We work with all genius seeking expression"
               textSize="text-3xl"
             />
-            <div className="pt-24 mt-8">
+            <div className="pt-16 lg:pt-24 mt-8">
               {contentBlocks.map((item, index) => (
                 <ContentBlock
                   key={index}

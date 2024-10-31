@@ -1,7 +1,10 @@
+"use client"; 
+
 import Button from "@/components/atoms/button";
 import { icons } from "@/public/assets/icons";
 import Image from "next/image";
 import React from "react";
+import { ReactTyped } from "react-typed";
 
 function HeroSession() {
   return (
@@ -16,8 +19,14 @@ function HeroSession() {
               <h1 className="text-6xl leading-[72px] mb-6 font-bold capitalize">
                 We provide{" "}
                 <span className="text-primary">digital solution </span> for{" "}
-                <span className="text-primary relative after:absolute after:bg-primary after:h-[55px] after:w-2 after:left-full after:top-[59%] after:-translate-y-1/2">
-                  Business
+                <span className="text-primary">
+                 <ReactTyped
+                    strings={['Improved Visibility', 'Enhanced Performance', 'Optimized Results']}
+                    typeSpeed={100}
+                    backSpeed={100}
+                    backDelay={5000}
+                    loop
+                />
                 </span>
               </h1>
               <p className="font-normal text-base text-[#B0B0B0] mb-10">

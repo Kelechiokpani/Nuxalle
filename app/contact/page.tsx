@@ -7,14 +7,7 @@ import { icons } from "@/public/assets/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -27,9 +20,9 @@ interface IconTextProps {
 
 const IconText: React.FC<IconTextProps> = ({ icon, text }) => {
   return (
-    <div className="flex items-center text-white mb-10 pb-5 space-x-8">
+    <div className="relative z-10 flex items-center text-white mb-10 pb-5 space-x-8">
       <span className="text-2xl">{icon}</span>
-      <span className="text-base">{text}</span>
+      <span className="text-base sm:text-[24px] lg:text-base">{text}</span>
     </div>
   );
 };
@@ -71,20 +64,20 @@ export default function Page() {
           "Want to make an inquiry? Our customer service team is always ready to address your questions or receive your feedback.",
       }}
     >
-      <section className="py-28 px-6">
+      <section className="py-10 lg:py-28">
         <div className="container">
-          <div className="relative flex flex-col md:flex-row bg-white rounded-[10px] shadow-[0px_0px_60px_30px_rgba(0,0,0,0.031)]">
-            <div className="relative bg-dark flex flex-col text-white w-[46%] rounded-[10px] py-8 m-2 px-12 after:absolute after:w-[138px] after:h-[138px] after:rounded-full after:bg-[#484848]/50 after:bottom-20 after:right-16">
-              <div className="pb-10 pt-4 mb-10">
-                <h2 className="font-bold text-[25px] leading-9 capitalize">
+          <div className="relative flex flex-col lg:flex-row bg-white rounded-[10px] shadow-[0px_0px_60px_30px_rgba(0,0,0,0.031)] px-2.5 pt-6 lg:py-2">
+            <div className="relative bg-dark flex flex-col sm:justify-center sm:items-center lg:justify-start lg:items-start text-white w-full lg:w-[46%] rounded-[10px] py-8 px-4 lg:px-12 after:absolute after:w-[138px] after:h-[138px] after:rounded-full after:bg-[#484848]/50 after:bottom-20 after:right-12 lg:after:right-16">
+              <div className="pb-10 pt-4 mb-6 lg:mb-10 text-center lg:text-start">
+                <h2 className="font-[600] text-[28px] sm:text-3xl leading-9 capitalize">
                   contact information
                 </h2>
-                <p className="font-normal text-base text-[#C9C9C9] mt-4">
+                <p className="font-normal text-sm sm:text-base text-[#C9C9C9] mt-4">
                   We are eager to hear from you
                 </p>
               </div>
 
-              <div className="mb-16">
+              <div className="mb-4 lg:mb-16">
                 <IconText icon={call} text="+234 123 456 7890" />
                 <IconText
                   icon={mail}
@@ -97,7 +90,7 @@ export default function Page() {
                 <IconText icon={location} text="Nigeria" />
               </div>
 
-              <div className="flex space-x-10 mt-8 mb-10">
+              <div className="relative z-10 flex space-x-10 sm:hidden lg:flex lg:mt-8 mb-10">
                 <a
                   href="https://www.linkedin.com"
                   target="_blank"
@@ -129,10 +122,11 @@ export default function Page() {
               </div>
             </div>
 
-            <div className="flex-1 pt-12 px-10 relative bg-[url('/assets/letter_send.png')] bg-no-repeat bg-auto bg-bottom">
+            <div className="w-full lg:flex-1 pt-12 px-2 lg:px-10 relative">
+             
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
-                  <div className="flex gap-6 mb-10">
+                  <div className="flex flex-col sm:flex-row gap-6 mb-10">
                     <FormField
                       control={form.control}
                       name="firstname"
@@ -174,7 +168,7 @@ export default function Page() {
                     />
                   </div>
 
-                  <div className="flex gap-6 mb-10">
+                  <div className="flex flex-col sm:flex-row gap-6 mb-10">
                     <FormField
                       control={form.control}
                       name="email"
@@ -253,9 +247,10 @@ export default function Page() {
                     />
                   </div>
 
-                  <div className="inline-flex justify-end w-full">
-                    <Button label="Send Message" className="h-16" />
+                  <div className="inline-flex justify-end w-full mt-6">
+                    <Button label="Send Message" className="lg:h-16" />
                   </div>
+                   <div className="bg-[url('/assets/letter_send.png')] bg-no-repeat bg-contain bg-bottom h-20 mr-32 sm:mr-16 lg:mr-4 lg:h-32"></div>
                 </form>
               </Form>
             </div>
