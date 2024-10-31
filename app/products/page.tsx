@@ -3,7 +3,7 @@ import PageLayout from "@/components/layouts/page-layout";
 import { OurProduct } from "@/components/molecules/OurProduct";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { productData, productTabs } from "@/constants";
+import {productTabs } from "@/constants";
 
 export default function Page() {
   return (
