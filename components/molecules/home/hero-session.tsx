@@ -16,7 +16,7 @@ function HeroSession() {
               <h2 className="relative ml-[45px] mb-4 text-sm font-[500] text-primary before:absolute before:bg-white before:left-[-45px] before:top-1/2 before:transform before:-translate-y-1/2 before:w-[38px] before:h-0.5 before:mr-8 ">
                 Welcome to Nuxelle
               </h2>
-              <h1 className="text-6xl leading-[72px] mb-6 font-bold capitalize">
+              <h1 className="text-[50px] leading-[70px] mb-6 font-bold capitalize">
                 We provide{" "}
                 <span className="text-primary">digital solution </span> for{" "}
                 <span className="text-primary">
@@ -24,7 +24,7 @@ function HeroSession() {
                     strings={['Improved Visibility', 'Enhanced Performance', 'Optimized Results']}
                     typeSpeed={100}
                     backSpeed={100}
-                    backDelay={5000}
+                    backDelay={3000}
                     loop
                 />
                 </span>

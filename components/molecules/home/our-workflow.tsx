@@ -42,7 +42,7 @@ function OurWorkflow() {
 
       <div className="grid grid-cols-2 gap-32 pt-14 pb-14">
         <div className="flex flex-col gap-7 relative">
-            <div className="absolute border-l border-primary top-0 bottom-0 left-7"></div>
+          <div className="absolute border-l border-primary top-0 bottom-0 left-7"></div>
           {workflow.map((flow, index) => (
             <div key={index} className="flex gap-8">
               <div className="bg-white border-2 border-primary rounded-full flex items-center justify-center w-14 h-14 z-10 shrink-0">

@@ -60,11 +60,15 @@ export default function Footer() {
       header: "resources",
       links: [
         {
+          label: "contact us",
+          path: "/contact",
+        },
+        {
           label: "blog",
           path: "/blog",
         },
         {
-          label: "FAQ",
+          label: "Faq",
           path: "/faq",
         },
       ],
