@@ -1,4 +1,5 @@
 import PageLayout from "@/components/layouts/page-layout";
+import BlogCard from "@/components/molecules/BlogCard";
 import LetsChat from "@/components/molecules/lets-chat";
 import { OurProduct } from "@/components/molecules/OurProduct";
 import { OurProject } from "@/components/molecules/OurProject";
@@ -18,6 +19,7 @@ export default function Page() {
         <Team />
         <OurProject />
         <OurProduct/>
+        <BlogCard/>
       </div>
     </PageLayout>
   );
