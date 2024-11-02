@@ -10,7 +10,7 @@ export default function Page() {
       sub_title:"See How We've Brought Ideas to Life"
     }}
     chat={true}>
-      <div className="p-20 gap-y-5">
+      <div className="container p-20 gap-y-5">
         <OurProject />
         <OurProject />
       </div>
