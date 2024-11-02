@@ -24,7 +24,7 @@ export default function PageLayout({
           <h1 className="text-white text-6xl font-bold text-center flex lg:gap-4">
             {header.title}  <Image src={vector} alt="vector" className="mb-9"/>
           </h1>
-          <p className="text-center font-normal text-white">
+          <p className="text-center font-normal text-white max-w-xl">
             {header.sub_title}
           </p>
         </div>

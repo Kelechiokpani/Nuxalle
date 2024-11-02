@@ -14,7 +14,7 @@ function HeroSession() {
           <div className="w-1/2">
             <div className="text-white">
               <h2 className="relative ml-[45px] mb-4 text-sm font-[500] text-primary before:absolute before:bg-white before:left-[-45px] before:top-1/2 before:transform before:-translate-y-1/2 before:w-[38px] before:h-0.5 before:mr-8 ">
-                Welcome to Nuxelle
+                Welcome to Nuxalle
               </h2>
               <h1 className="text-[50px] leading-[70px] mb-6 font-bold capitalize">
                 We provide{" "}
@@ -57,7 +57,7 @@ function HeroSession() {
 
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    At Nuxalle, We Reimages <br /> What is Possible{" "}
+                    At Nuxalle, we reimages <br /> what is possible{" "}
                   </h2>
                 </div>
               </div>
@@ -67,8 +67,7 @@ function HeroSession() {
 
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    We always deliver{" "}
-                    <span className="block">Faster than Expected</span>{" "}
+                    We always deliver <br /> faster than expected 
                   </h2>
                 </div>
               </div>
@@ -77,7 +76,7 @@ function HeroSession() {
                 {icons.cube}
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    We Think Like there is no <span className="block">Box</span>{" "}
+                    We think like there is no <br /> box
                   </h2>
                 </div>
               </div>
