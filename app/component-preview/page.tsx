@@ -20,6 +20,7 @@ export default function Page() {
         <OurProject />
         <OurProduct/>
         <BlogCard/>
+      
       </div>
     </PageLayout>
   );
