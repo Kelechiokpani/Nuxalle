@@ -20,7 +20,7 @@ const TeamMate =()=> {
       id: 1,
       image: Nech,
       role: "Chief Entrepreneur",
-      fullName: "Chinenecherem N.",
+      fullName: "Chinecherem N.",
       bio: "The mastermind behind our strategies, Chinecherem. Drives innovation and growth with flair and precision.",
       linkedIn: linkedin,
       link: "https://www.linkedin.com/in/chinecheremnduka/",
