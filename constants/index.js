@@ -161,3 +161,27 @@ export const productData = [
         // status: "inprogress",
     },
 ];
+
+export const testimonialData = [
+    {
+        id: 1,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
+    },
+    {
+        id: 2,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
+    },
+    {
+        id: 3,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
+    },
+];

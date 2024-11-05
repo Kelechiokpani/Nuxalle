@@ -8,6 +8,7 @@ import LetsChat from "@/components/molecules/lets-chat";
 import HeroSession from "@/components/molecules/home/hero-session";
 import OurProducts from "@/components/molecules/home/our-products";
 import OurWorkflow from "@/components/molecules/home/our-workflow";
+import Testimonials from "@/components/molecules/home/Testimonials";
 
 export default function Home() {
   return (
@@ -85,7 +86,16 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-custom-gradient relative pt-10 pb-14">
+        <section 
+            style={{
+              backgroundImage:
+                "url('/assets/images/value_bg.png')",
+              backgroundPosition: "top center",
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "cover"
+            }}
+            className="relative pt-10 pb-14"
+        >
           <div className="container">
             <HeadingComponent
               title="AFFLIATE"
@@ -173,105 +183,7 @@ export default function Home() {
               />
 
               <div className="relative">
-                <div className=" max-w-[680px] m-auto">
-                  <div className="flex relative pt-10">
-                    <Image
-                      src="/assets/icons/home/quote-left.svg"
-                      alt="quote-icon-left"
-                      width={13}
-                      height={23}
-                      className="object-contain absolute top-0 left-0"
-                    />
-                    <div className="text-center text-base font-normal w-full md:max-w-[400px] m-auto">
-                      <p>
-                        Without any doubt, I recommend Nuxalle as one of the
-                        best web design and digital marketing agencies I&#39;ve
-                        worked with. One of the best agencies I&#39;ve came
-                        across so far. I would not hesitate to introduce their
-                        work to someone else.
-                      </p>
-                    </div>
-                    <Image
-                      src="/assets/icons/home/quote-right.svg"
-                      alt="quote-icon-right"
-                      width={13}
-                      height={23}
-                      className="object-contain absolute bottom-0 right-0"
-                    />
-                    <div className="absolute top-36 -left-40">
-                      <div className="relative w-[35px] h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300">
-                        <Image
-                          src="/assets/icons/home/arrow-left.svg"
-                          alt="arrow-left"
-                          fill
-                          className="object-contain p-2.5"
-                        />
-                      </div>
-                    </div>
-                    <div className="absolute top-36 -right-40">
-                      <div className="relative w-[35px] h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300">
-                        <Image
-                          src="/assets/icons/home/arrow-right.svg"
-                          alt="arrow-right"
-                          fill
-                          className="object-contain p-2.5"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-10">
-                    <div className="flex justify-center gap-12 flex-end text-center">
-                      <div className="flex flex-col items-center justify-end opacity-50">
-                        <div className="relative w-[83px] h-[83px] rounded-full">
-                          <Image
-                            src="/assets/images/home/testi-img.png"
-                            alt="testimonial-image"
-                            fill
-                            className="object-contain rounded-full"
-                          />
-                        </div>
-                        <h2 className="font-bold text-sm text-primary">
-                          Romena De Silva
-                        </h2>
-                        <p className="font-normal text-sm text-[#D9D9D9]">
-                          Janet Cosmetics
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-center">
-                        <div className="relative w-[100px] h-[100px] rounded-full">
-                          <Image
-                            src="/assets/images/home/testi-img.png"
-                            alt="testimonial-image"
-                            fill
-                            className="object-contain rounded-full"
-                          />
-                        </div>
-                        <h2 className="font-bold text-sm text-primary">
-                          Romena De Silva
-                        </h2>
-                        <p className="font-normal text-sm text-[#D9D9D9]">
-                          Janet Cosmetics
-                        </p>
-                      </div>
-                      <div className="flex flex-col items-center justify-end opacity-50">
-                        <div className="relative w-[83px] h-[83px] rounded-full">
-                          <Image
-                            src="/assets/images/home/testi-img.png"
-                            alt="testimonial-image"
-                            fill
-                            className="object-contain rounded-full"
-                          />
-                        </div>
-                        <h2 className="font-bold text-sm text-primary">
-                          Romena De Silva
-                        </h2>
-                        <p className="font-normal text-sm text-[#D9D9D9]">
-                          Janet Cosmetics
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <Testimonials />
               </div>
             </div>
           </div>
