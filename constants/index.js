@@ -86,9 +86,9 @@ export const serviceLayerData = {
         {
             id: 9,
             icon: "/assets/icons/service/sIcon9.svg",
-            title: "New Media Management",
+            title: "Digital Brand Strategy and Engagement",
             description:
-                "Management of digital and social media presence, creation of engaging content, and building of online communities to enhance brand awareness and customer engagement",
+                "We design digital brand strategies that amplify brand visibility and build trust. Our focus is on fostering driving measurable growth.",
         },
     ],
 };
@@ -97,21 +97,21 @@ export const contentBlocks = [
     {
         title: "Businesses",
         description:
-            "We partner with businesses and brands of all sizes across various industries. Whether you&apos;re a startup looking to make a mark or an established company seeking to innovate, we provide the digital solutions and expertise needed to achieve your goals. Our services help businesses increase efficiency, enhance customer engagement, and drive growth",
+            "We partner with businesses and brands of all sizes across various industries. Whether you're a startup looking to make a mark or an established company seeking to innovate, we provide the digital solutions and expertise needed to achieve your goals. Our services help businesses increase efficiency, enhance customer engagement, and drive growth",
         imageSrc: "/assets/images/service/ser1.png",
         imageAlt: "Businesses Image",
     },
     {
         title: "Organizations",
         description:
-            "We collaborate with a diverse range of organizations, including NGOs, nonprofits, and community groups. Whether it's through developing custom software, offering IT consulting, or implementing digital strategies, our goal is to empower these organizations with technology that enhances their operations and maximizes their impact",
+            "We collaborate with NGOs, nonprofits, and community groups, equipping them with technology that amplifies their mission. Through innovative tools and digital frameworks, we strengthen operational capacity and streamline processes, helping organizations better serve their communities. With Nuxalle’s support, purpose-driven organizations can maximize their reach and make a lasting impact",
         imageSrc: "/assets/images/service/ser2.png",
         imageAlt: "Businesses Image",
     },
     {
         title: "Institutions",
         description:
-            "Our solutions are tailored to meet the unique needs of each institution, driving progress and discovery. We provide the tools and support needed to advance their objectives, whether it’s through developing research platforms, enhancing digital learning experiences, or collaborating on cutting-edge research initiatives",
+            "Our solutions are crafted to meet the specialized needs of academic, research, and learning institutions, enabling progress and innovation. Whether advancing research through robust digital platforms, enhancing educational experiences, or developing tools for groundbreaking projects, we are dedicated to supporting institutions in achieving their vision",
         imageSrc: "/assets/images/service/ser3.png",
         imageAlt: "Businesses Image",
     },
@@ -159,5 +159,29 @@ export const productData = [
         avatar: "/assets/images/product/avatar-01.png",
         productCover: "/assets/images/product/product-02.png",
         // status: "inprogress",
+    },
+];
+
+export const testimonialData = [
+    {
+        id: 1,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
+    },
+    {
+        id: 2,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
+    },
+    {
+        id: 3,
+        quote: "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+        author: "Romena De Silva",
+        company: "Janet Cosmetics",
+        image: "/assets/images/home/testi-img.png",
     },
 ];

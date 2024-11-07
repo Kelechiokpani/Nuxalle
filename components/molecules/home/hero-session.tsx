@@ -30,12 +30,11 @@ function HeroSession() {
                 </span>
               </h1>
               <p className="font-normal text-base text-[#B0B0B0] mb-10">
-                We are a digital transformation company with a globally
-                distributed team, working collaboratively with clients
-                worldwide. As dedicated experts, we are passionate about
-                creating user-friendly products that address real challenges.
-                Our commitment to excellence guarantees that our services remain
-                of the highest quality
+                We are a digital transformation company harnessing  the power of technology 
+                to redefine the way businesses operate.With a globally distributed team of passionate
+                experts we collaborate closely with clients around the world to tackle real challenges 
+                head-on. Our passion lies in developing and offering products and services that solve real-world 
+                challenges, empowering businesses to thrive in a digital-first landscape.
               </p>
               <Button label="Contact Us" />
             </div>
@@ -57,7 +56,7 @@ function HeroSession() {
 
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    At Nuxalle, we reimages <br /> what is possible{" "}
+                   At Nuxalle, We Reimagine <br /> What is Possible{" "}
                   </h2>
                 </div>
               </div>
@@ -67,7 +66,7 @@ function HeroSession() {
 
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    We always deliver <br /> faster than expected 
+                    We always deliver <br /> faster than Expected 
                   </h2>
                 </div>
               </div>
@@ -76,7 +75,7 @@ function HeroSession() {
                 {icons.cube}
                 <div className="flex-1">
                   <h2 className="font-[500] text-base text-dark">
-                    We think like there is no <br /> box
+                    We Think Like there is no <br /> Box
                   </h2>
                 </div>
               </div>

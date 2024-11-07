@@ -25,15 +25,10 @@ function OurProducts() {
           <h3 className="font-[500] text-base text-black">Introducing</h3>
           <h1 className="font-bold text-5xl text-black">Nucord</h1>
           <p className="text-base font-normal text-dark mt-2">
-            Revolutionize your Business and Monitor your Finances
+            Simplified Sales and Inventory Management
           </p>
           <p className="font-normal text-base text-[#667085] mt-6 mb-10">
-            Nucord is an all-in-one app designed to empower small and
-            medium-sized enterprises (SMEs) by simplifying business operations.
-            Nucord provides the tools needed to help your business run smoothly
-            and efficiently. Our platform is built to support SMEs in optimizing
-            workflows, managing teams, and boosting productivity—all in one
-            place.
+            Nucord is a comprehensive sales and inventory management app designed for small and medium-sized enterprises (SMEs) in Nigeria and across Africa. As a pivotal tool for modernising business operations, Nucord aims to enhance the efficiency, accuracy, and strategic capabilities of SMEs by integrating a suite of robust features designed to streamline inventory tracking, sales management, and overall business performance.
           </p>
           <Button
             label="Join Waitlist"
