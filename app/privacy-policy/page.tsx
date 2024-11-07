@@ -1,7 +1,4 @@
 import React from "react";
-import Footer from "@/components/organisms/footer";
-import { icons } from "@/public/assets/icons";
-import Logo from "@/components/atoms/logo";
 import PageLayout from "@/components/layouts/page-layout";
 
 export default function Page() {
@@ -9,27 +6,12 @@ export default function Page() {
     <PageLayout
       header={{
         title: "Terms & Conditions",
-        sub_title:"   Welcome to Nuxalle! These Terms and Conditions govern your use  our website and services. By accessing or using our services, you agree to comply with and be bound by these Terms."
+        sub_title:
+          "   Welcome to Nuxalle! These Terms and Conditions govern your use  our website and services. By accessing or using our services, you agree to comply with and be bound by these Terms.",
       }}
     >
       <main className="py-10">
-        {/* Terms and Conditions */}
-        {/* Header */}
-
-        {/* Body */}
         <section className="container">
-          {/* <div className="text-center mb-10">
-            <h1 className="font-bold mb-3 text-[40px] md:text-[50px]">
-              Terms & Conditions
-            </h1>
-            <p>
-              Welcome to Nuxalle! These Terms and Conditions govern your use of
-              our website and services. By accessing or using our services, you
-              agree to comply with and be bound by these Terms.
-            </p>
-          </div> */}
-          {/*  */}
-
           <div>
             <h3 className="font-bold text-xl mb-5">Acceptance of Terms</h3>
             <p className=" mb-10">
@@ -200,8 +182,6 @@ export default function Page() {
             </p>
           </div>
         </section>
-
-        {/* Footer */}
       </main>
     </PageLayout>
   );
