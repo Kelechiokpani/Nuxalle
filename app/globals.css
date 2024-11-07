@@ -36,35 +36,6 @@
   transition: height 300ms;
 }
 
-.bg-custom-gradient::before,
-.bg-custom-gradient::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(200px);
-}
-
-.bg-custom-gradient::after {
-    filter: blur(180px);
-}
-
-.bg-custom-gradient::before {
-  top: -80px; 
-  left: -80px;
-  width: 276px;
-  height: 276px;
-  background-color: #0778FD;
-}
-
-.bg-custom-gradient::after {
-  top: -80px; 
-  right: -80px;
-  width: 276px;
-  height: 276px;
-  background-color: #FF60A8;
-  opacity: 0.4
-}
-
 @layer components {
 
     .form-label {
@@ -74,7 +45,6 @@
     .form-input {
         @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
     }
-    
 
     .form-input {
         @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
