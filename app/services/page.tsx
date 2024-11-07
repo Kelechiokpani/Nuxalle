@@ -82,13 +82,13 @@ export default function Page() {
             data={serviceLayerData.digitalProducts}
           />
           <ServiceBlock
-            title="DIGITAL SERVICES"
-            subtitle="Our Digital Services are Top-Notch"
+            title="IT CONSULTING"
+            subtitle="We offer the Best IT Consultation"
             data={serviceLayerData.digitalServices}
           />
           <ServiceBlock
-            title="IT CONSULTING"
-            subtitle="We offer the Best IT Consultation"
+            title="DIGITAL SERVICES"
+            subtitle="Our Digital Services are Top-Notch"
             data={serviceLayerData.itConsulting}
           />
         </section>
@@ -100,7 +100,7 @@ export default function Page() {
               dashColor="bg-white"
               textColor="text-white"
               title="WHO WE WORK WITH"
-              subtitle="We work with all genius seeking expression"
+              subtitle="We Work With All Genius Seeking Expression"
               textSize="text-3xl"
             />
             <div className="pt-16 lg:pt-24 mt-8">

@@ -52,7 +52,7 @@ export default function Home() {
               <div className="flex flex-col md:flex-row gap-16 items-center">
                 <div className="w-1/2 text-base font-normal space-y-7 pr-2">
                   <p>
-                    At Nuxalle, We have a unique approach to solving problems
+                    At <span className="text-primary">Nuxalle,</span> We have a unique approach to solving problems
                     that is proven, tested and result oriented.
                   </p>
                   <p>
@@ -99,7 +99,7 @@ export default function Home() {
           <div className="container">
             <HeadingComponent
               title="AFFLIATE"
-              subtitle="Nuxalle Brings your Ideas to Life"
+              subtitle="Grow Together, Earn Together"
               textSize="text-3xl"
             />
 
@@ -136,31 +136,31 @@ export default function Home() {
                 </div>
 
                 <div className="w-1/3">
-                  <div className="space-y-10">
-                    <div className="max-w-[220px]">
-                      <h1 className="text-3xl font-bold text-primary">24/7</h1>
+                  <div className="space-y-10 max-w-[280px]">
+                    <div>
+                      <h1 className="text-3xl font-bold text-primary">24/7 Support</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
-                        Topnotch Response Time
+                        Dedicated assistance whenever you need it
                       </p>
                     </div>
-                    <div className="max-w-[220px]">
+                    <div>
                       <h1 className="text-3xl font-bold text-primary">1200+</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
-                        Enrolled Partners since we launch Nuxalle
+                        Aiming to onboard over 1,200 partners to drive growth across Africa by 2025
                       </p>
                     </div>
-                    <div className="max-w-[220px]">
+                    <div>
                       <h1 className="text-3xl font-bold text-primary">
-                        $5.5M+
+                        $10M+
                       </h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
-                        Amounts Our Partners has Earn so far
+                        We aim to payout $10m to our partners by 2025
                       </p>
                     </div>
-                    <div className="max-w-[220px]">
-                      <h1 className="text-3xl font-bold text-primary">100%</h1>
+                    <div>
+                      <h1 className="text-3xl font-bold text-primary">100% Satisfaction</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
-                        Satisfaction rate comes from our awesome partners
+                        Your success and satisfaction are our priority
                       </p>
                     </div>
                   </div>
@@ -169,6 +169,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
         <section className="bg-dark text-white pt-10">
           <div className="container">
             <OurWorkflow />
