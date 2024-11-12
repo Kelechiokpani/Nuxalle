@@ -10,7 +10,7 @@ interface Props {
 
 const ServiceCard = ({ icon, title, description, buttonLabel }: Props) => {
     return (
-        <div className="flex flex-col rounded-xl border-2 border-primary gap-2.5 pt-10 pb-8 px-5 bg-white">
+        <div className="flex flex-col rounded-xl border-2 border-primary gap-2.5 pt-10 pb-8 px-5 bg-white min-h-[480px]">
             <div className="flex-grow flex flex-col">
                 <div className="flex justify-start pb-16">
                     <Image

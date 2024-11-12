@@ -8,7 +8,7 @@ import LetsChat from "@/components/molecules/lets-chat";
 import HeroSession from "@/components/molecules/home/hero-session";
 import OurProducts from "@/components/molecules/home/our-products";
 import OurWorkflow from "@/components/molecules/home/our-workflow";
-import Testimonials from "@/components/molecules/home/Testimonials";
+import Testimonial from "@/components/molecules/home/Testimonial";
 
 export default function Home() {
   return (
@@ -176,7 +176,7 @@ export default function Home() {
 
             <div className="pt-16 pb-16">
               <HeadingComponent
-                title="TESTIMONALS"
+                title="TESTIMONIALS"
                 subtitle="What People Say About Us"
                 textSize="text-3xl"
                 dashColor="bg-white"
@@ -184,7 +184,7 @@ export default function Home() {
               />
 
               <div className="relative">
-                <Testimonials />
+                <Testimonial />
               </div>
             </div>
           </div>
