@@ -1,10 +1,16 @@
-import React from "react";
-import Image from "next/image";
+"use client"
 
+import { useRef } from "react";
+import Image from "next/image";
 import PageLayout from "@/components/layouts/page-layout";
 import ServiceCard from "@/components/atoms/ServiceCard";
 import { serviceLayerData, contentBlocks } from "@/constants";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
+import 'swiper/css';
+import { Autoplay } from 'swiper/modules';
 
 interface SectionProps {
   title: string;
@@ -25,24 +31,51 @@ interface ContentBlockProps {
   reverse?: boolean;
 }
 export default function Page() {
-  const ServiceBlock = ({ title, subtitle, data }: SectionProps) => (
-    <div className="pb-16">
-      <HeadingComponent title={title} subtitle={subtitle} />
-
-      <div className="pt-10 lg:pt-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:mt-10">
-          {data.map((card) => (
-            <ServiceCard
-              key={card.id}
-              icon={card.icon}
-              title={card.title}
-              description={card.description}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+    
+    const ServiceBlock = ({ title, subtitle, data }: SectionProps) => {
+        const swiperRef = useRef<SwiperType | null>(null);
+        
+        return (
+            <div className="pb-16">
+                <HeadingComponent title={title} subtitle={subtitle} />
+                
+                <div className="pt-10 lg:pt-20">
+                    <Swiper
+                        onSwiper={(swiper) => {
+                            swiperRef.current = swiper;
+                        }}
+                        slidesPerView={1}
+                        spaceBetween={24}
+                        loop={true}
+                        speed={1000}
+                        grabCursor={true}
+                        autoplay={{
+                            delay: 10000,
+                            disableOnInteraction: false,
+                            // pauseOnMouseEnter: true,
+                        }}
+                        modules={[Autoplay]}
+                        breakpoints={{
+                            //  640: { slidesPerView: 2 },
+                            768: { slidesPerView: 2 },
+                            1024: { slidesPerView: 3 },
+                        }}
+                       
+                    >
+                        {data.map((card) => (
+                            <SwiperSlide key={card.id} className="flex items-stretch lg:mt-10">
+                                <ServiceCard
+                                    icon={card.icon}
+                                    title={card.title}
+                                    description={card.description}
+                                />
+                            </SwiperSlide> 
+                        ))}
+                    </Swiper>
+                </div>
+            </div>
+        )
+    };
 
   const ContentBlock = ({
     title,
