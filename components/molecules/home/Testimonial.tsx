@@ -7,6 +7,7 @@ import { testimonialData } from "@/constants";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { icons } from "@/public/assets/icons";
+import { cn } from "@/lib/utils";
 
 const { arrowLeft, arrowRight, quoteLeft, quoteRight } = icons;
 
@@ -100,12 +101,12 @@ const Testimonial = () => {
                 {testimonialData.map((testimonial: Props, index) => (
                     <div
                         key={testimonial.id}
-                        className={`flex flex-col items-center justify-center text-center transition-opacity duration-300 ease-in-out ${
-                          index === activeSlide ? "opacity-100" : "opacity-50"
+                        className={`flex flex-col items-center justify-center text-center transition-opacity duration-100 ease-in-out ${
+                          index === activeSlide ? "opacity-100 scale-100" : "opacity-50 scale-75"
                         }`}
                         onClick={() => handleImageClick(index)}
                     >
-                        <div className="relative w-[85px] h-[85px] md:w-[100px] md:h-[100px] rounded-full overflow-hidden mb-2 m-auto cursor-pointer">
+                        <div className={cn("relative w-[85px] h-[85px] md:w-[100px] md:h-[100px] rounded-full overflow-hidden mb-2 m-auto cursor-pointer",)}>
                             <Image 
                                 src={testimonial.image} 
                                 alt={testimonial.author} 

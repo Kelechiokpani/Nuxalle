@@ -2,6 +2,7 @@ import React from "react";
 import PageLayout from "@/components/layouts/page-layout";
 import BlogCard from "@/components/molecules/BlogCard";
 import FeaturedArticle from "@/components/molecules/FeaturedArticle";
+import { cn } from "@/lib/utils";
 
 export default function Page() {
   return (
@@ -14,30 +15,28 @@ export default function Page() {
       <main>
         <FeaturedArticle />
 
-        <section className="container py-10">
+        <section className="container py-20 space-y-4">
           <h2 className="text-2xl font-bold">Recent Blog Posts</h2>
-          <BlogCard />
-          <section className="grid grid-cols-1 sm:grid-cols-2  gap-6">
-            <BlogCard />
-            <BlogCard />
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {[1, 2, 3,4,5].map((blog, index) => (
+              <div key={index} className={cn(index === 0 ? "col-span-2" : null)}>
+                <BlogCard orientation={index > 0 ? "horizontal" : "vertical"} />
+              </div>
+            ))}
           </section>
-          <BlogCard />
         </section>
 
         {/* All blog post */}
 
         <section className=" bg-dark">
-          <div className="container">
+          <div className="container space-y-4">
             <h2 className="text-2xl text-white font-bold pt-10">
               All Blog Posts
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              <BlogCard headingColor="white" />
-              <BlogCard headingColor="white" />
-              <BlogCard headingColor="white" />
-              <BlogCard headingColor="white" />
-              <BlogCard headingColor="white" />
-              <BlogCard headingColor="white" />
+              {[1, 2, 3, 4, 5].map((blog, index) => (
+                <BlogCard key={index} theme="dark" />
+              ))}
             </div>
           </div>
         </section>

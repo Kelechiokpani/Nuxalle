@@ -9,6 +9,7 @@ import HeroSession from "@/components/molecules/home/hero-session";
 import OurProducts from "@/components/molecules/home/our-products";
 import OurWorkflow from "@/components/molecules/home/our-workflow";
 import Testimonial from "@/components/molecules/home/Testimonial";
+import LatestPosts from "@/components/molecules/home/latest-posts";
 
 export default function Home() {
   return (
@@ -171,10 +172,11 @@ export default function Home() {
         </section>
         
         <section className="bg-dark text-white pt-10">
-          <div className="container">
+          <div className="container space-y-16">
+            <LatestPosts />
             <OurWorkflow />
 
-            <div className="pt-16 pb-16">
+            <div className=" pb-16">
               <HeadingComponent
                 title="TESTIMONIALS"
                 subtitle="What People Say About Us"

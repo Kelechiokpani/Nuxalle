@@ -247,38 +247,20 @@ export const productData = [
 ];
 // Blog data
 export const blogData = [
-    {
-        id: "1",
-        coverPhoto: {
-            src: '/assets/blogContent2.png',
-            width: 800,
-            height: 400,
-        },
-        author: "Chinecherem Nduka",
-        date: "1 January 2023",
-        title: "Grid system for better Design User Interface",
-        content:
-            "A grid system is a design tool used to arrange content on a webpage. It is a series of vertical and horizontal lines that create a matrix of intersecting points, which can be used to align and organize page elements.",
-        tags: ["Design", "Interface"],
-        tagColor: ["#6941C6", "#C11574"],
-        tagBg: ["#F9F5FF", "#FDF2FA"],
-    },
-    // {
-    //     id: "2",
-    //     coverPhoto: {
-    //         src: '/assets/blog-Content.png',
-    //         width: 800,
-    //         height: 400,
-    //     },
-    //     author: "Emmanuel Okpani",
-    //     date: "1 January 2023",
-    //     title: "Building your API Stack",
-    //     content:
-    //         "Building your API stack requires careful selection of technologies and tools to ensure efficiency and scalability. Consider using RESTful or GraphQL architectures, robust authentication methods, and comprehensive documentation. Optimize performance and maintain security to enhance user experience and developer productivity.",
-    //     tags: ["Design", "Research"],
-    //     tagColor: ["#027A48", "#C11574"],
-    //     tagBg: ["#ECFDF3", "#FDF2FA"],
-    // },
+  {
+    id: "1",
+    image: "/assets/blogContent2.png",
+    author: "Chinecherem Nduka",
+    date: "1st January, 2023",
+    title: "Grid system for better Design User Interface",
+    content:
+      "A grid system is a design tool used to arrange content on a webpage. It is a series of vertical and horizontal lines that create a matrix of intersecting points, which can be used to align and organize page elements.",
+    exerpt:
+      "A grid system is a design tool used to arrange content on a webpage",
+    tags: ["Design", "Interface"],
+    tagColor: ["#6941C6", "#C11574"],
+    tagBg: ["#F9F5FF", "#FDF2FA"],
+  },
 ];
 
 
