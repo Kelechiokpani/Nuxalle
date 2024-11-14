@@ -26,13 +26,15 @@ export default function BlogDetails({ params }: DetailsProps) {
   return (
     <SiteLayout>
       <main>
-        <Image
-          src={post?.coverPhoto?.src || ""}
-          alt=""
-          className="w-full"
-          width={post?.coverPhoto?.width}
-          height={post?.coverPhoto?.height}
-        />
+        <div className="relative h-[462px]">
+          <Image
+            src={post?.image || ""}
+            alt="featured image"
+            className="object-cover"
+            fill
+            sizes="100%"
+          />
+        </div>
         <section className="container py-10">
           <h2 className="font-bold text-xl md:text-3xl">{post.title}</h2>
           <div className="flex flex-col justify-between text-sm font-bold mt-4 mb-8 md:flex-row">
