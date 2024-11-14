@@ -85,7 +85,33 @@ export const icons = {
     </svg>
   ),
 
- 
+  arrow: (
+    <svg
+      width="43"
+      height="44"
+      viewBox="0 0 43 44"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M28.7245 25.2532L28.7245 14.5229L17.9942 14.5229"
+        stroke="#292D32"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M13.6965 29.549L28.5723 14.6732"
+        stroke="#292D32"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  )
+,
 
   help: (
     <svg
