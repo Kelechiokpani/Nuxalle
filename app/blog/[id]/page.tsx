@@ -1,6 +1,6 @@
 "use client";
 import { SiteLayout } from "@/components/layouts/website-layout";
-import { blogData } from "@/components/molecules/BlogCard";
+import { blogData } from "@/constants/index";
 import Image from "next/image";
 import { icons } from "@/public/assets/icons";
 
