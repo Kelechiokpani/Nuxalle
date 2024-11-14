@@ -3,7 +3,6 @@
 import React from "react";
 import { blogData } from "@/constants";
 import Image from "next/image";
-import { icons } from "@/public/assets/icons";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
