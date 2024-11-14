@@ -1,7 +1,6 @@
 import React from "react";
 import { HeadingComponent } from "../HeadingComponent";
 import BlogCard from "../BlogCard";
-import { Button } from "@/components/ui/button";
 import { icons } from "@/public/assets/icons";
 import Link from "next/link";
 
