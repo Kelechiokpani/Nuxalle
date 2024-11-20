@@ -1,4 +1,3 @@
-import Text_Card from "@/components/molecules/Text-card";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import React from "react";
 
@@ -48,13 +47,13 @@ const Section5 = () => {
 
   return (
     <div
-      className="gap-8 flex justify-center items-center  "
+      className="gap-8 flex justify-center items-center lg:mt-20 "
       style={{ background: "#1A1A1A", color: "#fff", fontSize: "16px" }}
     >
       <div className="space-y-6 py-10 container">
         <HeadingComponent title={title} subtitle={subtitle} dashColor="bg-white" />
         <div className="">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 p-6">
+          <div className="lg:mt-20 grid grid-cols-1 md:grid-cols-2 gap-10 p-6">
             {/*<div className="flex flex-col md:flex-row justify-between p-6 lg:p-28 pt-10">*/}
             {content.map((section, index) => (
               <div

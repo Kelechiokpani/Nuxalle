@@ -89,7 +89,7 @@ const TeamMate =()=> {
       <HeadingComponent title={title} subtitle={subtitle} textSize={textSize} />
 
       {/* Team  */}
-      <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container ">
+      <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container lg:mt-20 ">
         {teamMembers.map(
           ({
             id,

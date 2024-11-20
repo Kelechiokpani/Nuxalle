@@ -22,7 +22,7 @@ interface ContentProps {
 const Image_Text =({ content, imagePosition = 'right' }: ContentProps)=> {
     return (
         <div
-            className={`flex flex-col gap-10 md:flex-row ${
+            className={`flex flex-col gap-10 md:flex-row lg:mt-20 ${
                 imagePosition === 'left' ? 'md:flex-row-reverse' : 'md:flex-row'
             } text-foreground`}
         >

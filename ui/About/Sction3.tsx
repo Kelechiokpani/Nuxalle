@@ -31,7 +31,7 @@ const Section3 = () => {
         padding: "100px 0",
       }}
     >
-      <div className="container">
+      <div className="container ">
         <Text_Card content={content} />
       </div>
     </div>
