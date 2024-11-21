@@ -18,8 +18,14 @@ export default function Page() {
         <section className="container py-20 space-y-4">
           <h2 className="text-2xl font-bold">Recent Blog Posts</h2>
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[1, 2, 3,4,5].map((blog, index) => (
-              <div key={index} className={cn(index === 0 ? "col-span-2" : null)}>
+            {[1, 2, 3, 4, 5].map((blog, index) => (
+              <div
+                key={index}
+                className={cn(
+                  "w-full",
+                  index === 0 ? "sm:col-span-2" : "sm:col-span-1"
+                )}
+              >
                 <BlogCard orientation={index > 0 ? "horizontal" : "vertical"} />
               </div>
             ))}
