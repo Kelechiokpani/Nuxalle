@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/atoms/button";
 import CountUp from 'react-countup';
 
@@ -16,7 +17,9 @@ const Hero = () => {
                             </h2>
                             <h1 className="text-[40px] leading-[48px] xl:text-6xl xl:leading-[70px] xl:max-w-[540px] mb-6 font-bold capitalize">Partner with <span className="text-primary">Nuxalle</span> and Grow Together!</h1>
                             <h2 className="font-bold text-base text-primary mb-6 xl:max-w-[450px]">Yes, you too can earn passive income online by <span className="font-normal text-white">helping businesses discover the solutions they need!</span></h2>
-                            <Button label="Register Now" />
+                            <Link href="/affiliates/sign-up">
+                                <Button label="Register Now" />
+                            </Link>
                             <div className="flex items-center space-x-6 mt-6">
                                 <Image
                                     src="/assets/images/affiliate/people.png"
