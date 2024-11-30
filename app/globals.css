@@ -107,4 +107,13 @@
     .form-textarea {
        @apply px-0 mt-3 py-0 min-h-[20px] placeholder:text-[#8D8D8D] text-base rounded-none shadow-none border-[#8D8D8D] text-[#8D8D8D] outline-none focus-visible:ring-0 dark:focus-visible:ring-0 resize-none !important;
     }
+    
+    /* ====  AFFILIATE REGISTER FORM */
+    .affiliate-form__label {
+        @apply font-normal text-base text-[#333131] w-full !important;
+    }
+    
+    .affiliate-form__input {
+        @apply text-base rounded-[8px] mt-3 py-6 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent placeholder:text-[#61758A] !important;
+    }
 }

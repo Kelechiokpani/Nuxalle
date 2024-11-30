@@ -64,19 +64,11 @@ const Testimonial = () => {
         speed: 1000,
         slidesToShow: 1,
         slidesToScroll: 1,
-        // autoplay: true,
-        // autoplaySpeed: 10000,
+        autoplay: true,
+        autoplaySpeed: 10000,
         afterChange: handleAfterChange,
         nextArrow: <NextArrow />,
         prevArrow: <PrevArrow />,
-        // responsive: [
-        //     {
-        //         breakpoint: 640,
-        //         settings: {
-        //             arrows: false,
-        //         }
-        //     },
-        // ]
     };
 
     const settingsNav = {

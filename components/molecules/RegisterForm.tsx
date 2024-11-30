@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -5,16 +7,22 @@ import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-// import Image from "next/image";
 import Link from "next/link";
-
+import { CircleArrowLeft, Eye, EyeOff } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { icons } from "@/public/assets/icons";
 
 const registerFormSchema = z.object({
-    email: z.string().email(),
-    fullName: z.string(),
+    fullName: z.string().email(),
+    email: z.string(),
     password: z.string(),
 });
+
 const RegisterForm = () => {
+    const {google} = icons;
+    const router = useRouter();
+    const [showPassword, setShowPassword] = useState(false);
+    
     const form = useForm<z.infer<typeof registerFormSchema>>({
         resolver: zodResolver(registerFormSchema),
         defaultValues: {
@@ -23,47 +31,40 @@ const RegisterForm = () => {
           password: "",
         },
     });
-    
-    function onSubmit(values: z.infer<typeof registerFormSchema>) {
-    
-        console.log(values);
-    }
+
+  const onSubmit = async (values: z.infer<typeof registerFormSchema>) => {
+    console.log(values);
+  }
     
     return (
-        <div className="">
+        <div className="py-10">
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
-                    <div className="flex justify-center">
-                        <div className="">
-                            <span>icon</span>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="">
+                    <div className="flex justify-between font-semibold text-base text-[#667085]">
+                        <div className="space-x-1.5 flex items-center w-1/2 cursor-pointer" onClick={() => router.back()}>
+                            <CircleArrowLeft />
                             <span>Go back</span>
                         </div>
-                        <div className="">
-                            <span>Have an account?</span>
-                            <Link
-                                href={"/sign-in"}
-                                className="ml-1 font-medium text-brand"
-                            >
-                            Sign In
-                            </Link>
+                        <div className="w-1/2">
+                            <p>Have an account? <Link href={"/sign-in"} className="ml-px text-primary">Sign In </Link></p>   
                         </div>
                     </div>
-                    <div className="">
-                        <h1 className="form-title">Register Form</h1>
+                    <div className="text-primary font-bold text-3xl my-16">
+                        <h1 className="form-title">Register As An Affiliate</h1>
                     </div>
                   
-                    <div className="">
+                    <div className="space-y-6 w-4/5">
                         <FormField
                             control={form.control}
                             name="fullName"
                             render={({ field }) => (
                                 <FormItem className="">
-                                    <div className="shad-form-item">
-                                        <FormLabel className="shad-form-label">Full Name</FormLabel>
+                                    <div className="">
+                                        <FormLabel className="affiliate-form__label peer-focus:text-primary">Full Name</FormLabel>
                                         <FormControl>
                                           <Input
-                                            placeholder="Enter Your full name"
-                                            className="shad-input"
+                                            placeholder="Your name"
+                                            className="affiliate-form__input peer"
                                             {...field}
                                           />
                                         </FormControl>
@@ -79,12 +80,12 @@ const RegisterForm = () => {
                             name="email"
                             render={({ field }) => (
                                 <FormItem>
-                                    <div className="shad-form-item">
-                                      <FormLabel className="shad-form-label">Email</FormLabel>
+                                    <div className="">
+                                      <FormLabel className="affiliate-form__label peer-focus:text-primary">Email</FormLabel>
                                       <FormControl>
                                         <Input
                                           placeholder="Your email"
-                                          className="shad-input"
+                                          className="affiliate-form__input peer"
                                           {...field}
                                         />
                                       </FormControl>
@@ -99,14 +100,26 @@ const RegisterForm = () => {
                             name="password"
                             render={({ field }) => (
                                 <FormItem>
-                                    <div className="shad-form-item">
-                                      <FormLabel className="shad-form-label">Password</FormLabel>
+                                    <div className="">
+                                      <FormLabel className="affiliate-form__label">Password</FormLabel>
                                       <FormControl>
+                                      <div className="relative">
                                         <Input
+                                          type={!showPassword ? "password" : "text"}
                                           placeholder="Password"
-                                          className="shad-input"
+                                          className="affiliate-form__input"
                                           {...field}
                                         />
+                                        <button
+                                            type="button"
+                                            className="absolute right-4 top-1/2 -translate-y-1/2"
+                                            onClick={() => setShowPassword((prev) => !prev)}
+                                        >
+                                            {!showPassword ? <Eye color="#B0B3AD"/> : <EyeOff color="#B0B3AD"/> }
+                                        </button>
+                                      </div>
+                                        
+                                        
                                       </FormControl>
                                     </div>
                 
@@ -114,17 +127,21 @@ const RegisterForm = () => {
                                 </FormItem>
                             )}
                         />
-        
+                        
+                        <div className="text-base font-normal my-4 text-[#667085]">
+                            <p>By clicking this box, you accept the Nuxalle Affiliate program <Link href="/terms" className="text-primary underline">Terms and Conditions</Link></p>
+                        </div>
+                        <Button label="Create Account" className="w-full text-xl"/>
+                        <Button className="w-full flex justify-center items-center space-x-2 border-[1px] border-[#B0B3AD] bg-white mt-7 text-[#5B5454] text-xl hover:bg-[#F0F0F0] hover:shadow-md">
+                           {google} 
+                            <span>Sign up with Google</span> 
+                        </Button>
                     </div>
                     
-                    <div className="">
-                        <p>By clicking this box, you accept the Nuxalle Affiliate program <Link href="/terms">Terms and Conditions</Link></p>
-                    </div>
-                    <Button label="Create Account"/>
                 </form>
             </Form>
         </div>
     )
-} 
+};
 
 export default RegisterForm;
