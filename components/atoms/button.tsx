@@ -5,10 +5,12 @@ function Button({
   label,
   className,
   onClick,
+  children,
 }: {
-  label: string;
+  label?: string;
   className?: string;
   onClick?: () => void;
+  children?: React.ReactNode;
 }) {
   return (
     <button
@@ -18,6 +20,7 @@ function Button({
       )}
       onClick={onClick}
     >
+      {children}
       {label}
     </button>
   );

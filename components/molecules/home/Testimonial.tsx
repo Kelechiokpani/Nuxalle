@@ -60,13 +60,15 @@ const Testimonial = () => {
     const settingsMain = {
         asNavFor: nav2,
         ref: sliderRef1,
-        arrows: false,
+        arrows: true,
         speed: 1000,
         slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: true,
         autoplaySpeed: 10000,
         afterChange: handleAfterChange,
+        nextArrow: <NextArrow />,
+        prevArrow: <PrevArrow />,
     };
 
     const settingsNav = {
@@ -77,20 +79,18 @@ const Testimonial = () => {
         focusOnSelect: true,
         centerMode: true,
         centerPadding: "0px",
-        arrows: true,
-        nextArrow: <NextArrow />,
-        prevArrow: <PrevArrow />,
+        arrows: false,
     };
 
     return (
-        <div className="relative max-w-[660px] m-auto">
+        <div className="relative max-w-[460px] md:max-w-[560px] lg:max-w-[660px] m-auto">
             <div className="relative">
-                <div className="absolute top-10 -left-5">{quoteLeft}</div>
-                <div className="absolute bottom-0 -right-5">{quoteRight}</div>
+                <div className="absolute top-10 left-3 sm:-left-5">{quoteLeft}</div>
+                <div className="absolute bottom-0 right-3 sm:-right-5">{quoteRight}</div>
 
                 <Slider {...settingsMain} className="mb-10">
                     {testimonialData.map((testimonial: Props) => (
-                        <div key={testimonial.id} className="!flex w-full md:max-w-[400px] m-auto pt-10 text-center text-base font-normal cursor-pointer">
+                        <div key={testimonial.id} className="!flex !w-[80%] sm:max-w-[400px] md:max-w-[480px] m-auto pt-10 text-center text-sm md:text-base font-normal cursor-pointer">
                             <p>{testimonial.quote}</p>
                         </div>
                     ))}
@@ -114,7 +114,7 @@ const Testimonial = () => {
                                 className="object-cover object-center"
                             />
                         </div>
-                        <h2 className="font-bold text-base text-primary text-center">
+                        <h2 className="font-bold text-sm sm:text-base text-primary text-center">
                             {testimonial.author}
                         </h2>
                         <p className="font-normal text-sm text-[#D9D9D9] text-center">
