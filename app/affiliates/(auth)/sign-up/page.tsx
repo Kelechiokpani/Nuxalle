@@ -1,5 +1,5 @@
-import RegisterForm from "@/components/molecules/RegisterForm"
+import SignUpForm from "@/components/molecules/affiliate/forms/SignUpForm"
 
-const SignUp = () => <RegisterForm />;
+const SignUp = () => <SignUpForm />;
 
 export default SignUp;

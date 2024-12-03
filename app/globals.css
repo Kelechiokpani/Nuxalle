@@ -116,4 +116,28 @@
     .affiliate-form__input {
         @apply text-base rounded-[8px] mt-3 py-6 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent placeholder:text-[#61758A] !important;
     }
+    
+    .affiliate-form__checkbox {
+        @apply w-5 h-5 border-primary border-[1px] focus-visible:ring-primary data-[state=checked]:bg-primary !important;
+    }
+    
+    .affiliate-form__textarea {
+        @apply text-base min-h-[20px] rounded-[8px] mt-3 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent resize-none !important;
+    }
+    
+    .select-trigger {
+        @apply text-base rounded-[8px] mt-3 py-6 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0  !important;
+    }
+    
+    .select-trigger[data-state="open"] {
+  border-color: var(--ring-primary); /* Use your focus border color */
+  box-shadow: 0 0 0 2px var(--ring-primary); /* Optional: add a focus ring effect */
+}
+    .select-trigger > span {
+        @apply text-[#61758A]
+    }
+    .select-content {
+        @apply text-base cursor-pointer !important
+    }
+    
 }
