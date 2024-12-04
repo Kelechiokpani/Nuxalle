@@ -40,7 +40,7 @@ function OurWorkflow() {
         textColor="text-white"
       />
 
-      <div className="grid grid-cols-2 gap-32 pt-14 pb-14">
+      <div className="grid grid-col-1 lg:grid-cols-2 gap-10 md:gap-32 pt-14 pb-14">
         <div className="flex flex-col gap-7 relative">
           <div className="absolute border-l border-primary top-0 bottom-0 left-7"></div>
           {workflow.map((flow, index) => (
@@ -52,8 +52,8 @@ function OurWorkflow() {
               </div>
 
               <div className="flex flex-col gap-3.5">
-                <h2 className="font-bold text-xl capitalize">{flow.tag}</h2>
-                <p className="text-base font-normal">{flow.desc}.</p>
+                <h2 className="font-bold text-lg sm:text-xl capitalize">{flow.tag}</h2>
+                <p className="text-sm sm:text-base font-normal">{flow.desc}.</p>
               </div>
             </div>
           ))}
@@ -65,7 +65,7 @@ function OurWorkflow() {
             alt=""
             width={535}
             height={342}
-            className=""
+            className="m-auto"
           />
         </div>
       </div>

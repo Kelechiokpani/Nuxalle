@@ -24,19 +24,22 @@ function BlogCard({
               key={info.id}
               className={cn(
                 "grid gap-6",
-                orientation === "horizontal" ? " grid-cols-2" : null
+                orientation === "horizontal"
+                  ? "grid-cols-1 md:grid-cols-2"
+                  : "grid-cols-1"
               )}
             >
               <div
                 className={cn(
                   "relative",
-                  orientation === "horizontal" ? "" : "h-[240px]"
+                  orientation === "horizontal" ? "h-[200px] md:h-auto" : "h-[240px]"
                 )}
               >
                 <Image
                   src={info.image}
                   alt="Cover Photo"
-                  className="object-cover"
+                  className="object-cover w-full h-full"
+
                   fill
                   sizes={"100%"}
                 />

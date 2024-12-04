@@ -1,3 +1,4 @@
+//service data
 export const serviceLayerData = {
     productCategory: [
         {
@@ -177,6 +178,7 @@ export const serviceLayerData = {
     ],
 };
 
+//service content data
 export const contentBlocks = [
     {
         title: "Businesses",
@@ -201,12 +203,14 @@ export const contentBlocks = [
     },
 ];
 
+//product tabs
 export const productTabs = [
     { value: "All", label: "All" },
     { value: "In Progress", label: "In Progress" },
     { value: "Completed", label: "Completed" },
 ]
 
+//product data
 export const productData = [
     {
         id: "1",
@@ -263,7 +267,7 @@ export const blogData = [
   },
 ];
 
-
+//Homepage testimonial data
 export const testimonialData = [
     {
         id: 1,
