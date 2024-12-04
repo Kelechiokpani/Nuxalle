@@ -188,7 +188,7 @@ export const contentBlocks = [
     {
         title: "Organizations",
         description:
-            "We collaborate with NGOs, nonprofits, and community groups, equipping them with technology that amplifies their mission. Through innovative tools and digital frameworks, we strengthen operational capacity and streamline processes, helping organizations better serve their communities. With Nuxalle’s support, purpose-driven organizations can maximize their reach and make a lasting impact",
+            "We collaborate with NGOs, nonprofits, and community groups, equipping them with technology that amplifies their mission. Through innovative tools and digital frameworks, we strengthen operational capacity and streamline processes, helping organizations better serve their communities. With Nuxalle’s support, purpose-driven organizations can maximize their potential and make a lasting impact",
         imageSrc: "/assets/images/service/ser2.png",
         imageAlt: "Businesses Image",
     },
