@@ -129,16 +129,16 @@ export const serviceLayerData = {
         {
             id: 1,
             icon: "/assets/icons/service/it_consulting/itc-01.svg",
-            title: "Digital Marketing",
+            title: "Product and Digital Marketing",
             description:
-                "Development and execution of data-driven digital marketing campaigns are provided to reach target audiences and achieve marketing objectives",
+                "We create and execute data-driven digital marketing campaigns (SEO, SEM, content marketing, social media) to reach target audiences and achieve key marketing objectives.",
         },
         {
             id: 2,
             icon: "/assets/icons/service/it_consulting/itc-02.svg",
             title: "Content Management System Implementation",
             description:
-                "Implement and manage CMS platforms to empower clients to easily create, edit, and publish content",
+                "We implement and manage CMS platforms to empower clients to easily create, edit, and publish content.",
         },
         {
             id: 3,
@@ -190,7 +190,7 @@ export const contentBlocks = [
     {
         title: "Organizations",
         description:
-            "We collaborate with NGOs, nonprofits, and community groups, equipping them with technology that amplifies their mission. Through innovative tools and digital frameworks, we strengthen operational capacity and streamline processes, helping organizations better serve their communities. With Nuxalle’s support, purpose-driven organizations can maximize their reach and make a lasting impact",
+            "We collaborate with NGOs, nonprofits, and community groups, equipping them with technology that amplifies their mission. Through innovative tools and digital frameworks, we strengthen operational capacity and streamline processes, helping organizations better serve their communities. With Nuxalle’s support, purpose-driven organizations can maximize their potential and make a lasting impact",
         imageSrc: "/assets/images/service/ser2.png",
         imageAlt: "Businesses Image",
     },

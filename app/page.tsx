@@ -43,7 +43,7 @@ export default function Home() {
           <div className="container">
             <HeadingComponent
               title="ABOUT US"
-              subtitle="We Do What It Takes For Business Growth."
+              subtitle="We Do What It Takes For Your Business Growth"
               textSize="text-3xl"
               dashColor="bg-white"
               textColor="text-white"
