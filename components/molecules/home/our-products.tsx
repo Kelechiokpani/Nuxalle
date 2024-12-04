@@ -7,7 +7,7 @@ function OurProducts() {
     <div className="space-y-10 py-10">
       <HeadingComponent
         title="OUR PRODUCTS"
-        subtitle="Nuxalle Brings you the Best Digital Products"
+        subtitle="We Bring You The Best Digital Products"
         textSize="text-3xl"
         dashColor="bg-white"
         textColor="text-white"

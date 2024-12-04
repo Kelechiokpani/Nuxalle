@@ -19,22 +19,22 @@ const slidesData: Slide[] = [
     {
         title: "Our Value Proposition",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+
+            "We sand  out by inventing the future, offering solutions that redefine industries, and providing end-to-end digital services that elevate brands to global recognition."
         ],
     },
     {
-        title: "Our Unique Offerings",
+        title: "What Makes Us Different",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+            
+            "We have an African-born global perspective, understanding the nuances of both emerging and developed markets."
         ],
     },
     {
-        title: "Commitment to Quality",
+        title: "How We Think",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+            
+            "We think outside the box, and approach that leads to developing disruptive solutions not offered by competitors."
         ],
     },
     {
