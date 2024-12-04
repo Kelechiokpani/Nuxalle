@@ -37,20 +37,6 @@ const slidesData: Slide[] = [
             "We think outside the box, and approach that leads to developing disruptive solutions not offered by competitors."
         ],
     },
-    {
-        title: "Customer-Centric Approach",
-        content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
-        ],
-    },
-    {
-        title: "Innovative Solutions",
-        content: [
-            "We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions," ,
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
-        ],
-    }
 ];
 
 
