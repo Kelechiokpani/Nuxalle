@@ -157,9 +157,9 @@ const Section4 = () => {
           </FrontSide>
           <BackSide className="inset-0">
             <div className="mt-20 " style={{marginTop: "2rem", padding:"4rem"}}>
-              <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-8 ">
+              {/* <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-8 ">
                 {title}
-              </h3>
+              </h3> */}
               <div className="text-start text-md font-medium mb-4">
                 {firstPart.map((element, index) => (
                     <div className="gap-6" key={index}>{element}</div>
@@ -202,6 +202,7 @@ const Section4 = () => {
               />
           ))}
         </div>
+        
         <Carousel/>
 
       </div>

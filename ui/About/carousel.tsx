@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import "swiper/css";
 import 'swiper/css/pagination';
-import { Scrollbar } from 'swiper/modules';
+import { Scrollbar, Autoplay } from 'swiper/modules';
 import {useRef} from "react";
 import forward from "../../public/assets/about/ion_arrow-forward-outline.png"
 import backward from "../../public/assets/about/ion_arrow-forward-outline2.png"
@@ -19,38 +19,30 @@ const slidesData: Slide[] = [
     {
         title: "Our Value Proposition",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+            'We sand  out by inventing the future,',
+            'offering solutions that redefine industries,',
+            'and providing end-to-end digital services',
+            'that elevate brands to global recognition.',
         ],
     },
     {
-        title: "Our Unique Offerings",
+        title: "How We Think",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+           'We think outside the box, and approach',
+           'that leads to developing disruptive',
+           'solutions not offered by competitors.'
         ],
     },
     {
-        title: "Commitment to Quality",
+        title: "What Makes Us Different",
         content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
+           'We have an African-born global',
+           'perspective, understanding the nuances',
+           'of both emerging and developed markets',
+    
         ],
     },
-    {
-        title: "Customer-Centric Approach",
-        content: [
-            'We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions',
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
-        ],
-    },
-    {
-        title: "Innovative Solutions",
-        content: [
-            "We employ in-depth examination of your business model and provide. comprehensive, yet cost-effective solutions," ,
-            " Quality is at the forefront of our operations. We strive to deliver products and services that meet the highest standards."
-        ],
-    }
+  
 ];
 
 
@@ -84,20 +76,26 @@ const Carousel =()=> {
                 scrollbar={{
                     hide: true,
                 }}
-                modules={[Scrollbar]}
+                modules={[Scrollbar, Autoplay]}
+                autoplay={{
+                    delay: 3000, 
+                    disableOnInteraction: false, 
+                }}
             >
                 {slidesData.map((slide, index:number) => (
                     <SwiperSlide key={index}>
 
                         <div className="flex items-center justify-center">
-                            <SlideContent>
-                                <SlideContainer>
-                                    <h2 className="text-xl font-semibold">{slide.title}</h2>
+                            <SlideContent style={{width:"45%"}} >
+                                <SlideContainer className="flex items-center justify-center" >
+                                    <div>
+                                    <h2 style={{color:"#0778FD"}} className="text-xl font-semibold mb-8">{slide.title}</h2>
                                     {slide?.content?.map((paragraph, idx: number) => (
-                                        <p key={idx} className="text-muted-foreground mb-2">
+                                        <p key={idx} className="text-muted-foreground mb-1">
                                             {paragraph}
                                         </p>
                                     ))}
+                                    </div>
                                 </SlideContainer>
                                 <NavigationContainer>
                                     <Image
@@ -131,16 +129,16 @@ const Carousel =()=> {
 
 
 const SlideContainer = styled.div`
-    padding: 3rem;
+    padding: 2rem;
     width: 100%;
     margin-right: 1rem;
     border: 1px solid #2563eb;
     border-radius: 0.75rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
     
-    @media (min-width: 768px) {
-        width: 60%;
-    }
+    // @media (min-width: 768px) {
+    //     width: 60%;
+    // }
 `;
 
 const SlideContent = styled.div`
