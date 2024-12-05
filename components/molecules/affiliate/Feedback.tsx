@@ -11,7 +11,7 @@ import { icons } from "@/public/assets/icons";
 const Feedback = () => {
     const {doubleQuote, multipleStar, angleRight, angleLeft} = icons;
     const [imageNav, setImageNav] = useState<Slider | undefined>(undefined);
-    const [contentNav, setFeedbackNav] = useState<Slider | undefined>(undefined);
+    const [feedbackNav, setFeedbackNav] = useState<Slider | undefined>(undefined);
     const sliderRef1 = useRef<Slider>(null);
     const sliderRef2 = useRef<Slider>(null);
     
@@ -32,7 +32,7 @@ const Feedback = () => {
     };
     
     const imageSettings = {
-        asNavFor: contentNav,
+        asNavFor: feedbackNav,
         ref: sliderRef1,
         arrows: false,
         fade: true,

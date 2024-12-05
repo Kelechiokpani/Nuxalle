@@ -3,6 +3,7 @@
 import Button from "@/components/atoms/button";
 import { icons } from "@/public/assets/icons";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 import { ReactTyped } from "react-typed";
 
@@ -36,10 +37,11 @@ function HeroSession() {
                 head-on. Our passion lies in developing and offering products and services that solve real-world 
                 challenges, empowering businesses to thrive in a digital-first landscape.
               </p>
-              <Button label="Contact Us" />
+              <Link href="/contact">
+                <Button label="Contact Us" />
+              </Link>
             </div>
           </div>
-        {/* max-w-[260px] h-[362px] sm:max-w-[474px] sm:h-[659px] lg:max-w-[363px] lg:h-[505px] xl:w-[474px]*/}
           <div className="w-full lg:w-1/2">
             <div className="relative">
               <div className="relative max-w-[275px] h-[362px] sm:max-w-[474px] sm:h-[600px] m-auto rounded-[23px] object-cover before:absolute before:border-2 before:border-primary before:h-full before:w-full before:rounded-[23px] before:-right-[25px] sm:before:-right-[35px] before:top-[24px]">
