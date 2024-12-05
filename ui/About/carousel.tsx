@@ -17,7 +17,7 @@ interface Slide {
 
 const slidesData: Slide[] = [
     {
-        title: "Our Value Proposition",
+         title: "Our Value Proposition",
         content: [
             'We sand  out by inventing the future,',
             'offering solutions that redefine industries,',
@@ -26,7 +26,7 @@ const slidesData: Slide[] = [
         ],
     },
     {
-        title: "How We Think",
+       title: "How We Think",
         content: [
            'We think outside the box, and approach',
            'that leads to developing disruptive',
@@ -34,7 +34,7 @@ const slidesData: Slide[] = [
         ],
     },
     {
-        title: "What Makes Us Different",
+       title: "What Makes Us Different",
         content: [
            'We have an African-born global',
            'perspective, understanding the nuances',
@@ -42,7 +42,7 @@ const slidesData: Slide[] = [
     
         ],
     },
-  
+ 
 ];
 
 

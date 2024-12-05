@@ -1,10 +1,20 @@
 import { SiteLayout } from '@/components/layouts/website-layout'
-import React from 'react'
+import Hero from "@/components/molecules/affiliate/Hero";
+import StepByStep from "@/components/molecules/affiliate/StepByStep";
+import OurOffer from "@/components/molecules/affiliate/OurOffer";
+import Feedback from "@/components/molecules/affiliate/Feedback";
+import Counter from "@/components/molecules/affiliate/Counter";
 
 export default function Page() {
   return (
     <SiteLayout>
-      <div className='p-20'> Affiliate Page</div>
+        <main className="">
+            <Hero />
+            <StepByStep />
+            <OurOffer />
+            <Feedback />
+            <Counter />
+        </main>
     </SiteLayout>
   );
 }

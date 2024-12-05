@@ -39,11 +39,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="bg-dark pt-10 pb-16 text-white">
+        <section className="bg-dark pt-10 pb-16 text-[#B0B0B0]">
           <div className="container">
             <HeadingComponent
               title="ABOUT US"
-              subtitle="We Do What It Takes For Business Growth."
+              subtitle="We Do What It Takes For Your Business Growth"
               textSize="text-3xl"
               dashColor="bg-white"
               textColor="text-white"
@@ -51,7 +51,7 @@ export default function Home() {
 
             <div className="pt-20 pb-4">
               <div className="flex flex-col md:flex-row gap-16 items-center">
-                <div className="w-1/2 text-base font-normal space-y-7 pr-2">
+                <div className="w-full md:w-1/2 text-base font-normal space-y-7 pr-2">
                   <p>
                     At <span className="text-primary">Nuxalle,</span> We have a unique approach to solving problems
                     that is proven, tested and result oriented.
@@ -71,7 +71,7 @@ export default function Home() {
                   </p>
                   <Button label="More Info" />
                 </div>
-                <div className="w-1/2">
+                <div className="w-full md:w-1/2">
                   <Image
                     src="/assets/images/home/img-02.png"
                     alt=""
@@ -105,10 +105,10 @@ export default function Home() {
             />
 
             <div className="pt-10">
-              <div className="flex flex-col md:flex-row items-center gap-10">
-                <div className="w-1/3">
+              <div className="flex flex-col lg:flex-row items-center gap-10">
+                <div className="w-full lg:w-1/3">
                   <div className="">
-                    <h1 className="text-3xl font-bold text-black">
+                    <h1 className="text-2xl sm:text-3xl font-bold text-black">
                       Why Join the Our Affiliate Program?
                     </h1>
                     <p className="text-base font-normal text-[#667085] py-3 mb-2">
@@ -125,33 +125,33 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="w-1/3">
-                  <div className="relative w-[308px] h-[419px] m-auto object-cover">
+                <div className="w-full lg:w-1/3">
+                  <div className="relative max-w-[336px] h-[419px] m-auto object-cover rounded-[8px]">
                     <Image
                       src="/assets/images/home/img-03.png"
                       alt=""
                       fill
-                      className="object-cover"
+                      className="object-cover rounded-[8px]"
                     />
                   </div>
                 </div>
 
-                <div className="w-1/3">
-                  <div className="space-y-10 max-w-[280px]">
+                <div className="w-full lg:w-1/3">
+                  <div className="lg:space-y-10 w-full lg:max-w-[280px] grid grid-cols-2 lg:grid-cols-1 gap-10 lg:gap-0 m-auto">
                     <div>
-                      <h1 className="text-3xl font-bold text-primary">24/7 Support</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">24/7 Support</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
                         Dedicated assistance whenever you need it
                       </p>
                     </div>
                     <div>
-                      <h1 className="text-3xl font-bold text-primary">1200+</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">1200+</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
                         Aiming to onboard over 1,200 partners to drive growth across Africa by 2025
                       </p>
                     </div>
                     <div>
-                      <h1 className="text-3xl font-bold text-primary">
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">
                         $10M+
                       </h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
@@ -159,7 +159,7 @@ export default function Home() {
                       </p>
                     </div>
                     <div>
-                      <h1 className="text-3xl font-bold text-primary">100% Satisfaction</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">100% Satisfaction</h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
                         Your success and satisfaction are our priority
                       </p>

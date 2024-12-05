@@ -6,15 +6,15 @@ const Section3 = () => {
       title: "Our Mission",
       content: [
         "We are on a mission to empower businesses, organizations, and individuals to achieve their full potential with the foremost technologies strategies.",
-        "We aim to provide the tools, strategies, and support needed to turn your vision into reality.",
+        "We aim  to Invent the future through revolutionary products and solutions that help the businesses of today, become the businesses of tomorrow.",
       ],
       titleColor: "#fff",
     },
     {
       title: "Our Value",
       content: [
-        "At Nuxalle, we are committed to delivering the results you deserve. As a result-oriented team, our most important question is, What works?",
-        "We either know what works, or we figure it out. We've done it time and again, steadily achieving the outcomes our clients need.",
+        "At Nuxalle, we are committed to delivering the results you deserve. As a result-oriented team, our most important question is, What works? Every time we've asked that question, we've found the answer.",
+        "And that's why we are your best option. We either know what works, or we figure it out. We've done it time and again, steadily achieving the outcomes our clients need. No one does it better than us.",
         "With Nuxalle, you can trust that we will do whatever it takes to deliver the best results.",
       ],
       titleColor: "#fff",

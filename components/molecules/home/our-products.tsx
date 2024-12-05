@@ -1,27 +1,47 @@
+"use client"
 import Button from "@/components/atoms/button";
-import React from "react";
+import React, {useState, useEffect} from "react";
 import { HeadingComponent } from "../HeadingComponent";
 
 function OurProducts() {
+    const [isLargeScreen, setIsLargeScreen] = useState(
+    typeof window !== 'undefined' && window.innerWidth >= 1204
+  );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsLargeScreen(window.innerWidth >= 1204);
+    };
+
+    window.addEventListener('resize', handleResize);
+
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+    
   return (
     <div className="space-y-10 py-10">
       <HeadingComponent
         title="OUR PRODUCTS"
-        subtitle="Nuxalle Brings you the Best Digital Products"
+        subtitle="We Bring You The Best Digital Products"
         textSize="text-3xl"
         dashColor="bg-white"
         textColor="text-white"
       />
 
       <div
-        style={{
-          backgroundImage:
-            "url('/assets/images/intro-left.png'), url('/assets/images/intro-right.png')",
-          backgroundPosition: "left center, right center",
-        }}
-        className="relative bg-[#EEF0FF] rounded-[24px] pt-24 pb-24 overflow-hidden bg-no-repeat bg-contain"
+        style={
+        isLargeScreen
+          ? {
+              backgroundImage:
+                "url('/assets/images/intro-left.png'), url('/assets/images/intro-right.png')",
+              backgroundPosition: 'left center, right center',
+              backgroundRepeat: 'no-repeat',
+            }
+          : {}
+      }
+        className="relative bg-[#EEF0FF] rounded-[24px] py-12 px-6 sm:pt-24 sm:pb-24 overflow-hidden bg-no-repeat bg-contain"
       >
-        <div className="flex flex-col justify-center items-center text-center max-w-[535px] m-auto">
+        <div className="w-full flex flex-col justify-center items-center text-center sm:max-w-[535px] m-auto">
           <h3 className="font-[500] text-base text-black">Introducing</h3>
           <h1 className="font-bold text-5xl text-black">Nucord</h1>
           <p className="text-base font-normal text-dark mt-2">
