@@ -600,4 +600,5 @@ export const icons = {
       />
     </svg>
   ),
+  
 };
