@@ -1,9 +1,9 @@
 import React from "react";
 import PageLayout from "@/components/layouts/page-layout";
-import { OurProduct } from "@/components/molecules/OurProduct";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+// import { OurProduct } from "@/components/molecules/OurProduct";
+// import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { productTabs } from "@/constants";
+// import { productTabs } from "@/constants";
 import IntroducingNucord from "@/components/molecules/introducing-nucord";
 
 export default function Page() {

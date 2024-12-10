@@ -11,7 +11,6 @@ import OurProducts from "@/components/molecules/home/our-products";
 import OurWorkflow from "@/components/molecules/home/our-workflow";
 import Testimonial from "@/components/molecules/home/Testimonial";
 import LatestPosts from "@/components/molecules/home/latest-posts";
-import { Router } from "lucide-react";
 import { useRouter } from "nextjs-toploader/app";
 
 export default function Home() {

@@ -1,6 +1,5 @@
 "use client";
-import Button from "@/components/atoms/button";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { HeadingComponent } from "../HeadingComponent";
 import IntroducingNucord from "../introducing-nucord";
 
