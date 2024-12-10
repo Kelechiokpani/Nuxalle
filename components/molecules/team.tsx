@@ -4,13 +4,14 @@ import linkedin from "../../public/assets/linkedin.png";
 import mail from "../../public/assets/mail.png";
 import Nech from "../../public/assets/Chinecherem Nduka.png";
 import Victor from "../../public/assets/Victor Adighibe.png";
-import Okpani from "../../public/assets/Emmanuel Okpani.png";
 import Alex from "../../public/assets/Alex Okoji.png";
 import Emmanuel from "../../public/assets/Emmalex Sampson.png";
-import Williams from "../../public/assets/Williams Cherechi 1.png";
+import Mofiyin from "../../public/assets/Mofiyin.png";
+import Yetunde from "../../public/assets/Yetunde.png";
+
 import { HeadingComponent } from "./HeadingComponent";
 
-const TeamMate =()=> {
+const TeamMate = () => {
   const title = "The Team";
   const subtitle = "Creative People Fueled With Passion";
   const textSize = "text-2xl";
@@ -19,7 +20,7 @@ const TeamMate =()=> {
     {
       id: 1,
       image: Nech,
-      role: "Chief Entrepreneur",
+      role: "Team Lead",
       fullName: "Chinecherem N.",
       bio: "The mastermind behind our strategies, Chinecherem. Drives innovation and growth with flair and precision.",
       linkedIn: linkedin,
@@ -30,7 +31,7 @@ const TeamMate =()=> {
     {
       id: 2,
       image: Victor,
-      role: "Software Engineer",
+      role: "Front-End Lead",
       fullName: "Victor Adighibe",
       bio: "The versatile tech guru, Victor.  Bridges the gap between front and back-end to create solutions.",
       linkedIn: linkedin,
@@ -40,10 +41,10 @@ const TeamMate =()=> {
     },
     {
       id: 3,
-      image: Okpani,
-      role: "Full-stack Developer",
-      fullName: "Emmanuel Okpani",
-      bio:"Emmanuel specializes in transforming ideas into seamless digital solutions. With experience in both front-end and back-end development.",
+      image: Mofiyin,
+      role: "Product Lead",
+      fullName: "Mofiyin Odusola",
+      bio: "Mofiyin transforms big-picture ideas into actionable strategies, driving innovation and delivering exceptional user-centric solutions.",
       linkedIn: linkedin,
       link: "https://google.com/",
       mail: mail,
@@ -52,7 +53,7 @@ const TeamMate =()=> {
     {
       id: 4,
       image: Alex,
-      role: "Mobile Developer",
+      role: "Mobile Lead",
       fullName: "Alex Okoji",
       bio: "Alex is the  powerhouse, engineering seamless mobile and backend functionalities.",
       linkedIn: linkedin,
@@ -63,7 +64,7 @@ const TeamMate =()=> {
     {
       id: 5,
       image: Emmanuel,
-      role: "Mobile Developer",
+      role: "Back-End Lead",
       fullName: "Emmanuel Samson",
       bio: "The architect of our mobile and backend solutions, Samson crafts robust systems with ease.",
       linkedIn: linkedin,
@@ -73,12 +74,12 @@ const TeamMate =()=> {
     },
     {
       id: 6,
-      image: Williams,
-      role: "Full-stack Developer",
-      fullName: "Williams Cherechi",
-      bio: "Williams, our full-stack virtuoso, integrates front and back-end technologies to build robust, end-to-end solutions.",
+      image: Yetunde,
+      role: "Design Lead",
+      fullName: "Yetunde Yusuf",
+      bio: "Yetunde, our creative genius, crafts intuitive and visually stunning solutions, ensuring exceptional user experiences.",
       linkedIn: linkedin,
-      link: "https://www.linkedin.com/in/williams-williams-9929421b8/",
+      link: "",
       mail: mail,
       mailAddress: "",
     },
@@ -137,6 +138,6 @@ const TeamMate =()=> {
       </section>
     </div>
   );
-}
+};
 
 export default TeamMate;
