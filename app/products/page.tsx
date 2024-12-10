@@ -3,7 +3,8 @@ import PageLayout from "@/components/layouts/page-layout";
 import { OurProduct } from "@/components/molecules/OurProduct";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import {productTabs } from "@/constants";
+import { productTabs } from "@/constants";
+import IntroducingNucord from "@/components/molecules/introducing-nucord";
 
 export default function Page() {
   return (
@@ -15,7 +16,8 @@ export default function Page() {
     >
       {" "}
       <div className="container py-20">
-        <div className="flex justify-center">
+        <IntroducingNucord />
+        {/* <div className="flex justify-center">
           <Tabs defaultValue="All" className="w-full">
             <TabsList className="tab">
               {productTabs.map((tab) => (
@@ -34,7 +36,7 @@ export default function Page() {
               </TabsContent>
             ))}
           </Tabs>
-        </div>
+        </div> */}
       </div>
     </PageLayout>
   );

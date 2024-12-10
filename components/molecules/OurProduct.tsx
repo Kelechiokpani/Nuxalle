@@ -23,23 +23,26 @@ export const OurProduct = () => {
     },
   ];
   return (
-    <div className="grid grid-cols-1 gap-4  ">
+    <div className="grid grid-cols-1 gap-20 py-10">
       {products.map((product) => (
         <section
           key={product.id}
-          className="flex flex-col items-center shadow-custom-dark rounded-lg py-4 gap-y-4  my-4 sm:flex-row"
+          className="grid grid-cols-9 items-center shadow-custom-dark rounded-lg py-4 gap-y-4 "
         >
           {/*  */}
-          <div className="space-y-4 px-2 sm:w-1/2">
-            <div className="flex items-center gap-2 bg-[#ededed] rounded-[28px] w-fit px-4 py-1">
-              <span>{icons.ticket}</span>
-              <span className="text-[16px]">Ticketing</span>
+          <div className="flex flex-col gap-20 justify-center px-[72px] col-span-5 ">
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 bg-[#ededed] rounded-[28px] w-fit px-4 py-1">
+                <span>{icons.ticket}</span>
+                <span className="text-[16px]">Ticketing</span>
+              </div>
+              <div className="space-y-10">
+                <h1 className="font-bold text-center text-[38px]">
+                  {product.title}
+                </h1>
+                <p className="font-medium text-[18px] ">{product.subtitle}</p>
+              </div>
             </div>
-
-            <h1 className="font-bold text-center text-[38px]">
-              {product.title}
-            </h1>
-            <p className="font-medium text-[18px] ">{product.subtitle}</p>
             <p>
               Discover{" "}
               <a href="#" className="underline text-primary">
@@ -48,8 +51,13 @@ export const OurProduct = () => {
             </p>
           </div>
           {/* Image */}
-          <div className="sm:w-1/2">
-            <Image src={product.productImage} alt="" />
+          <div className="col-span-4 relative">
+            <Image
+              src={product.productImage}
+              alt="product image"
+              sizes="100%"
+              className="object-cover"
+            />
           </div>
         </section>
       ))}
