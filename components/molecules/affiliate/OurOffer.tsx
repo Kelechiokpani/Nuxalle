@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/atoms/button";
 
 const OurOffer = () => {
@@ -41,10 +42,10 @@ const OurOffer = () => {
                                     </p>
                                 ))}
                             </div>
-                            <Button 
-                                label="Start Now"
-                                className="mt-8"
-                            />
+                            <Link href="/affiliates/sign-up">
+                                <Button label="Start Now" className="mt-8" />
+                            </Link>
+                            
                         </div>
                         <div className="w-full lg:w-1/2">
                             <div className="relative w-full h-[400px] max-w-[334px] sm:max-w-[400px] sm:h-[480px] lg:h-[681px] lg:max-w-[505px] m-auto lg:ml-auto rounded-[22px]">

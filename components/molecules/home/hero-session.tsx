@@ -38,7 +38,7 @@ function HeroSession() {
                 challenges, empowering businesses to thrive in a digital-first landscape.
               </p>
               <Link href="/contact">
-                <Button label="Contact Us" />
+                <Button label="Contact Us" className="px-9"/>
               </Link>
             </div>
           </div>

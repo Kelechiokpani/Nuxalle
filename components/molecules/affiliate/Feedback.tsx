@@ -28,7 +28,6 @@ const Feedback = () => {
     const previous = () => {
         sliderRef1.current?.slickPrev();
         sliderRef2.current?.slickPrev();
-        
     };
     
     const imageSettings = {

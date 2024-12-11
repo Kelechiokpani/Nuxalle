@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/atoms/button";
 
 interface Props {
@@ -27,7 +28,10 @@ const ServiceCard = ({ icon, title, description, buttonLabel }: Props) => {
             </div>
             {buttonLabel && (
                 <div className="pt-6">
-                    <Button label={buttonLabel} />
+                    <Link href="/services">
+                        <Button label={buttonLabel} />
+                    </Link>
+                    
                 </div>
             )}
         </div>
