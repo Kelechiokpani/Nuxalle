@@ -35,9 +35,9 @@ const TeamMate = () => {
       fullName: "Victor Adighibe",
       bio: "The versatile tech guru, Victor.  Bridges the gap between front and back-end to create solutions.",
       linkedIn: linkedin,
-      link: "https://google.com/",
+      link: "https://www.linkedin.com/in/victor-adighibe-b4a89923a/",
       mail: mail,
-      mailAddress: "",
+      mailAddress: "victoradighibe@nuxalle.com",
     },
     {
       id: 3,
@@ -46,9 +46,9 @@ const TeamMate = () => {
       fullName: "Mofiyin Odusola",
       bio: "Mofiyin transforms big-picture ideas into actionable strategies, driving innovation and delivering exceptional user-centric solutions.",
       linkedIn: linkedin,
-      link: "https://google.com/",
+      link: "https://www.linkedin.com/in/fiyin-odusola/",
       mail: mail,
-      mailAddress: "",
+      mailAddress: "mofiyinodusola@nuxalle.com",
     },
     {
       id: 4,
@@ -57,9 +57,9 @@ const TeamMate = () => {
       fullName: "Alex Okoji",
       bio: "Alex is the  powerhouse, engineering seamless mobile and backend functionalities.",
       linkedIn: linkedin,
-      link: "https://google.com/",
+      link: "#",
       mail: mail,
-      mailAddress: "",
+      mailAddress: "alexokoji@nuxalle.com",
     },
     {
       id: 5,
@@ -68,9 +68,9 @@ const TeamMate = () => {
       fullName: "Emmanuel Samson",
       bio: "The architect of our mobile and backend solutions, Samson crafts robust systems with ease.",
       linkedIn: linkedin,
-      link: "https://google.com/",
+      link: "https://www.linkedin.com/in/ifeanyidotdev",
       mail: mail,
-      mailAddress: "",
+      mailAddress: "ifeanyisampson@nuxalle.com",
     },
     {
       id: 6,
@@ -79,9 +79,9 @@ const TeamMate = () => {
       fullName: "Yetunde Yusuf",
       bio: "Yetunde, our creative genius, crafts intuitive and visually stunning solutions, ensuring exceptional user experiences.",
       linkedIn: linkedin,
-      link: "",
+      link: "http://linkedin.com/in/yetunde-yusuf-07bb98197",
       mail: mail,
-      mailAddress: "",
+      mailAddress: "yetundeyusuf@nuxalle.com",
     },
   ];
   return (
@@ -91,50 +91,42 @@ const TeamMate = () => {
 
       {/* Team  */}
       <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container lg:mt-20 ">
-        {teamMembers.map(
-          ({
-            id,
-            role,
-            fullName,
-            bio,
-            image,
-            linkedIn,
-            link,
-            mail,
-            mailAddress,
-          }) => (
-            <div key={id} className=" flex flex-col items-center ">
-              <Image
-                src={image}
-                alt=""
-                width={150}
-                height={150}
-                className="rounded-full border-[5px] border-primary -mb-16"
-              />
-              <div className="flex flex-col flex-grow gap-8 items-center shadow-[0_2px_4px_0_#00000040] rounded-b-lg rounded-t-[20px] p-6 pt-20">
-                <div>
-                  <h2 className="text-[#B0B0B0] text-sm text-center">{role}</h2>
-                  <h1 className="font-bold text-xl text-center">{fullName}</h1>
-                </div>
-                <p className="text-center text-sm">{bio}</p>
+        {teamMembers.map((member) => (
+          <div key={member.id} className=" flex flex-col items-center ">
+            <Image
+              src={member.image}
+              alt=""
+              width={150}
+              height={150}
+              className="rounded-full border-[5px] border-primary -mb-16"
+            />
+            <div className="flex flex-col flex-grow gap-8 items-center shadow-[0_2px_4px_0_#00000040] rounded-b-lg rounded-t-[20px] p-6 pt-20">
+              <div>
+                <h2 className="text-[#B0B0B0] text-sm text-center">
+                  {member.role}
+                </h2>
+                <h1 className="font-bold text-xl text-center">
+                  {member.fullName}
+                </h1>
+              </div>
+              <p className="text-center text-sm">{member.bio}</p>
 
-                <div className="flex gap-2">
-                  <a href={link} target="_blank" rel="noopener noreferrer">
-                    {" "}
-                    <Image src={linkedIn} alt="" width={30} />
-                  </a>
-                  <a
-                    href={`mailto:${mailAddress}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Image src={mail} alt="Email" width={30} />
-                  </a>
-                </div>
+              <div className="flex gap-2">
+                <a href={member.link} target="_blank" rel="noopener noreferrer">
+                  {" "}
+                  <Image src={member.linkedIn} alt="" width={30} />
+                </a>
+                <a
+                  href={`mailto:${member.mailAddress}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image src={mail} alt="Email" width={30} />
+                </a>
               </div>
             </div>
-          )
-        )}
+          </div>
+        ))}
       </section>
     </div>
   );

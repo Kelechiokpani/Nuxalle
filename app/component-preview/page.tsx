@@ -1,4 +1,5 @@
 import PageLayout from "@/components/layouts/page-layout";
+import { ComingSoonOr404 } from "@/components/molecules/ComingSoonOr404";
 import BlogCard from "@/components/molecules/BlogCard";
 import LetsChat from "@/components/molecules/lets-chat";
 import { OurProduct } from "@/components/molecules/OurProduct";
@@ -15,12 +16,12 @@ export default function Page() {
       chat={false}
     >
       <div className="py-20 container">
+        <ComingSoonOr404 type="404" />
         <LetsChat />
         <Team />
         <OurProject />
-        <OurProduct/>
-        <BlogCard/>
-      
+        <OurProduct />
+        <BlogCard />
       </div>
     </PageLayout>
   );
