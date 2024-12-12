@@ -12,7 +12,7 @@ export default function Page() {
       }}
       chat={true}
     >
-      <div className=" p-20 gap-y-5 bg-dark">
+      <div className=" px-5 py-10 bg-dark">
         <ComingSoonOr404 type="coming-soon" />
         {/* <OurProject />
         <OurProject /> */}
