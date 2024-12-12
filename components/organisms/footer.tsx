@@ -39,7 +39,7 @@ export default function Footer() {
         },
         {
           label: "affiliate",
-          path: "/affiliate",
+          path: "/affiliates",
         },
       ],
     },
