@@ -4,20 +4,28 @@ import BlogCard from "../BlogCard";
 import { icons } from "@/public/assets/icons";
 import Link from "next/link";
 
-export default function LatestPosts() {
+export default function LatestPosts({
+  theme = "dark",
+  dashColor = "bg-white",
+  textColor = "text-white",
+}: {
+  theme?: "dark" | "light";
+  dashColor?: string;
+  textColor?: string;
+}) {
   return (
     <div className="space-y-16">
       <HeadingComponent
         title="RECENT BLOG POST"
         subtitle="Read Our Latest Posts"
         textSize="text-3xl"
-        dashColor="bg-white"
-        textColor="text-white"
+        dashColor={dashColor}
+        textColor={textColor}
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
         {[1, 2, 3].map((blog, index) => (
-          <BlogCard key={index} theme="dark" />
+          <BlogCard key={index} theme={theme} />
         ))}
       </div>
       <div className="flex justify-center">

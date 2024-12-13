@@ -1,0 +1,105 @@
+"use client";
+
+import React, { useState } from "react";
+import { SiteLayout } from "@/components/layouts/website-layout";
+import LetsChat from "@/components/molecules/lets-chat";
+import Loader from "@/components/atoms/Loader";
+import Image from "next/image";
+import avatar from "../../public/assets/GroupAvatar.png";
+
+export default function Page() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const validateEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!validateEmail.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    setError("");
+    setLoading(true);
+
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) {
+        console.log("You have successfully joined the waitlist!");
+        setEmail("");
+      } else {
+        console.log("Failed to join the waitlist.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <SiteLayout>
+      <div className=" bg-dark pt-20 px-5">
+        <div className="bg-dark flex flex-col bg-[url('/assets/global-bg.png')] bg-cover">
+          <div className="w-full max-w-[1022px] mx-auto flex flex-col gap-9 items-center">
+            <Image src={avatar} alt="avatar" />
+            <h1 className="text-white text-3xl font-bold text-center md:text-6xl w-full max-w-[759px] ">
+              Be the First to Experience the Future – Join Our Waitlist Now!
+            </h1>
+            <p className="text-center font-normal text-white text-xl md:text-2xl">
+              Join the waitlist to be among the first to experience
+              Nucord&apos;s groundbreaking innovations. Get priority access to
+              new features, exclusive updates, and special offers before anyone
+              else.
+            </p>
+            {/* Email Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col items-center gap-3 w-full max-w-[617px]"
+            >
+              <div className="flex flex-col gap-4 md:flex-row  w-full">
+                <input
+                  className="bg-[#303030] px-4 py-3 rounded-xl outline-0 text-white flex-grow"
+                  type="text"
+                  placeholder="Your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+
+                <button
+                  className="bg-primary px-5 py-[10px] rounded-[8px] text-white shrink-0"
+                  disabled={loading}
+                >
+                  {loading ? (
+                    <Loader color="#ffffff" size={15} />
+                  ) : (
+                    "Join Waitlist"
+                  )}
+                </button>
+              </div>
+              {error && <p className="text-red-500 text-sm">{error}</p>}
+            </form>
+          </div>
+        </div>
+
+        {/* Coming soon design */}
+
+        <div className="mt-20 mx-5 my-10 container">
+          <Image
+            src={"/assets/Coming-Soon.png"}
+            alt="coming soon"
+            height={252}
+            width={1300}
+          />
+        </div>
+
+        {/* Lets Chat component */}
+        <LetsChat />
+      </div>
+    </SiteLayout>
+  );
+}

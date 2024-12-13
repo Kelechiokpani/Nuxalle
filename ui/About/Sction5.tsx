@@ -1,44 +1,71 @@
+ "use client"
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import React from "react";
+import styled from 'styled-components';
 
 const Section5 = () => {
-  const content = [
+  const content:any = [
     {
       title: "Comprehensive",
-      content:
-        "We employ in-depth examination of your business model and provide comprehensive, yet cost-effective solutions.",
-      titleColor: "#0778FD", // Example color
+      titleColor: "#0778FD", 
+      content:[
+        'We employ in-depth examination',
+        'of your business model and',
+        'provide comprehensive, yet',
+        'cost-effective solutions.',
+      ]
+   
     },
     {
       title: "Committed Timelines",
-      content:
-        "We take pride in our ability to work within deadlines while consistently exceeding client expectations",
-
-      titleColor: "#0778FD", // Example color
+      titleColor: "#0778FD",
+      content:[
+        'We take pride in our ability to',
+        'work within deadlines while',
+        'consistently exceeding client expectations',
+      ]
+    
     },
     {
       title: "Quality Services",
-      content:
-        "With a team led by a strong growth mindset, you can expect. nothing less than excellence in our approach and quality in our services",
-      titleColor: "#0778FD", // Example color
+      titleColor: "#0778FD", 
+      content:[
+        'With a team led by a strong',
+        'growth mindset, you can expect.',
+        'nothing less than excellence in',
+        'our approach and quality in our services',
+        
+      ]
     },
     {
       title: "Customized Solution",
-      content:
-        "Our solutions and services are tailored to specifically meet client needs and provide desired results",
       titleColor: "#0778FD",
+      content:[
+        'Our solutions and services are',
+        'tailored to specifically meet',
+        'client needs and provide desired results',
+      ]
     },
     {
       title: "Strategic Approach",
-      content:
-        "Through research and expertise, our solution-oriented consultants provide strategic approaches that our clients can use to effectively succeed in a competitive industry",
       titleColor: "#0778FD",
+      content:[
+        'hrough research and expertise',
+        'our solution-oriented',
+        'consultants provide strategic',
+        'approaches that our clients can',
+        'to effectively succeed in a competitive industry'
+      ]
     },
     {
       title: "Flexible Pricing",
-      content:
-        "With Nuxalle, you can expect high-quality services at flexible and budget-friendly rates, all while achieving optimal results and productivity",
       titleColor: "#0778FD",
+      content:[
+        'With Nuxalle, you can expect',
+        'high-quality services at flexible',
+        'and budget-friendly rates, all',
+        'while achieving optimal results and productivity'
+      ]
     },
   ];
 
@@ -52,31 +79,34 @@ const Section5 = () => {
     >
       <div className="space-y-6 py-10 container">
         <HeadingComponent title={title} subtitle={subtitle} dashColor="bg-white" />
-        <div className="">
-          <div className="lg:mt-20 grid grid-cols-1 md:grid-cols-2 gap-10 p-6">
-            {/*<div className="flex flex-col md:flex-row justify-between p-6 lg:p-28 pt-10">*/}
-            {content.map((section, index) => (
-              <div
-                key={index}
-                // className="md:w-1/2 mb-6 md:mb-0 lg:p-8"
-                className="lg:p-8"
-              >
-                <h2
-                  className="text-3xl font-bold mb-8"
-                  style={{ color: section.titleColor }}
-                >
+          <div className="lg:mt-20 grid grid-cols-1 md:grid-cols-2 gap-10"  style={{marginTop:"6rem"}}>
+            {content.map((section:any, index:any) => (
+              <ResponsiveDiv key={index}   className="lg:p-4 lg:p-4 lg:pl-40">
+                <h2 className="text-3xl font-bold mb-8" style={{ color: section.titleColor }}>
                   {section.title}
                 </h2>
                 <p className="text-muted-foreground mb-8 ax-w-lg mx-auto">
-                  {section.content}{" "}
+                      {section?.content?.map((paragraph:any, idx: number) => (
+                               <p key={idx} className="text-muted-foreground mb-3">
+                                   {paragraph}
+                              </p>
+                         ))}
                 </p>
-              </div>
+              </ResponsiveDiv>
             ))}
-          </div>{" "}
         </div>
       </div>
     </div>
   );
 };
+
+
+const ResponsiveDiv = styled.div`
+  padding-left: 10rem;
+
+  @media (max-width: 1024px) { 
+    padding-left: 2rem; 
+  }
+`;
 
 export default Section5;

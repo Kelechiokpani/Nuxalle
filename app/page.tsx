@@ -1,3 +1,4 @@
+"use client";
 import { SiteLayout } from "@/components/layouts/website-layout";
 import Button from "@/components/atoms/button";
 import Image from "next/image";
@@ -10,8 +11,10 @@ import OurProducts from "@/components/molecules/home/our-products";
 import OurWorkflow from "@/components/molecules/home/our-workflow";
 import Testimonial from "@/components/molecules/home/Testimonial";
 import LatestPosts from "@/components/molecules/home/latest-posts";
+import { useRouter } from "nextjs-toploader/app";
 
 export default function Home() {
+  const router = useRouter();
   return (
     <SiteLayout>
       <HeroSession />
@@ -32,6 +35,7 @@ export default function Home() {
                     title={card.title}
                     description={card.description}
                     buttonLabel="Learn More"
+                    link={card.link}
                   />
                 ))}
               </div>
@@ -43,7 +47,7 @@ export default function Home() {
           <div className="container">
             <HeadingComponent
               title="ABOUT US"
-              subtitle="We Do What It Takes For Business Growth."
+              subtitle="We Do What It Takes For Your Business Growth"
               textSize="text-3xl"
               dashColor="bg-white"
               textColor="text-white"
@@ -53,8 +57,9 @@ export default function Home() {
               <div className="flex flex-col md:flex-row gap-16 items-center">
                 <div className="w-full md:w-1/2 text-base font-normal space-y-7 pr-2">
                   <p>
-                    At <span className="text-primary">Nuxalle,</span> We have a unique approach to solving problems
-                    that is proven, tested and result oriented.
+                    At <span className="text-primary">Nuxalle,</span> We have a
+                    unique approach to solving problems that is proven, tested
+                    and result oriented.
                   </p>
                   <p>
                     We&#39;re not just a company, we&#39;re a gateway to a world
@@ -69,7 +74,10 @@ export default function Home() {
                     business, or a large enterprise, we have something
                     extraodinary to offer your brand.
                   </p>
-                  <Button label="More Info" />
+                  <Button
+                    label="More Info"
+                    onClick={() => router.push("/about")}
+                  />
                 </div>
                 <div className="w-full md:w-1/2">
                   <Image
@@ -87,15 +95,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section 
-            style={{
-              backgroundImage:
-                "url('/assets/images/value_bg.png')",
-              backgroundPosition: "top center",
-              backgroundRepeat: "no-repeat",
-              backgroundSize: "cover"
-            }}
-            className="relative pt-10 pb-14"
+        <section
+          style={{
+            backgroundImage: "url('/assets/images/value_bg.png')",
+            backgroundPosition: "top center",
+            backgroundRepeat: "no-repeat",
+            backgroundSize: "cover",
+          }}
+          className="relative pt-10 pb-14"
         >
           <div className="container">
             <HeadingComponent
@@ -121,7 +128,10 @@ export default function Home() {
                       introducing African businesses to tools that drive growth
                       and efficiency
                     </p>
-                    <Button label="More Info" />
+                    <Button
+                      label="More Info"
+                      onClick={() => router.push("/affiliate")}
+                    />
                   </div>
                 </div>
 
@@ -139,15 +149,20 @@ export default function Home() {
                 <div className="w-full lg:w-1/3">
                   <div className="lg:space-y-10 w-full lg:max-w-[280px] grid grid-cols-2 lg:grid-cols-1 gap-10 lg:gap-0 m-auto">
                     <div>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">24/7 Support</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">
+                        24/7 Support
+                      </h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
                         Dedicated assistance whenever you need it
                       </p>
                     </div>
                     <div>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">1200+</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">
+                        1200+
+                      </h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
-                        Aiming to onboard over 1,200 partners to drive growth across Africa by 2025
+                        Aiming to onboard over 1,200 partners to drive growth
+                        across Africa by 2025
                       </p>
                     </div>
                     <div>
@@ -159,7 +174,9 @@ export default function Home() {
                       </p>
                     </div>
                     <div>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">100% Satisfaction</h1>
+                      <h1 className="text-2xl sm:text-3xl font-bold text-primary">
+                        100% Satisfaction
+                      </h1>
                       <p className="text-sm font-[500] text-dark pt-2.5">
                         Your success and satisfaction are our priority
                       </p>
@@ -170,7 +187,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
+
         <section className="bg-dark text-white pt-10">
           <div className="container space-y-16">
             <LatestPosts />

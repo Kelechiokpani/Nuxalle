@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useRef } from "react";
 import Image from "next/image";
@@ -7,14 +7,16 @@ import ServiceCard from "@/components/atoms/ServiceCard";
 import { serviceLayerData, contentBlocks } from "@/constants";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 
-import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperType } from 'swiper';
-import 'swiper/css';
-import { Autoplay } from 'swiper/modules';
+import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
+import "swiper/css";
+import { Autoplay } from "swiper/modules";
 
 interface SectionProps {
   title: string;
   subtitle: string;
+  id?: string;
+
   data: Array<{
     id: number;
     icon: string;
@@ -31,51 +33,52 @@ interface ContentBlockProps {
   reverse?: boolean;
 }
 export default function Page() {
-    
-    const ServiceBlock = ({ title, subtitle, data }: SectionProps) => {
-        const swiperRef = useRef<SwiperType | null>(null);
-        
-        return (
-            <div className="pb-16">
-                <HeadingComponent title={title} subtitle={subtitle} />
-                
-                <div className="pt-10 lg:pt-20">
-                    <Swiper
-                        onSwiper={(swiper) => {
-                            swiperRef.current = swiper;
-                        }}
-                        slidesPerView={1}
-                        spaceBetween={24}
-                        loop={true}
-                        speed={1000}
-                        grabCursor={true}
-                        autoplay={{
-                            delay: 10000,
-                            disableOnInteraction: false,
-                            // pauseOnMouseEnter: true,
-                        }}
-                        modules={[Autoplay]}
-                        breakpoints={{
-                            //  640: { slidesPerView: 2 },
-                            768: { slidesPerView: 2 },
-                            1024: { slidesPerView: 3 },
-                        }}
-                       
-                    >
-                        {data.map((card) => (
-                            <SwiperSlide key={card.id} className="flex items-stretch lg:mt-10">
-                                <ServiceCard
-                                    icon={card.icon}
-                                    title={card.title}
-                                    description={card.description}
-                                />
-                            </SwiperSlide> 
-                        ))}
-                    </Swiper>
-                </div>
-            </div>
-        )
-    };
+  const ServiceBlock = ({ title, subtitle, data, id }: SectionProps) => {
+    const swiperRef = useRef<SwiperType | null>(null);
+
+    return (
+      <div className="pb-16" id={id}>
+        <HeadingComponent title={title} subtitle={subtitle} />
+
+        <div className="pt-10 lg:pt-20">
+          <Swiper
+            onSwiper={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            slidesPerView={1}
+            spaceBetween={24}
+            loop={true}
+            speed={1000}
+            grabCursor={true}
+            autoplay={{
+              delay: 10000,
+              disableOnInteraction: false,
+              // pauseOnMouseEnter: true,
+            }}
+            modules={[Autoplay]}
+            breakpoints={{
+              //  640: { slidesPerView: 2 },
+              768: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+            }}
+          >
+            {data.map((card) => (
+              <SwiperSlide
+                key={card.id}
+                className="flex items-stretch lg:mt-10"
+              >
+                <ServiceCard
+                  icon={card.icon}
+                  title={card.title}
+                  description={card.description}
+                />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      </div>
+    );
+  };
 
   const ContentBlock = ({
     title,
@@ -90,8 +93,12 @@ export default function Page() {
       } items-center gap-14 sm:gap-10 w-full text-white pb-16 lg:pb-24`}
     >
       <div className="w-full sm:w-1/2 md:px-4">
-        <h1 className="text-primary text-2xl xl:text-3xl font-bold mb-5">{title}</h1>
-        <p className="text-sm md:text-base xl:text-xl font-normal">{description}</p>
+        <h1 className="text-primary text-2xl xl:text-3xl font-bold mb-5">
+          {title}
+        </h1>
+        <p className="text-sm md:text-base xl:text-xl font-normal">
+          {description}
+        </p>
       </div>
       <div className="w-full sm:w-1/2 md:px-4">
         <Image src={imageSrc} alt={imageAlt} width={508} height={322} />
@@ -110,16 +117,19 @@ export default function Page() {
       <div className="pt-10 xl:pt-20">
         <section className="px-20 sm:pb-10 container m-auto">
           <ServiceBlock
+            id="#digital-products"
             title="DIGITAL PRODUCTS"
             subtitle="We Bring your Digital Products to Life"
             data={serviceLayerData.digitalProducts}
           />
           <ServiceBlock
+            id="#it-consulting"
             title="IT CONSULTING"
             subtitle="We offer the Best IT Consultation"
             data={serviceLayerData.digitalServices}
           />
           <ServiceBlock
+            id="#digital-services"
             title="DIGITAL SERVICES"
             subtitle="Our Digital Services are Top-Notch"
             data={serviceLayerData.itConsulting}
@@ -128,7 +138,6 @@ export default function Page() {
 
         <section className="bg-dark">
           <div className="px-20 pt-10 xl:pt-20 container m-auto">
-            
             <HeadingComponent
               dashColor="bg-white"
               textColor="text-white"

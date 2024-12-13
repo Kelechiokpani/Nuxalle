@@ -7,11 +7,18 @@ import { icons } from "@/public/assets/icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-const { call, location, mail, x, facebook, instagram, linkedIn } = icons;
+const { call, mail, x, facebook, instagram, linkedIn } = icons;
 
 interface IconTextProps {
   icon: React.ReactNode;
@@ -78,7 +85,9 @@ export default function Page() {
               </div>
 
               <div className="mb-4 lg:mb-16">
-                <IconText icon={call} text="+234 123 456 7890" />
+                <a href="https://wa.link/eoivj7" target="_blank">
+                  <IconText icon={call} text="+234 811 414 4551" />
+                </a>
                 <IconText
                   icon={mail}
                   text={
@@ -87,33 +96,33 @@ export default function Page() {
                     </a>
                   }
                 />
-                <IconText icon={location} text="Nigeria" />
+                {/* <IconText icon={location} text="Nigeria" /> */}
               </div>
 
               <div className="relative z-10 flex space-x-10 sm:hidden lg:flex lg:mt-8 mb-10">
                 <a
-                  href="https://www.linkedin.com"
+                  href="https://www.linkedin.com/company/nuxalle/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {linkedIn}
                 </a>
                 <a
-                  href="https://www.facebook.com"
+                  href="https://web.facebook.com/nuxalle"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {facebook}
                 </a>
                 <a
-                  href="https://www.instagram.com"
+                  href="https://x.com/nuxalle"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   {x}
                 </a>
                 <a
-                  href="https://www.instagram.com"
+                  href="https://www.instagram.com/nuxalle/"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -123,7 +132,6 @@ export default function Page() {
             </div>
 
             <div className="w-full lg:flex-1 pt-12 px-2 lg:px-10 relative">
-             
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)}>
                   <div className="flex flex-col sm:flex-row gap-6 mb-10">
@@ -250,7 +258,7 @@ export default function Page() {
                   <div className="inline-flex justify-end w-full mt-6">
                     <Button label="Send Message" className="lg:h-16" />
                   </div>
-                   <div className="bg-[url('/assets/letter_send.png')] bg-no-repeat bg-contain bg-bottom h-20 mr-32 sm:mr-16 lg:mr-4 lg:h-32"></div>
+                  <div className="bg-[url('/assets/letter_send.png')] bg-no-repeat bg-contain bg-bottom h-20 mr-32 sm:mr-16 lg:mr-4 lg:h-32"></div>
                 </form>
               </Form>
             </div>

@@ -7,10 +7,12 @@ import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import Button from "../atoms/button";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { useRouter } from "nextjs-toploader/app";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
 
   const navlinks = [
     { label: "Home", path: "/" },
@@ -50,8 +52,16 @@ export default function Header() {
 
         {/* Mobile/Tablet Menu Toggle Button */}
         <div className="">
-            <Button label="Book a call" className="hidden lg:block" />
-          <button onClick={toggleMenu} aria-label="Toggle menu" className="lg:hidden">
+          <Button
+            label="Book a call"
+            className="hidden lg:block"
+            onClick={() => router.push("/book-an-appointment")}
+          />
+          <button
+            onClick={toggleMenu}
+            aria-label="Toggle menu"
+            className="lg:hidden"
+          >
             {isOpen ? (
               <AiOutlineClose className="w-8 h-8 text-white transition-transform duration-300 transform rotate-180" />
             ) : (
@@ -61,7 +71,7 @@ export default function Header() {
         </div>
 
         {isOpen && (
-          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform bg-dark">
+          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform bg-dark h-[100vh]">
             {navlinks.map((nav, index) => (
               <li key={index}>
                 <Link
@@ -79,7 +89,10 @@ export default function Header() {
               </li>
             ))}
             <div className="flex">
-              <Button label="Book a call" />
+              <Button
+                label="Book a call"
+                onClick={() => router.push("/book-an-appointment")}
+              />
             </div>
           </ul>
         )}

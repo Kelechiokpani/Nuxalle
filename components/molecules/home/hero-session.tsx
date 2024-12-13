@@ -1,13 +1,14 @@
-"use client"; 
+"use client";
 
 import Button from "@/components/atoms/button";
 import { icons } from "@/public/assets/icons";
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "nextjs-toploader/app";
 import React from "react";
 import { ReactTyped } from "react-typed";
 
 function HeroSession() {
+  const router = useRouter();
   return (
     <div className="bg-dark pb-40 pt-20">
       <section className="container">
@@ -21,25 +22,32 @@ function HeroSession() {
                 We provide{" "}
                 <span className="text-primary">digital solution </span> for{" "}
                 <span className="text-primary">
-                 <ReactTyped
-                    strings={['Improved Visibility', 'Enhanced Performance', 'Optimized Results']}
+                  <ReactTyped
+                    strings={[
+                      "Improved Visibility",
+                      "Enhanced Performance",
+                      "Optimized Results",
+                    ]}
                     typeSpeed={100}
                     backSpeed={100}
                     backDelay={3000}
                     loop
-                />
+                  />
                 </span>
               </h1>
               <p className="font-normal sm:text-base text-[#B0B0B0] mb-10">
-                We are a digital transformation company harnessing  the power of technology 
-                to redefine the way businesses operate.With a globally distributed team of passionate
-                experts we collaborate closely with clients around the world to tackle real challenges 
-                head-on. Our passion lies in developing and offering products and services that solve real-world 
-                challenges, empowering businesses to thrive in a digital-first landscape.
+                We are a digital transformation company harnessing the power of
+                technology to redefine the way businesses operate.With a
+                globally distributed team of passionate experts we collaborate
+                closely with clients around the world to tackle real challenges
+                head-on. Our passion lies in developing and offering products
+                and services that solve real-world challenges, empowering
+                businesses to thrive in a digital-first landscape.
               </p>
-              <Link href="/contact">
-                <Button label="Contact Us" className="px-9"/>
-              </Link>
+              <Button
+                label="Contact Us"
+                onClick={() => router.push("/contact")}
+              />
             </div>
           </div>
           <div className="w-full lg:w-1/2">
@@ -51,34 +59,34 @@ function HeroSession() {
                   fill
                   className="object-cover rounded-[23px]"
                 />
-                
-                <div className="flex items-center gap-2 sm:gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute top-[21px] -left-[25px] sm:top-[45px] lg:-left-[32px] lg:top-[35px] xl:-left-[75px]">
-                    {icons.bulb}
 
-                    <div className="flex-1">
-                      <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
-                       At Nuxalle, We Reimagine <br /> What is Possible{" "}
-                      </h2>
-                    </div>
+                <div className="flex items-center gap-2 sm:gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute top-[21px] -left-[25px] sm:top-[45px] lg:-left-[32px] lg:top-[35px] xl:-left-[75px]">
+                  {icons.bulb}
+
+                  <div className="flex-1">
+                    <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
+                      At Nuxalle, We Reimagine <br /> What is Possible{" "}
+                    </h2>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute bottom-[30px] -left-[25px] md:bottom-[30px] lg:-left-[32px] xl:-left-[75px]">
-                    {icons.flash}
+                  {icons.flash}
 
-                    <div className="flex-1">
-                      <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
-                        We always deliver <br /> faster than Expected 
-                      </h2>
-                    </div>
+                  <div className="flex-1">
+                    <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
+                      We always deliver <br /> faster than Expected
+                    </h2>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2 sm:gap-3 bg-white py-2.5 px-3 rounded-[8px] absolute top-[160px] -right-[35px] sm:-right-[65px] sm:top-[230px] lg:-right-[60px] xl:-right-[70px]">
-                    {icons.cube}
-                    <div className="flex-1">
-                      <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
-                        We Think Like there is no <br /> Box
-                      </h2>
-                    </div>
+                  {icons.cube}
+                  <div className="flex-1">
+                    <h2 className="text-xs sm:font-[500] sm:text-base text-dark">
+                      We Think Like there is no <br /> Box
+                    </h2>
+                  </div>
                 </div>
-              </div>           
+              </div>
             </div>
           </div>
         </div>
