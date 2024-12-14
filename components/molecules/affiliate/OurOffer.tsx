@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/atoms/button";
+import { icons } from "@/public/assets/icons";
 
 const OurOffer = () => {
     const affiliateBenefits = [
@@ -41,14 +42,10 @@ const OurOffer = () => {
                                         <span className="text-primary relative before:absolute before:w-2 before:h-2 before:rounded-full before:bg-primary before:top-1/2 before:transform before:-translate-y-1/2 before:left-[-22px]">{benefit.title}:</span> {benefit.desc}
                                     </p>
                                 ))}
-                            </div>
-                            <Link href="/affiliates/sign-up">
-                                <Button label="Start Now" className="mt-8" />
-                            </Link>
-                            
+                            </div> 
                         </div>
                         <div className="w-full lg:w-1/2">
-                            <div className="relative w-full h-[400px] max-w-[334px] sm:max-w-[400px] sm:h-[480px] lg:h-[681px] lg:max-w-[505px] m-auto lg:ml-auto rounded-[22px]">
+                            <div className="relative w-full h-[400px] max-w-[334px] sm:max-w-[400px] sm:h-[480px] lg:h-[675px] lg:max-w-[505px] m-auto lg:ml-auto rounded-[22px]">
                                 <Image
                                     src="/assets/images/affiliate/img-01.png"
                                     alt="hero image"
@@ -57,7 +54,13 @@ const OurOffer = () => {
                                 />
                             </div>
                         </div>
-                    </div>  
+                    </div> 
+                    <Link href="/affiliates/sign-up">
+                        <Button className="flex items-center space-x-3 py-4 mt-8 xl:-mt-9">
+                            <span>Start Now</span>
+                            <span className="chevronRight">{icons.angleRight}</span>
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </section>

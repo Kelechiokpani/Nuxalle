@@ -86,14 +86,14 @@ const Feedback = () => {
                                     alt="three line"
                                     width={50}
                                     height={50}
-                                    className="-right-[30px] absolute -bottom-[30px]"
+                                    className="-right-[25px] sm:-right-[30px] absolute -bottom-[30px]"
                                 />
                                  <Image
                                     src="/assets/images/affiliate/img-04.png"
                                     alt="three line"
                                     width={50}
                                     height={50}
-                                    className="-left-[30px] absolute -top-[30px]"
+                                    className="-left-[25px] sm:-left-[30px] absolute -top-[30px]"
                                 />
                                 <button className="angleLeft" onClick={previous}>
                                     {angleLeft}

@@ -45,9 +45,16 @@ function HeroSession() {
                 businesses to thrive in a digital-first landscape.
               </p>
               <Button
+                label="Book a Call"
+                className="lg:hidden mr-6"
+                onClick={() => router.push("/book-an-appointment")}
+              />
+              <Button
                 label="Contact Us"
+                className="border border-primary bg-transparent lg:bg-primary"
                 onClick={() => router.push("/contact")}
               />
+              
             </div>
           </div>
           <div className="w-full lg:w-1/2">
