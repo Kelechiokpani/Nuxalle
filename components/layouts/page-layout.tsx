@@ -1,9 +1,8 @@
 import React from "react";
 import { SiteLayout } from "./website-layout";
 import LetsChat from "../molecules/lets-chat";
-import vector from "../../public/assets/Vector.png"
+import vector from "../../public/assets/Vector.png";
 import Image from "next/image";
-
 
 export default function PageLayout({
   children,
@@ -21,8 +20,8 @@ export default function PageLayout({
     <SiteLayout>
       <div className="h-[350px] bg-dark flex flex-col justify-end pb-20 bg-[url('/assets/global-bg.png')] bg-cover">
         <div className="container flex flex-col gap-4 items-center">
-          <h1 className="text-white text-6xl font-bold text-center flex lg:gap-4">
-            {header.title}  <Image src={vector} alt="vector" className="mb-9"/>
+          <h1 className="text-white text-4xl font-bold text-center flex md:text-6xl lg:gap-4">
+            {header.title} <Image src={vector} alt="vector" className="mb-9" />
           </h1>
           <p className="text-center font-normal text-white max-w-xl">
             {header.sub_title}
