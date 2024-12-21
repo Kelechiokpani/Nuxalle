@@ -301,3 +301,104 @@ export const testimonialData = [
     image: "/assets/images/home/Emmanuel.png",
   },
 ];
+
+export const cardData = [
+  {
+    imageSrc: "/assets/about/SF1.png",
+    firstText: [
+      { text: "Relentless pursuit of the", color: "text-black" },
+      { text: " highest quality ", color: "text-primary" },
+      { text: "in everything we do", color: "text-black" },
+    ],
+    secondText: [
+      { text: "We are committed to", color: "text-black" },
+      { text: " delivering", color: "text-primary" },
+      { text: " highest quality ", color: "text-primary" },
+      { text: "products and services.", color: "text-black" },
+    ],
+  },
+  {
+    imageSrc: "/assets/about/SF2.png",
+    firstText: [
+      { text: "Challenging the status quo and finding", color: "text-black" },
+      { text: " groundbreaking solutions.", color: "text-primary" },
+    ],
+    secondText: [
+      { text: "We are driven to ", color: "text-black" },
+      { text: "create solutions", color: "text-primary" },
+      {
+        text: " that push boundaries and solve real-world problems.",
+        color: "text-back",
+      },
+    ],
+  },
+  {
+    imageSrc: "/assets/about/SF3.png",
+    firstText: [
+      { text: "Creating", color: "text-primary" },
+      { text: " products and services ", color: "text-primary" },
+      { text: " that make a ", color: "text-primary" },
+      { text: " in the world.", color: "text-black" },
+    ],
+    secondText: [
+      { text: "We aim to", color: "text-black" },
+      { text: " change the world", color: "text-primary" },
+      {
+        text: " through our products, services, and business practices.",
+        color: "text-black",
+      },
+    ],
+  },
+  {
+    imageSrc: "/assets/about/SF4.png",
+    firstText: [
+      { text: "Prioritizing the", color: "text-black" },
+      { text: " needs and desires", color: "text-primary" },
+      { text: " of our customers above all else", color: "text-black" },
+    ],
+    secondText: [
+      { text: "We ensure our", color: "text-black" },
+      { text: " customer satisfaction ", color: "text-primary" },
+      {
+        text: " drives every decision and action we take.",
+        color: "text-black",
+      },
+    ],
+  },
+  {
+    imageSrc: "/assets/about/SF5.png",
+    firstText: [
+      { text: "Respecting ", color: "text-black" },
+      { text: "diverse perspectives", color: "text-primary" },
+      { text: " and ", color: "text-black" },
+      { text: " backgrounds ", color: "text-primary" },
+      {
+        text: " -a culture where teamwork and creativity thrive.",
+        color: "text-black",
+      },
+    ],
+    secondText: [
+      { text: "We are committed to building", color: "text-black" },
+      { text: " meaningful partnerships", color: "text-primary" },
+      { text: " that drive collective success.", color: "text-primary" },
+    ],
+  },
+  {
+    imageSrc: "/assets/about/SF6.png",
+    firstText: [
+      { text: "Fostering a culture where", color: "text-black" },
+      {
+        text: " people enjoy their work, take initiative,",
+        color: "text-primary",
+      },
+      { text: " and", color: "text-black" },
+      { text: " decisions.", color: "text-primary" },
+    ],
+    secondText: [
+      { text: "We are", color: "text-black" },
+      { text: " driven, enthusiastic, ", color: "text-primary" },
+      { text: " and have a ", color: "text-black" },
+      { text: " strong work ethic.", color: "text-primary" },
+    ],
+  },
+];

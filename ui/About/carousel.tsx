@@ -79,7 +79,7 @@ const Carousel = () => {
         {slidesData.map((slide, index: number) => (
           <SwiperSlide key={index}>
             <div className="flex items-center justify-center">
-              <SlideContent className="w-full">
+              <SlideContent className="w-full ">
                 <SlideContainer className="flex items-center justify-center">
                   <div>
                     <h2
@@ -126,15 +126,10 @@ const Carousel = () => {
 
 const SlideContainer = styled.div`
   padding: 2rem;
-  width: 100%;
   margin-right: 1rem;
   border: 1px solid #2563eb;
   border-radius: 0.75rem;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-  // @media (min-width: 768px) {
-  //     width: 60%;
-  // }
 `;
 
 const SlideContent = styled.div`
