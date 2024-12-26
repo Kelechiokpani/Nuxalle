@@ -57,7 +57,7 @@ const Feedback = () => {
             id: 1,
             quote: "Partnering with Nuxalle as an affiliate has been a game-changer for my business. The high commission rates, easy-to-use marketing tools, and reliable support team have made it a seamless and rewarding experience. I’ve seen my revenue grow significantly since joining, and the real-time tracking feature allows me to monitor my progress effortlessly. Nuxalle truly values its affiliates and provides all the resources needed to succeed. I highly recommend joining their program!",
             author: "Victor",
-            subText: "Someone",
+            subText: "Software Engineer",
             image: "/assets/images/affiliate/img-01.png",
         },
         {
@@ -103,7 +103,7 @@ const Feedback = () => {
                                 </button>
                                 <Slider {...imageSettings}>
                                     {Feedbacks.map((feedback, index) => (
-                                        <div key={index} className="relative !flex !justify-center max-w-[320px] h-[400px] sm:max-w-[400px] sm:h-[480px] rounded-[20px] m-auto">
+                                        <div key={index} className="relative !flex !justify-center max-w-full h-[400px] sm:max-w-[400px] sm:h-[480px] rounded-[20px] m-auto">
                                             <Image 
                                                 src={feedback.image}
                                                 alt={feedback.image}
@@ -115,7 +115,7 @@ const Feedback = () => {
                                 </Slider>
                                 <Image
                                     src="/assets/images/affiliate/wave.png"
-                                    alt="three line"
+                                    alt="wave"
                                     width={146}
                                     height={35}
                                     className="m-auto pt-6"

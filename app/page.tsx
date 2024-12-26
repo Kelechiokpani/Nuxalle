@@ -89,7 +89,7 @@ export default function Home() {
                     alt=""
                     width={610}
                     height={480}
-                    className="object-cover"
+                    className="object-cover rounded-[23px]"
                   />
                 </div>
               </div>
