@@ -40,9 +40,11 @@ export default function Page() {
               All Blog Posts
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5].map((blog, index) => (
-                <BlogCard key={index} theme="dark" />
-              ))}
+              {Array(5)
+                .fill(null)
+                .map((blog, index) => (
+                  <BlogCard key={index} theme="dark" />
+                ))}
             </div>
           </div>
         </section>
