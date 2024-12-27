@@ -18,7 +18,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
-const { call, mail, x, facebook, instagram, linkedIn } = icons;
+const { call, mail, x, facebook, tiktok, instagram, linkedIn } = icons;
 
 interface IconTextProps {
   icon: React.ReactNode;
@@ -106,6 +106,13 @@ export default function Page() {
                   rel="noopener noreferrer"
                 >
                   {linkedIn}
+                </a>
+                <a
+                  href="https://www.tiktok.com/@nuxalle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {tiktok}
                 </a>
                 <a
                   href="https://web.facebook.com/nuxalle"

@@ -6,6 +6,8 @@ import LetsChat from "@/components/molecules/lets-chat";
 import Loader from "@/components/atoms/Loader";
 import Image from "next/image";
 import avatar from "../../public/assets/GroupAvatar.png";
+import { ToastContainer, toast, Bounce } from "react-toastify";
+import "react-toastify/ReactToastify.css";
 
 export default function Page() {
   const [email, setEmail] = useState("");
@@ -30,12 +32,14 @@ export default function Page() {
       });
       if (res.ok) {
         console.log("You have successfully joined the waitlist!");
+        toast.success("You have successfully joined the waitlist!");
         setEmail("");
       } else {
         console.log("Failed to join the waitlist.");
       }
     } catch (error) {
       console.error("Error:", error);
+      toast.error("Failed to join the waitlist.");
     } finally {
       setLoading(false);
     }
@@ -80,6 +84,7 @@ export default function Page() {
                     "Join Waitlist"
                   )}
                 </button>
+                <ToastContainer theme="dark" transition={Bounce} />
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form>

@@ -3,7 +3,6 @@ import { useRouter } from "nextjs-toploader/app";
 import React from "react";
 import Image from "next/image";
 import notFound from "../../public/assets/404.png";
-import comingSoon from "../../public/assets/ComingSoon2.png";
 import Button from "../atoms/button";
 import { ScrollIndicator } from "./ScrollIndicator";
 
@@ -24,10 +23,12 @@ export const ComingSoonOr404: React.FC<ComingSoonOr404Props> = ({ type }) => {
         {is404 ? (
           <Image src={notFound} alt="" />
         ) : (
-          <Image src={comingSoon} alt="" />
+          <h1 className="text-[70px] md:text-[90px] lg:text-[130px] text-center font-bold text-white">
+            Coming Soon
+          </h1>
         )}
       </div>
-      <div className=" space-y-3 text-center">
+      <div className=" space-y-2 text-center">
         <h1 className="font-bold text-[60px] text-[#F5F5F5]">
           {is404 ? "Ooops" : ""}
         </h1>

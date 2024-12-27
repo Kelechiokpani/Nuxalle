@@ -12,6 +12,10 @@ export default function Footer() {
       link: "https://www.linkedin.com/company/nuxalle/",
     },
     {
+      icon: icons.tiktok,
+      link: "https://www.tiktok.com/@nuxalle",
+    },
+    {
       icon: icons.facebook,
       link: "https://web.facebook.com/nuxalle",
     },
