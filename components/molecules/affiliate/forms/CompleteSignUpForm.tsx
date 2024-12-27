@@ -7,13 +7,20 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
-import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { CircleArrowLeft } from "lucide-react";
-import { useRouter } from "next/navigation";
 import SuccessModal from "@/components/molecules/affiliate/forms/SuccessModal";
-import { CompleteFormValidation } from '@/lib/validation';
+import { CompleteFormValidation } from "@/lib/validation";
+import { useRouter } from "nextjs-toploader/app";
 
 const CompleteSignUpForm = () => {
   const router = useRouter();
@@ -21,9 +28,12 @@ const CompleteSignUpForm = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [isOpen, setIsOpen] = useState(false);
 
-  const initialDataString = sessionStorage.getItem('initialData');
+  const initialDataString =
+    typeof sessionStorage !== "undefined"
+      ? sessionStorage.getItem("initialData")
+      : "";
   const initialData = initialDataString ? JSON.parse(initialDataString) : null;
-  
+
   const form = useForm<z.infer<typeof CompleteFormValidation>>({
     resolver: zodResolver(CompleteFormValidation),
     defaultValues: {
@@ -37,7 +47,7 @@ const CompleteSignUpForm = () => {
   const onSubmit = async (values: z.infer<typeof CompleteFormValidation>) => {
     setIsLoading(true);
     setErrorMessage("");
-    
+
     const completeData = {
       ...initialData,
       phone_number: values.phoneNumber,
@@ -45,22 +55,21 @@ const CompleteSignUpForm = () => {
       city: values.city,
       bio: values.message,
     };
-    
-    console.log(completeData);
-    
-    try {
-        const response = await axios.post("/api/register", completeData);
 
-        if (response.status === 201) {
-            console.log(`Registration successful`);
-            setIsOpen(true);
-            form.reset();
-            
-            sessionStorage.removeItem("initialData");
-            
-          } else {
-            setErrorMessage("Failed to register account. Please try again.");
-          }
+    console.log(completeData);
+
+    try {
+      const response = await axios.post("/api/register", completeData);
+
+      if (response.status === 201) {
+        console.log(`Registration successful`);
+        setIsOpen(true);
+        form.reset();
+
+        sessionStorage.removeItem("initialData");
+      } else {
+        setErrorMessage("Failed to register account. Please try again.");
+      }
     } catch {
       console.log("Registration failed");
       setErrorMessage("Failed to complete registration. Please try again.");
@@ -74,7 +83,10 @@ const CompleteSignUpForm = () => {
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
           <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
-            <div className="flex-1 space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>
+            <div
+              className="flex-1 space-x-1.5 flex items-center cursor-pointer"
+              onClick={() => router.back()}
+            >
               <CircleArrowLeft />
               <span>Go back</span>
             </div>
@@ -84,13 +96,14 @@ const CompleteSignUpForm = () => {
           </div>
 
           <div className="space-y-6 w-full xl:w-4/5">
-          
             <FormField
               control={form.control}
               name="phoneNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="affiliate-form__label">Phone Number</FormLabel>
+                  <FormLabel className="affiliate-form__label">
+                    Phone Number
+                  </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Phone Number"
@@ -108,7 +121,9 @@ const CompleteSignUpForm = () => {
               name="country"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="affiliate-form__label">Country</FormLabel>
+                  <FormLabel className="affiliate-form__label">
+                    Country
+                  </FormLabel>
                   <FormControl>
                     <Input
                       placeholder="Country"
@@ -144,7 +159,9 @@ const CompleteSignUpForm = () => {
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="affiliate-form__label">Message</FormLabel>
+                  <FormLabel className="affiliate-form__label">
+                    Message
+                  </FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="Message"
@@ -157,22 +174,22 @@ const CompleteSignUpForm = () => {
               )}
             />
             <Button
-                className="flex items-center justify-center w-full text-base md:text-xl"
-                type="submit"
-                disabled={isLoading}
+              className="flex items-center justify-center w-full text-base md:text-xl"
+              type="submit"
+              disabled={isLoading}
             >
-                <span>Complete Registration</span>
-                {isLoading && (
-                  <Image
-                    src="/assets/loader.svg"
-                    alt="loader"
-                    width={22}
-                    height={22}
-                    className="ml-2 animate-spin"
-                  />
-                )}
+              <span>Complete Registration</span>
+              {isLoading && (
+                <Image
+                  src="/assets/loader.svg"
+                  alt="loader"
+                  width={22}
+                  height={22}
+                  className="ml-2 animate-spin"
+                />
+              )}
             </Button>
-            {errorMessage && <p className="error-message">*{errorMessage}</p>} 
+            {errorMessage && <p className="error-message">*{errorMessage}</p>}
           </div>
         </form>
       </Form>
