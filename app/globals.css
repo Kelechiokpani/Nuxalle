@@ -14,7 +14,9 @@
   }
 }
 
-.container { @apply xl:max-w-[1360px] mx-auto px-4 lg:px-16}
+.container {
+  @apply xl:max-w-[1360px] mx-auto px-4 lg:px-16;
+}
 
 .tab {
   @apply flex flex-1 items-center sm:gap-3 bg-white border border-[#E9EEF3] rounded-[62px] h-[40px] sm:h-[53px] p-1 max-w-[270px] sm:max-w-[495px] m-auto !important;
@@ -24,7 +26,7 @@
   @apply flex flex-1 items-center gap-3 text-sm sm:text-base text-[#A0A0A0] font-normal !important;
 }
 
-.tabsTrigger[data-state='active'] {
+.tabsTrigger[data-state="active"] {
   @apply bg-[#DEE5ED] text-dark font-bold rounded-[13px] border border-[#F8FAFB] shadow-[inset_0px_-1px_4px_rgba(0,0,0,0.07)] !important;
 }
 
@@ -41,49 +43,49 @@
 }
 
 .bg-custom-gradient::after {
-    filter: blur(180px);
+  filter: blur(180px);
 }
 
 .bg-custom-gradient::before {
-  top: -80px; 
+  top: -80px;
   left: -80px;
   width: 276px;
   height: 276px;
-  background-color: #0778FD;
+  background-color: #0778fd;
 }
 
 .bg-custom-gradient::after {
-  top: -80px; 
+  top: -80px;
   right: -80px;
   width: 276px;
   height: 276px;
-  background-color: #FF60A8;
-  opacity: 0.4
+  background-color: #ff60a8;
+  opacity: 0.4;
 }
 
 .next-arrow {
-    @apply flex items-center justify-center absolute top-[50%] z-10 lg:bottom-[0px] lg:top-[unset] right-[0px] sm:-right-[75px] lg:-right-[100px] xl:-right-[170px] w-[24px] h-[24px] sm:w-[35px] sm:h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300 !important;
+  @apply flex items-center justify-center absolute top-[50%] z-10 lg:bottom-[0px] lg:top-[unset] right-[0px] sm:-right-[75px] lg:-right-[100px] xl:-right-[170px] w-[24px] h-[24px] sm:w-[35px] sm:h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300 !important;
 }
 
 .prev-arrow {
-    @apply flex items-center justify-center absolute top-[50%] z-10 lg:bottom-[0px] lg:top-[unset] left-[0px] sm:-left-[75px] lg:-left-[100px] xl:-left-[170px] w-[24px] h-[24px] sm:w-[35px] sm:h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300 !important; 
+  @apply flex items-center justify-center absolute top-[50%] z-10 lg:bottom-[0px] lg:top-[unset] left-[0px] sm:-left-[75px] lg:-left-[100px] xl:-left-[170px] w-[24px] h-[24px] sm:w-[35px] sm:h-[35px] rounded-full border border-primary cursor-pointer hover:bg-white transition ease-in-out duration-300 !important;
 }
 
 .angleRight {
-    @apply flex items-center justify-center absolute w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] lg:w-[63px] lg:h-[63px] bg-white rounded-full shadow-[_0px_8px_20px_0_rgba(0,0,0,0.1)] top-[38%] sm:top-[41%] -right-[24px] md:-right-[390px] lg:-right-[540px] xl:-right-[700px] transform translate-y-[38%] sm:translate-y-[41%] cursor-pointer z-10 hover:bg-primary transition ease-in-out duration-300;
+  @apply flex items-center justify-center absolute w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] lg:w-[63px] lg:h-[63px] bg-white rounded-full shadow-[_0px_8px_20px_0_rgba(0,0,0,0.1)] top-[38%] sm:top-[41%] -right-[24px] md:-right-[390px] lg:-right-[540px] xl:-right-[700px] transform translate-y-[38%] sm:translate-y-[41%] cursor-pointer z-10 hover:bg-primary transition ease-in-out duration-300;
 }
 .angleLeft {
-    @apply flex items-center justify-center absolute w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] lg:w-[63px] lg:h-[63px] bg-white rounded-full shadow-[_0px_8px_20px_0_rgba(0,0,0,0.1)] top-[38%] sm:top-[41%] -left-[24px] lg:-left-[30px] transform translate-y-[38%] sm:translate-y-[41%] cursor-pointer z-10 hover:bg-primary transition ease-in-out duration-300;
+  @apply flex items-center justify-center absolute w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] lg:w-[63px] lg:h-[63px] bg-white rounded-full shadow-[_0px_8px_20px_0_rgba(0,0,0,0.1)] top-[38%] sm:top-[41%] -left-[24px] lg:-left-[30px] transform translate-y-[38%] sm:translate-y-[41%] cursor-pointer z-10 hover:bg-primary transition ease-in-out duration-300;
 }
 
 .angleLeft svg,
 .angleRight svg {
-    @apply fill-[#262626];
+  @apply fill-[#262626];
 }
 
 .angleLeft:hover svg,
 .angleRight:hover svg {
-    @apply fill-white;
+  @apply fill-white;
 }
 
 .chevronRight svg {
@@ -94,7 +96,52 @@
   transition: height 300ms;
 }
 
+/*  */
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/*  */
+
 @layer components {
+  .form-label {
+    @apply text-base font-normal text-[#8d8d8d] !important;
+  }
+
+  .form-input {
+    @apply px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+  }
+
+  .form-input {
+    @apply px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+  }
+
+  .form-textarea {
+    @apply px-0 mt-3 py-0 min-h-[20px] placeholder:text-[#8D8D8D] text-base rounded-none shadow-none border-[#8D8D8D] text-[#8D8D8D] outline-none focus-visible:ring-0 dark:focus-visible:ring-0 resize-none !important;
+  }
+
+  /* ====  AFFILIATE REGISTER FORM */
+  .affiliate-form__label {
+    @apply font-normal text-base text-[#333131] w-full !important;
+  }
+
+  .affiliate-form__input {
+    @apply text-base rounded-[8px] mt-3 py-6 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent placeholder:text-[#61758A] !important;
+  }
+
+  .affiliate-form__checkbox {
+    @apply w-5 h-5 border-primary border-[1px] focus-visible:ring-primary data-[state=checked]:bg-primary !important;
+  }
+
 
     .form-label {
         @apply text-base font-normal text-[#8d8d8d] !important;
@@ -162,3 +209,4 @@
         @apply flex items-center justify-center py-5 mt-4 relative !important;
     }
 }
+

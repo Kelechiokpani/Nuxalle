@@ -1,22 +1,35 @@
 import Image from "next/image";
 import about from "../../public/assets/about/about.png";
+import hero1 from "../../public/assets/about/H1.png";
+import hero from "../../public/assets/about/H3.png";
 
 const Section1 = () => {
   return (
-    <section className="h-[350px] bg-dark flex flex-col justify-end pb-20 bg-[url('/assets/global-bg.png')] bg-cover"
-      // className="text-foreground py-16"
-      style={{ background: "#1A1A1A", color: "#fff", fontSize: "16px" }}
-    >
+    <section className="h-auto bg-dark flex flex-col justify-end pb-20 bg-[url('/assets/global-bg.png')] bg-cover text-white text-base">
       <div className="container">
-        <div className="flex flex-col justify-center items-center gap-8 lg:flex-row lg:space-x-4">
+        {/* Image for large screens */}
+        <div className="hidden lg:flex justify-center items-center">
           <Image
-              className="rounded-lg  w-full"
-              src={about}
-              width={1400}
-              height={1400}
-              alt="Person working"
+            className="rounded-lg w-full"
+            src={about}
+            width={1200}
+            height={800}
+            alt="Large screen - person working"
           />
-          
+        </div>
+
+        {/* Image for small screens */}
+        <div className="flex lg:hidden justify-center gap-3 items-center">
+          <Image
+            className="rounded-lg"
+            src={hero}
+            alt="Small screen - person working"
+          />
+          <Image
+            className="rounded-lg"
+            src={hero1}
+            alt="Small screen - person working"
+          />
         </div>
       </div>
     </section>
