@@ -1,163 +1,184 @@
 "use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import axios from "axios";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-
 import Button from "@/components/atoms/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select"
+import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
-// import Link from "next/link";
-import { CircleArrowLeft } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-const Countries = [
-    {id: 1, countryName: "Nigeria"},
-    {id: 2, countryName: "USA"},
-    {id: 3, countryName: "Austria"},     
-];
-
-const Cities = [    
-    {id: 1, cityName: "Porthacourt"},
-    {id: 1, cityName: "Aba"},
-]
-
-const completeFormSchema = z.object({
-    phoneNumber: z.string(),
-    country: z.string(),
-    city: z.string(),
-    message: z.string(),
-});
+import { CircleArrowLeft } from "lucide-react";
+import { useRouter } from "next/navigation";
+import SuccessModal from "@/components/molecules/affiliate/forms/SuccessModal";
+import { CompleteFormValidation } from '@/lib/validation';
 
 const CompleteSignUpForm = () => {
-    const router = useRouter();
-    
-    const form = useForm<z.infer<typeof completeFormSchema>>({
-        resolver: zodResolver(completeFormSchema),
-        defaultValues: {
-          phoneNumber: "",
-          country: "",
-          city: "",
-          message: "",
-        },
-    });
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isOpen, setIsOpen] = useState(false);
 
-  const onSubmit = async (values: z.infer<typeof completeFormSchema>) => {
-    console.log(values);
-  }
+  const initialDataString = sessionStorage.getItem('initialData');
+  const initialData = initialDataString ? JSON.parse(initialDataString) : null;
+  
+  const form = useForm<z.infer<typeof CompleteFormValidation>>({
+    resolver: zodResolver(CompleteFormValidation),
+    defaultValues: {
+      phoneNumber: "",
+      country: "",
+      city: "",
+      message: "",
+    },
+  });
+
+  const onSubmit = async (values: z.infer<typeof CompleteFormValidation>) => {
+    setIsLoading(true);
+    setErrorMessage("");
     
-    return (
-        <div className="py-10 w-full">
-            <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="">
-                    <div className="flex justify-between font-semibold text-base text-[#667085]">
-                        <div className="flex-1 space-x-1.5 flex items-center w-1/2 cursor-pointer" onClick={() => router.back()}>
-                            <CircleArrowLeft />
-                            <span>Go back</span>
-                        </div>
-                    </div>
-                    <div className="text-primary font-bold text-3xl my-16">
-                        <h1 className="form-title">Complete Registration</h1>
-                    </div>
-                  
-                    <div className="space-y-6 w-4/5">
-                        <FormField
-                            control={form.control}
-                            name="phoneNumber"
-                            render={({ field }) => (
-                                <FormItem className="">
-                                    <div className="">
-                                        <FormLabel className="affiliate-form__label">Phone Number</FormLabel>
-                                        <FormControl>
-                                          <Input
-                                            placeholder="Phone Number"
-                                            className="affiliate-form__input"
-                                            {...field}
-                                          />
-                                        </FormControl>
-                                    </div>
+    const completeData = {
+      ...initialData,
+      phone_number: values.phoneNumber,
+      country: values.country,
+      city: values.city,
+      bio: values.message,
+    };
+    
+    console.log(completeData);
+    
+    try {
+        const response = await axios.post("/api/register", completeData);
+
+        if (response.status === 201) {
+            console.log(`Registration successful`);
+            setIsOpen(true);
+            form.reset();
             
-                                    <FormMessage className="shad-form-message" />
-                                </FormItem>
-                            )}
-                        />
-                        
-                        <FormField
-                            control={form.control}
-                            name="country"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <div className="">
-                                      <FormLabel className="affiliate-form__label">Country</FormLabel>
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                          <SelectTrigger className="select-trigger">
-                                            <SelectValue placeholder="Select your country" />
-                                          </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent className="select-content">
-                                          {Countries.map((country) => (
-                                            <SelectItem key={country.id} value={country.countryName}>
-                                                <p>{country.countryName}</p>
-                                            </SelectItem>
-                                          ))}
-                                        </SelectContent>
-                                      </Select>
-                                    </div>
-                                    <FormMessage className="shad-form-message" />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="country"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <div className="">
-                                      <FormLabel className="affiliate-form__label">City</FormLabel>
-                                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                          <SelectTrigger className="select-trigger">
-                                            <SelectValue placeholder="Select your city"/>
-                                          </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent className="select-content">
-                                          {Cities.map((city) => (
-                                            <SelectItem key={city.id} value={city.cityName}>
-                                                <p>{city.cityName}</p>
-                                            </SelectItem>
-                                          ))}
-                                        </SelectContent>
-                                      </Select>
-                                    </div>
-                                    <FormMessage className="shad-form-message" />
-                                </FormItem>
-                            )}
-                        />
-                        
-                        <FormField
-                            control={form.control}
-                            name="message"
-                            render={({ field }) => (
-                                <FormItem className="flex-1">
-                                    <FormLabel className="affiliate-form__label">Tell us about you</FormLabel>
-                                    <FormControl>
-                                        <Textarea
-                                        className="affiliate-form__textarea"
-                                        {...field}
-                                        placeholder="Type here"
-                                    />
-                                    </FormControl>
-                                    <FormMessage className="shad-form-message"/>
-                                </FormItem>
-                            )}
-                        />
-                        <Button label="Submit" className="w-full text-xl"/>
-                    </div>   
-                </form>
-            </Form>
-        </div>
-    )
+            sessionStorage.removeItem("initialData");
+            
+          } else {
+            setErrorMessage("Failed to register account. Please try again.");
+          }
+    } catch {
+      console.log("Registration failed");
+      setErrorMessage("Failed to complete registration. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="lg:py-10 w-full">
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
+          <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
+            <div className="flex-1 space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>
+              <CircleArrowLeft />
+              <span>Go back</span>
+            </div>
+          </div>
+          <div className="text-primary font-bold text-xl sm:text-3xl my-10 lg:my-16">
+            <h1 className="form-title">Complete Registration</h1>
+          </div>
+
+          <div className="space-y-6 w-full xl:w-4/5">
+          
+            <FormField
+              control={form.control}
+              name="phoneNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="affiliate-form__label">Phone Number</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Phone Number"
+                      className="affiliate-form__input"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="shad-form-message" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="country"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="affiliate-form__label">Country</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="Country"
+                      className="affiliate-form__input"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="shad-form-message" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="city"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="affiliate-form__label">City</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="City"
+                      className="affiliate-form__input"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="shad-form-message" />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="affiliate-form__label">Message</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Message"
+                      className="affiliate-form__textarea"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="shad-form-message" />
+                </FormItem>
+              )}
+            />
+            <Button
+                className="flex items-center justify-center w-full text-base md:text-xl"
+                type="submit"
+                disabled={isLoading}
+            >
+                <span>Complete Registration</span>
+                {isLoading && (
+                  <Image
+                    src="/assets/loader.svg"
+                    alt="loader"
+                    width={22}
+                    height={22}
+                    className="ml-2 animate-spin"
+                  />
+                )}
+            </Button>
+            {errorMessage && <p className="error-message">*{errorMessage}</p>} 
+          </div>
+        </form>
+      </Form>
+      <SuccessModal isOpen={isOpen} setIsOpen={setIsOpen} />
+    </div>
+  );
 };
 
 export default CompleteSignUpForm;

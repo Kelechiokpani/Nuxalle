@@ -6,6 +6,8 @@ import LetsChat from "@/components/molecules/lets-chat";
 import Loader from "@/components/atoms/Loader";
 import Image from "next/image";
 import avatar from "../../public/assets/GroupAvatar.png";
+import { ToastContainer, toast, Bounce } from "react-toastify";
+import "react-toastify/ReactToastify.css";
 
 export default function Page() {
   const [email, setEmail] = useState("");
@@ -30,12 +32,14 @@ export default function Page() {
       });
       if (res.ok) {
         console.log("You have successfully joined the waitlist!");
+        toast.success("You have successfully joined the waitlist!");
         setEmail("");
       } else {
         console.log("Failed to join the waitlist.");
       }
     } catch (error) {
       console.error("Error:", error);
+      toast.error("Failed to join the waitlist.");
     } finally {
       setLoading(false);
     }
@@ -43,14 +47,14 @@ export default function Page() {
 
   return (
     <SiteLayout>
-      <div className="bg-dark pt-20">
+      <div className=" bg-dark pt-20 px-5">
         <div className="bg-dark flex flex-col bg-[url('/assets/global-bg.png')] bg-cover">
-          <div className="w-[1022px] mx-auto flex flex-col gap-9 items-center">
+          <div className="w-full max-w-[1022px] mx-auto flex flex-col gap-9 items-center">
             <Image src={avatar} alt="avatar" />
-            <h1 className="text-white text-3xl font-bold text-center md:text-6xl w-[759px] ">
+            <h1 className="text-white text-3xl font-bold text-center md:text-6xl w-full max-w-[759px] ">
               Be the First to Experience the Future – Join Our Waitlist Now!
             </h1>
-            <p className="text-center font-normal text-white text-2xl">
+            <p className="text-center font-normal text-white text-xl md:text-2xl">
               Join the waitlist to be among the first to experience
               Nucord&apos;s groundbreaking innovations. Get priority access to
               new features, exclusive updates, and special offers before anyone
@@ -59,7 +63,7 @@ export default function Page() {
             {/* Email Form */}
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col items-center gap-3 w-[617px]"
+              className="flex flex-col items-center gap-3 w-full max-w-[617px]"
             >
               <div className="flex flex-col gap-4 md:flex-row  w-full">
                 <input
@@ -80,6 +84,7 @@ export default function Page() {
                     "Join Waitlist"
                   )}
                 </button>
+                <ToastContainer theme="dark" transition={Bounce} />
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form>
@@ -88,7 +93,7 @@ export default function Page() {
 
         {/* Coming soon design */}
 
-        <div className="mt-20 mx-5 relative h-[252px] container">
+        <div className="mt-20 mx-5 my-10 container">
           <Image
             src={"/assets/Coming-Soon.png"}
             alt="coming soon"

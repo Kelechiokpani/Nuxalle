@@ -71,7 +71,7 @@ export default function Header() {
         </div>
 
         {isOpen && (
-          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform bg-dark">
+          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform bg-dark h-[100vh]">
             {navlinks.map((nav, index) => (
               <li key={index}>
                 <Link

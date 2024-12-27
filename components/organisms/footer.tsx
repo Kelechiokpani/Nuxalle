@@ -9,19 +9,23 @@ export default function Footer() {
   const socialLinks = [
     {
       icon: icons.linkedIn,
-      link: "https://linkedin.com",
+      link: "https://www.linkedin.com/company/nuxalle/",
+    },
+    {
+      icon: icons.tiktok,
+      link: "https://www.tiktok.com/@nuxalle",
     },
     {
       icon: icons.facebook,
-      link: "https://facebook.com",
+      link: "https://web.facebook.com/nuxalle",
     },
     {
       icon: icons.x,
-      link: "https://x.com",
+      link: "https://x.com/nuxalle",
     },
     {
       icon: icons.instagram,
-      link: "https://instagram.com",
+      link: "https://www.instagram.com/nuxalle/",
     },
   ];
 
@@ -39,7 +43,7 @@ export default function Footer() {
         },
         {
           label: "affiliate",
-          path: "/affiliate",
+          path: "/affiliates",
         },
       ],
     },

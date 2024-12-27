@@ -12,6 +12,7 @@ import OurWorkflow from "@/components/molecules/home/our-workflow";
 import Testimonial from "@/components/molecules/home/Testimonial";
 import LatestPosts from "@/components/molecules/home/latest-posts";
 import { useRouter } from "nextjs-toploader/app";
+import { icons } from "@/public/assets/icons";
 
 export default function Home() {
   const router = useRouter();
@@ -75,9 +76,12 @@ export default function Home() {
                     extraodinary to offer your brand.
                   </p>
                   <Button
-                    label="More Info"
+                    className="flex items-center space-x-2.5 py-4"
                     onClick={() => router.push("/about")}
-                  />
+                  >
+                    <span>More Info</span>
+                    <span>{icons.chevronRight}</span>
+                  </Button>
                 </div>
                 <div className="w-full md:w-1/2">
                   <Image
@@ -85,7 +89,7 @@ export default function Home() {
                     alt=""
                     width={610}
                     height={480}
-                    className="object-cover"
+                    className="object-cover rounded-[23px]"
                   />
                 </div>
               </div>
@@ -147,7 +151,7 @@ export default function Home() {
                 </div>
 
                 <div className="w-full lg:w-1/3">
-                  <div className="lg:space-y-10 w-full lg:max-w-[280px] grid grid-cols-2 lg:grid-cols-1 gap-10 lg:gap-0 m-auto">
+                  <div className="lg:space-y-8 w-full grid grid-cols-2 lg:grid-cols-1 gap-10 lg:gap-0 lg:max-w-[275px]">
                     <div>
                       <h1 className="text-2xl sm:text-3xl font-bold text-primary">
                         24/7 Support
