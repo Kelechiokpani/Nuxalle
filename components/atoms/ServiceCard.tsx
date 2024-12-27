@@ -25,8 +25,8 @@ const ServiceCard = ({
           <Image src={icon} alt={title} width={80} height={80} />
         </div>
         <div>
-          <h1 className="text-[25px] font-bold text-primary mb-6">{title}</h1>
-          <p className="text-base font-normal text-[#888888]">{description}</p>
+          <h1 className="text-xl lg:text-[25px] font-bold text-primary mb-6">{title}</h1>
+          <p className="text-sm lg:text-base font-normal text-[#888888]">{description}</p>
         </div>
       </div>
       {buttonLabel && (

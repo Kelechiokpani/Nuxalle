@@ -182,6 +182,13 @@
         @apply text-base min-h-[20px] rounded-[8px] mt-3 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent resize-none !important;
     }
     
+    .shad-form-message {
+        @apply text-[#eb4444] text-[14px] leading-[20px] font-normal ml-4 !important;
+    }
+    .error-message {
+        @apply text-[14px] leading-[20px] font-normal mx-auto w-full rounded-xl bg-[#b80000]/5 px-8 py-4 text-center text-[#eb4444] !important;
+    }
+    
     .select-trigger {
         @apply text-base rounded-[8px] mt-3 py-6 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0  !important;
     }
@@ -207,6 +214,10 @@
     
     .service-swiper .swiper-pagination-horizontal {
         @apply flex items-center justify-center py-5 mt-4 relative !important;
+    }
+
+    .dialog-close-icon {
+        @apply focus:ring-0 focus:ring-offset-0
     }
 }
 
