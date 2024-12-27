@@ -10,7 +10,7 @@ import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, Pagination } from "swiper/modules";
 
 interface SectionProps {
   title: string;
@@ -42,6 +42,7 @@ export default function Page() {
 
         <div className="pt-10 lg:pt-20">
           <Swiper
+            className="service-swiper"
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
@@ -55,9 +56,14 @@ export default function Page() {
               disableOnInteraction: false,
               // pauseOnMouseEnter: true,
             }}
-            modules={[Autoplay]}
+            pagination={{
+              clickable: true,
+              bulletClass: "swiper-pagination-bullet",
+              bulletActiveClass: "swiper-pagination-bullet-active",
+              horizontalClass: "swiper-pagination-horizontal",
+          }}
+            modules={[Autoplay, Pagination]}
             breakpoints={{
-              //  640: { slidesPerView: 2 },
               768: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
             }}

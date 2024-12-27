@@ -88,6 +88,10 @@
   @apply fill-white;
 }
 
+.chevronRight svg {
+    @apply fill-white
+}
+
 .ReactCollapse--collapse {
   transition: height 300ms;
 }
@@ -138,22 +142,71 @@
     @apply w-5 h-5 border-primary border-[1px] focus-visible:ring-primary data-[state=checked]:bg-primary !important;
   }
 
-  .affiliate-form__textarea {
-    @apply text-base min-h-[20px] rounded-[8px] mt-3 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent resize-none !important;
-  }
 
-  .select-trigger {
-    @apply text-base rounded-[8px] mt-3 py-6 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0  !important;
-  }
+    .form-label {
+        @apply text-base font-normal text-[#8d8d8d] !important;
+    }
+    
+    .form-input {
+        @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+    }
 
-  .select-trigger[data-state="open"] {
-    border-color: var(--ring-primary); /* Use your focus border color */
-    box-shadow: 0 0 0 2px var(--ring-primary); /* Optional: add a focus ring effect */
-  }
-  .select-trigger > span {
-    @apply text-[#61758A];
-  }
-  .select-content {
-    @apply text-base cursor-pointer !important;
-  }
+    .form-input {
+        @apply  px-0 h-5 text-base rounded-none shadow-none border-[#8d8d8d] text-[#8d8d8d] outline-none focus-visible:outline-none focus-visible:ring-0 dark:focus-visible:ring-0 !important;
+    }
+
+    .form-textarea {
+       @apply px-0 mt-3 py-0 min-h-[20px] placeholder:text-[#8D8D8D] text-base rounded-none shadow-none border-[#8D8D8D] text-[#8D8D8D] outline-none focus-visible:ring-0 dark:focus-visible:ring-0 resize-none !important;
+    }
+    
+    /* ====  AFFILIATE REGISTER FORM */
+    .auth-form {
+        @apply flex w-full max-w-[580px] lg:max-w-full xl:max-w-[790px] m-auto flex-col transition-all !important
+    }
+    .affiliate-form__label {
+        @apply font-normal text-base text-[#333131] w-full !important;
+    }
+    .affiliate-form-checkbox__label {
+        @apply font-normal text-sm lg:text-base w-full text-[#667085] leading-[1.2rem] !important;
+    }
+    
+    .affiliate-form__input {
+        @apply text-base rounded-[8px] mt-3 py-6 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent placeholder:text-[#61758A] !important;
+    }
+    
+    .affiliate-form__checkbox {
+        @apply w-5 h-5 border-primary border-[1px] focus-visible:ring-primary data-[state=checked]:bg-primary !important;
+    }
+    
+    .affiliate-form__textarea {
+        @apply text-base min-h-[20px] rounded-[8px] mt-3 px-5 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0 focus:border-transparent resize-none !important;
+    }
+    
+    .select-trigger {
+        @apply text-base rounded-[8px] mt-3 py-6 font-normal text-[#343131] border-[1.5px] border-[#B0B3AD] outline-none focus:ring-[1.5px] focus:ring-primary focus:ring-offset-0  !important;
+    }
+    
+    /* .select-trigger[data-state="open"] {
+      border-color: var(--ring-primary);
+      box-shadow: 0 0 0 2px var(--ring-primary);
+    } */
+    .select-trigger > span {
+        @apply text-[#61758A]
+    }
+    .select-content {
+        @apply text-base cursor-pointer !important
+    }
+    
+    .service-swiper .swiper-pagination-bullet {
+        @apply w-4 h-4 bg-white rounded-full border-2 border-primary cursor-pointer mx-1 opacity-100 transition-all !important;
+    }
+    
+    .service-swiper .swiper-pagination-bullet-active {
+        @apply bg-primary w-7 !important;
+    }
+    
+    .service-swiper .swiper-pagination-horizontal {
+        @apply flex items-center justify-center py-5 mt-4 relative !important;
+    }
 }
+

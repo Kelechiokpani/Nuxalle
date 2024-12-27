@@ -1,38 +1,39 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+// import React, { useEffect, useState } from "react";
 import Button from "../atoms/button";
 import { useRouter } from "nextjs-toploader/app";
 
 function IntroducingNucord() {
   const router = useRouter();
-  const [isLargeScreen, setIsLargeScreen] = useState(
-    typeof window !== "undefined" && window.innerWidth >= 1204
-  );
+//   const [isLargeScreen, setIsLargeScreen] = useState(
+//     typeof window !== "undefined" && window.innerWidth >= 1204
+//   );
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsLargeScreen(window.innerWidth >= 1204);
-    };
+//   useEffect(() => {
+//     const handleResize = () => {
+//       setIsLargeScreen(window.innerWidth >= 1204);
+//     };
 
-    window.addEventListener("resize", handleResize);
+//     window.addEventListener("resize", handleResize);
 
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+//     return () => window.removeEventListener("resize", handleResize);
+//   }, []);
 
   return (
     <div
-      style={
-        isLargeScreen
-          ? {
-              backgroundImage:
-                "url('/assets/images/intro-left.png'), url('/assets/images/intro-right.png')",
-              backgroundPosition: "left center, right center",
-              backgroundRepeat: "no-repeat",
-            }
-          : {}
-      }
-      className="relative bg-[#EEF0FF] rounded-[24px] py-12 px-6 sm:pt-24 sm:pb-24 overflow-hidden bg-no-repeat bg-contain"
+    //   style={
+    //     isLargeScreen
+    //       ? {
+    //           backgroundImage:
+    //             "url('/assets/images/intro-left.png'), url('/assets/images/intro-right.png')",
+    //           backgroundPosition: "left center, right center",
+    //           backgroundRepeat: "no-repeat",
+    //         }
+    //       : {}
+    //   }
+      className="relative bg-[#EEF0FF] rounded-[24px] py-12 px-6 sm:pt-24 sm:pb-24 overflow-hidden bg-no-repeat bg-contain 
+      xl:bg-[url('/assets/images/intro-left.png'),url('/assets/images/intro-right.png')] xl:[background-position:left_center,right_center]"
     >
       <div className="w-full flex flex-col justify-center items-center text-center sm:max-w-[535px] m-auto">
         <h3 className="font-[500] text-base text-black">Introducing</h3>

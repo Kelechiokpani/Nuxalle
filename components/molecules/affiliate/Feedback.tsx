@@ -11,7 +11,7 @@ import { icons } from "@/public/assets/icons";
 const Feedback = () => {
     const {doubleQuote, multipleStar, angleRight, angleLeft} = icons;
     const [imageNav, setImageNav] = useState<Slider | undefined>(undefined);
-    const [contentNav, setFeedbackNav] = useState<Slider | undefined>(undefined);
+    const [feedbackNav, setFeedbackNav] = useState<Slider | undefined>(undefined);
     const sliderRef1 = useRef<Slider>(null);
     const sliderRef2 = useRef<Slider>(null);
     
@@ -28,11 +28,10 @@ const Feedback = () => {
     const previous = () => {
         sliderRef1.current?.slickPrev();
         sliderRef2.current?.slickPrev();
-        
     };
     
     const imageSettings = {
-        asNavFor: contentNav,
+        asNavFor: feedbackNav,
         ref: sliderRef1,
         arrows: false,
         fade: true,
@@ -87,14 +86,14 @@ const Feedback = () => {
                                     alt="three line"
                                     width={50}
                                     height={50}
-                                    className="-right-[30px] absolute -bottom-[30px]"
+                                    className="-right-[25px] sm:-right-[30px] absolute -bottom-[30px]"
                                 />
                                  <Image
                                     src="/assets/images/affiliate/img-04.png"
                                     alt="three line"
                                     width={50}
                                     height={50}
-                                    className="-left-[30px] absolute -top-[30px]"
+                                    className="-left-[25px] sm:-left-[30px] absolute -top-[30px]"
                                 />
                                 <button className="angleLeft" onClick={previous}>
                                     {angleLeft}

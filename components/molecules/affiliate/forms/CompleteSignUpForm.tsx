@@ -47,20 +47,20 @@ const CompleteSignUpForm = () => {
   }
     
     return (
-        <div className="py-10 w-full">
+        <div className="lg:py-10 w-full">
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="">
-                    <div className="flex justify-between font-semibold text-base text-[#667085]">
-                        <div className="flex-1 space-x-1.5 flex items-center w-1/2 cursor-pointer" onClick={() => router.back()}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
+                    <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
+                        <div className="flex-1 space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>
                             <CircleArrowLeft />
                             <span>Go back</span>
                         </div>
                     </div>
-                    <div className="text-primary font-bold text-3xl my-16">
+                    <div className="text-primary font-bold text-xl sm:text-3xl my-10 lg:my-16">
                         <h1 className="form-title">Complete Registration</h1>
                     </div>
                   
-                    <div className="space-y-6 w-4/5">
+                    <div className="space-y-6 w-full xl:w-4/5">
                         <FormField
                             control={form.control}
                             name="phoneNumber"
