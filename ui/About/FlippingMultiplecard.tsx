@@ -17,7 +17,7 @@ const FlippingMultiplecard = () => {
         backgroundImage: 'url("/assets/images/value_bg.png")',
         backgroundRepeat: "no-repeat",
       }}
-      className="bg-[url('/assets/images/value_bg.png')] bg-auto bg-top "
+      className="bg-[url('/assets/images/value_bg.png')] bg-auto bg-top"
     >
       <div className=" p-6 lg:pt-20">
         <HeadingComponent title={title} subtitle={subtitle} />
