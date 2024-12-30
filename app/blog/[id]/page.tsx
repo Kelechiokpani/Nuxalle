@@ -73,7 +73,7 @@ export default async function BlogDetails({ params }: DetailsProps) {
             ))}
           </div> */}
         </section>
-        <section className="container">
+        <section className="container hidden">
           <hr />
           <div className="flex gap-2 my-5">
             <span>{icons.like}</span>
