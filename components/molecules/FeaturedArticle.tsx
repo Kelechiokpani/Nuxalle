@@ -2,6 +2,8 @@ import React from "react";
 import Image from "next/image";
 import { baseUrl } from "@/util/api";
 import moment from "moment";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export default async function FeaturedArticle() {
   const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);
@@ -29,7 +31,14 @@ export default async function FeaturedArticle() {
                 <h3 className="font-bold text-[20px] text-primary">
                   FEATURED ARTICLE
                 </h3>
-                <h1 className="text-[31px] my-2 font-bold">{title}</h1>
+                <Link
+                  href={`/blog/${result[0].id}`}
+                  className={cn(
+                    `font-bold text-[31px] hover:text-primary duration-200 my-2`
+                  )}
+                >
+                  {title}
+                </Link>
                 <div className="flex flex-col justify-between md:flex-row text-primary mb-[29px] capitalize">
                   <p>{author}</p>
                   <p>{date}</p>

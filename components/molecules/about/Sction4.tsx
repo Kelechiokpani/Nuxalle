@@ -15,7 +15,6 @@ import sb6 from "../../public/assets/about/SB6.png";
 import styled from "styled-components";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import React, { ReactNode } from "react";
-import Carousel from "@/ui/About/carousel";
 
 const title = "Our Integrity";
 const subtitle = "What We Stand For";
@@ -276,8 +275,6 @@ const Section4 = () => {
             />
           ))}
         </div>
-
-        <Carousel />
       </div>
     </div>
   );
