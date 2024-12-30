@@ -52,7 +52,9 @@ function OurWorkflow() {
               </div>
 
               <div className="flex flex-col gap-3.5">
-                <h2 className="font-bold text-lg sm:text-xl capitalize">{flow.tag}</h2>
+                <h2 className="font-bold text-lg sm:text-xl capitalize">
+                  {flow.tag}
+                </h2>
                 <p className="text-sm sm:text-base font-normal">{flow.desc}.</p>
               </div>
             </div>
@@ -61,10 +63,10 @@ function OurWorkflow() {
 
         <div className="">
           <Image
-            src="/assets/images/home/workflow.png"
+            src="/assets/frame.png"
             alt=""
-            width={535}
-            height={342}
+            width={392}
+            height={719}
             className="m-auto"
           />
         </div>

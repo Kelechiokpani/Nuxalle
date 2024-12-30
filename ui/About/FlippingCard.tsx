@@ -51,7 +51,7 @@ const FlippingCard: React.FC<FlippingCardProps> = ({
           }`}
         >
           <div className="p-8 text-left font-medium">
-            <h3 className="">
+            <h3>
               {firstText.map((item, index) => (
                 <span key={index} className={item.color}>
                   {item.text}

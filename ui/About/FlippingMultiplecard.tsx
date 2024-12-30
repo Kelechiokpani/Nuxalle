@@ -6,7 +6,7 @@ import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import { cardData } from "@/constants";
 import Carousel from "./carousel";
 
-const FlippingMultiplecard: React.FC = () => {
+const FlippingMultiplecard = () => {
   const title = "Our Integrity";
   const subtitle = "What We Stand For";
   return (
@@ -16,7 +16,7 @@ const FlippingMultiplecard: React.FC = () => {
         backgroundImage: 'url("/assets/images/value_bg.png")',
         backgroundRepeat: "no-repeat",
       }}
-      className="bg-[url('/assets/images/value_bg.png')] bg-auto bg-top "
+      className="bg-[url('/assets/images/value_bg.png')] bg-auto bg-top"
     >
       <div className=" p-6 lg:pt-20">
         <HeadingComponent title={title} subtitle={subtitle} />
