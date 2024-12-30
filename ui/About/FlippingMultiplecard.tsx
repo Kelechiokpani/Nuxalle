@@ -6,9 +6,10 @@ import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import { cardData } from "@/constants";
 import Carousel from "./carousel";
 
-const FlippingMultiplecard: React.FC = () => {
+const FlippingMultiplecard = () => {
   const title = "Our Integrity";
   const subtitle = "What We Stand For";
+
   return (
     <div
       style={{
