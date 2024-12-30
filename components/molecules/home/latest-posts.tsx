@@ -3,8 +3,9 @@ import { HeadingComponent } from "../HeadingComponent";
 import BlogCard from "../BlogCard";
 import { icons } from "@/public/assets/icons";
 import Link from "next/link";
+import { baseUrl } from "@/util/api";
 
-export default function LatestPosts({
+export default async function LatestPosts({
   theme = "dark",
   dashColor = "bg-white",
   textColor = "text-white",
@@ -13,6 +14,9 @@ export default function LatestPosts({
   dashColor?: string;
   textColor?: string;
 }) {
+  const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);
+  const posts = await req.json();
+
   return (
     <div className="space-y-16">
       <HeadingComponent
@@ -24,9 +28,23 @@ export default function LatestPosts({
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {[1, 2, 3].map((blog, index) => (
-          <BlogCard key={index} theme={theme} />
-        ))}
+        {posts
+          .filter((_: any, index: number) => index < 3)
+          .map((blog: any, index: number) => (
+            <BlogCard
+              blogData={{
+                id: blog.id,
+                date: blog.date,
+                image: blog._embedded[`wp:featuredmedia`][0].source_url,
+                title: blog.title.rendered,
+                author: blog._embedded.author[0].name,
+                excerpt: blog.excerpt.rendered,
+                tags: blog.tags,
+              }}
+              key={index}
+              theme={theme}
+            />
+          ))}
       </div>
       <div className="flex justify-center">
         <Link

@@ -1,26 +1,26 @@
-"use client";
+// "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import PageLayout from "@/components/layouts/page-layout";
 import BlogCard from "@/components/molecules/BlogCard";
 import FeaturedArticle from "@/components/molecules/FeaturedArticle";
 import { cn } from "@/lib/utils";
 import axios from "axios";
+import { baseUrl } from "@/util/api";
 
-export default function Page() {
-  const blogs = async () => {
-    try {
-      const response = await axios.get(
-        "https://nuxalle.com//wp-json/wp/v2/posts"
-      );
-    } catch (error) {
-      console.error(error);
-    }
-  };
+export interface BlogObject {
+  id: string;
+  image: string;
+  author: string;
+  date: string;
+  title: string;
+  excerpt: string;
+  tags: string[];
+}
 
-  useEffect(() => {
-    blogs();
-  }, []);
+export default async function Page() {
+  const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);
+  const result = await req.json();
 
   return (
     <PageLayout
@@ -35,17 +35,30 @@ export default function Page() {
         <section className="container py-20 space-y-4">
           <h2 className="text-2xl font-bold">Recent Blog Posts</h2>
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {[1, 2, 3, 4, 5].map((blog, index) => (
-              <div
-                key={index}
-                className={cn(
-                  "w-full",
-                  index === 0 ? "sm:col-span-2" : "sm:col-span-1"
-                )}
-              >
-                <BlogCard orientation={index > 0 ? "horizontal" : "vertical"} />
-              </div>
-            ))}
+            {result
+              .filter((_: any, index: number) => index < 5)
+              .map((blog: any, index: number) => (
+                <div
+                  key={index}
+                  className={cn(
+                    "w-full",
+                    index === 0 ? "sm:col-span-2" : "sm:col-span-1"
+                  )}
+                >
+                  <BlogCard
+                    blogData={{
+                      id: blog.id,
+                      date: blog.date,
+                      image: blog._embedded[`wp:featuredmedia`][0].source_url,
+                      title: blog.title.rendered,
+                      author: blog._embedded.author[0].name,
+                      excerpt: blog.excerpt.rendered,
+                      tags: blog.tags,
+                    }}
+                    orientation={index > 0 ? "horizontal" : "vertical"}
+                  />
+                </div>
+              ))}
           </section>
         </section>
 
@@ -57,11 +70,21 @@ export default function Page() {
               All Blog Posts
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {Array(5)
-                .fill(null)
-                .map((blog, index) => (
-                  <BlogCard key={index} theme="dark" />
-                ))}
+              {result.map((blog: any, index: number) => (
+                <BlogCard
+                  blogData={{
+                    id: blog.id,
+                    date: blog.date,
+                    image: blog._embedded[`wp:featuredmedia`][0].source_url,
+                    title: blog.title.rendered,
+                    author: blog._embedded.author[0].name,
+                    excerpt: blog.excerpt.rendered,
+                    tags: blog.tags,
+                  }}
+                  key={index}
+                  theme="dark"
+                />
+              ))}
             </div>
           </div>
         </section>

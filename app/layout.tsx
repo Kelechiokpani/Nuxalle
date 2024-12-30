@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import NextTopLoader from "nextjs-toploader";
-import {Plus_Jakarta_Sans} from 'next/font/google'
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { baseUrl } from "@/util/api";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -21,9 +22,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={cn(`antialiased`, jakarta.className)}
-      >
+      <head>
+        <link
+          rel="stylesheet"
+          href={`${baseUrl}/wp-content/themes/your-theme/style.css`}
+        />
+      </head>
+      <body className={cn(`antialiased`, jakarta.className)}>
         <NextTopLoader
           color="#1868DB"
           initialPosition={0.08}

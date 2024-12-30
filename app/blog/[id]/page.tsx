@@ -1,8 +1,8 @@
-"use client";
+// "use client";
 import { SiteLayout } from "@/components/layouts/website-layout";
-import { blogData } from "@/constants/index";
 import Image from "next/image";
 import { icons } from "@/public/assets/icons";
+import { baseUrl } from "@/util/api";
 
 interface DetailsProps {
   params: {
@@ -10,8 +10,10 @@ interface DetailsProps {
   };
 }
 
-export default function BlogDetails({ params }: DetailsProps) {
-  const post = blogData.find((blog) => blog.id === params.id);
+export default async function BlogDetails({ params }: DetailsProps) {
+  // const post = blogData.find((blog) => blog.id === params.id);
+  const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts/${params.id}?_embed`);
+  const post = await req.json();
 
   if (!post) {
     return (
@@ -28,7 +30,10 @@ export default function BlogDetails({ params }: DetailsProps) {
       <main>
         <div className="relative h-[462px]">
           <Image
-            src={post?.image || ""}
+            src={
+              post._embedded[`wp:featuredmedia`] &&
+              post._embedded[`wp:featuredmedia`][0].source_url
+            }
             alt="featured image"
             className="object-cover"
             fill
@@ -36,16 +41,23 @@ export default function BlogDetails({ params }: DetailsProps) {
           />
         </div>
         <section className="container py-10">
-          <h2 className="font-bold text-xl md:text-3xl">{post.title}</h2>
+          <h2 className="font-bold text-xl md:text-3xl">
+            {post.title.rendered}
+          </h2>
           <div className="flex flex-col justify-between text-sm font-bold mt-4 mb-8 md:flex-row">
             <p>
-              Written by <span className="text-primary">{post.author}</span>
+              Written by{" "}
+              <span className="text-primary capitalize">
+                {post._embedded.author[0].name}
+              </span>
             </p>
             <p className="text-primary">{post.date}</p>
           </div>
-          <p>{post.content}</p>
+          <div
+            dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+          ></div>
 
-          <div className="space-x-2 my-6 text-[13px] font-bold">
+          {/* <div className="space-x-2 my-6 text-[13px] font-bold">
             {post.tags?.map((tag, index) => (
               <span
                 key={index}
@@ -53,12 +65,12 @@ export default function BlogDetails({ params }: DetailsProps) {
                 style={{
                   backgroundColor: post.tagBg ? post.tagBg[index] : undefined,
                   color: post.tagColor ? post.tagColor[index] : undefined,
-                }}
+                
               >
                 {tag}
               </span>
             ))}
-          </div>
+          </div> */}
         </section>
         <section className="container">
           <hr />

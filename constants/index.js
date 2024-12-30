@@ -249,22 +249,6 @@ export const productData = [
   },
 ];
 // Blog data
-export const blogData = [
-  {
-    id: "1",
-    image: "/assets/blogContent2.png",
-    author: "Chinecherem Nduka",
-    date: "1st January, 2023",
-    title: "Grid system for better Design User Interface",
-    content:
-      "A grid system is a design tool used to arrange content on a webpage. It is a series of vertical and horizontal lines that create a matrix of intersecting points, which can be used to align and organize page elements.",
-    exerpt:
-      "A grid system is a design tool used to arrange content on a webpage",
-    tags: ["Design", "Interface"],
-    tagColor: ["#6941C6", "#C11574"],
-    tagBg: ["#F9F5FF", "#FDF2FA"],
-  },
-];
 
 //Homepage testimonial data
 export const testimonialData = [
