@@ -7,11 +7,11 @@ interface FlippingCardProps {
   secondText: { text: string; color: string }[];
 }
 
-const FlippingCard: React.FC<FlippingCardProps> = ({
+const FlippingCard = ({
   imageSrc,
   firstText,
   secondText,
-}) => {
+}: FlippingCardProps) => {
   const [isFlipped, setIsFlipped] = useState(true);
 
   const handleMouseEnter = () => {
@@ -24,7 +24,7 @@ const FlippingCard: React.FC<FlippingCardProps> = ({
 
   return (
     <div
-      className="perspective-1000 w-64 h-80 mx-auto"
+      className="perspective-1000 w-72 h-96 mx-auto"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -50,7 +50,7 @@ const FlippingCard: React.FC<FlippingCardProps> = ({
             isFlipped ? "rotate-y-180" : "rotate-y-0"
           }`}
         >
-          <div className="p-8 text-left font-medium">
+          <div className="p-10 text-left font-medium space-y-10">
             <h3>
               {firstText.map((item, index) => (
                 <span key={index} className={item.color}>
@@ -58,7 +58,7 @@ const FlippingCard: React.FC<FlippingCardProps> = ({
                 </span>
               ))}
             </h3>
-            <p className="mt-10">
+            <p className="">
               {secondText.map((item, index) => (
                 <span key={index} className={item.color}>
                   {item.text}

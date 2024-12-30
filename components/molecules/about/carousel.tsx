@@ -6,8 +6,8 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Scrollbar, Autoplay } from "swiper/modules";
 import { useRef } from "react";
-import forward from "../../public/assets/about/ion_arrow-forward-outline.png";
-import backward from "../../public/assets/about/ion_arrow-forward-outline2.png";
+import forward from "../../../public/assets/about/ion_arrow-forward-outline.png";
+import backward from "../../../public/assets/about/ion_arrow-forward-outline2.png";
 import styled from "styled-components";
 
 interface Slide {
@@ -61,7 +61,7 @@ const Carousel = () => {
   };
 
   return (
-    <div className="p-4 max-w-md ">
+    <div className="p-4 container">
       <Swiper
         // ref={swiperRef}
         onSwiper={(swiper) => {
@@ -133,7 +133,7 @@ const SlideContainer = styled.div`
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
   @media (max-width: 768px) {
-   width: 100%;
+    width: 100%;
   }
 `;
 

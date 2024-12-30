@@ -16,7 +16,7 @@ export default function Page() {
     >
       <div className="container py-20 space-y-10">
         <div className="">
-          <InlineWidget url="https://calendly.com/savicss/book-a-consulation-with-us" />
+          <InlineWidget url="https://calendly.com/nuxalle-inc/30min" />
         </div>
         <LatestPosts
           theme="light"

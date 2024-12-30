@@ -19,9 +19,9 @@ const FlippingMultiplecard = () => {
       }}
       className="bg-[url('/assets/images/value_bg.png')] bg-auto bg-top"
     >
-      <div className=" p-6 lg:pt-20">
+      <div className="space-y-10 p-6 lg:pt-20">
         <HeadingComponent title={title} subtitle={subtitle} />
-        <div className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center justify-center min-h-screen gap-10 my-10">
+        <div className="container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-h-screen gap-14">
           {cardData.map((card, index) => (
             <FlippingCard
               key={index}
@@ -31,7 +31,6 @@ const FlippingMultiplecard = () => {
             />
           ))}
         </div>
-        <Carousel />
       </div>
     </div>
   );

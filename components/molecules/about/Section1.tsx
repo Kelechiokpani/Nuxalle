@@ -1,7 +1,4 @@
 import Image from "next/image";
-import about from "../../public/assets/about/about.png";
-import hero1 from "../../public/assets/about/H1.png";
-import hero from "../../public/assets/about/H3.png";
 
 const Section1 = () => {
   return (
@@ -11,7 +8,7 @@ const Section1 = () => {
         <div className="hidden lg:flex justify-center items-center">
           <Image
             className="rounded-lg w-full"
-            src={about}
+            src={"/assets/about/about.png"}
             width={1200}
             height={800}
             alt="Large screen - person working"
@@ -22,13 +19,17 @@ const Section1 = () => {
         <div className="flex lg:hidden justify-center gap-3 items-center">
           <Image
             className="rounded-lg"
-            src={hero}
+            src={"/assets/about/H3.png"}
             alt="Small screen - person working"
+            width={280}
+            height={230}
           />
           <Image
             className="rounded-lg"
-            src={hero1}
+            src={"/assets/about/H1.png"}
             alt="Small screen - person working"
+            width={280}
+            height={230}
           />
         </div>
       </div>

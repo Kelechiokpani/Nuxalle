@@ -1,10 +1,27 @@
-import React from "react";
+"use client";
+
+import React, { useEffect } from "react";
 import PageLayout from "@/components/layouts/page-layout";
 import BlogCard from "@/components/molecules/BlogCard";
 import FeaturedArticle from "@/components/molecules/FeaturedArticle";
 import { cn } from "@/lib/utils";
+import axios from "axios";
 
 export default function Page() {
+  const blogs = async () => {
+    try {
+      const response = await axios.get(
+        "https://nuxalle.com//wp-json/wp/v2/posts"
+      );
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    blogs();
+  }, []);
+
   return (
     <PageLayout
       header={{

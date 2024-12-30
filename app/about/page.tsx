@@ -1,11 +1,12 @@
 import PageLayout from "@/components/layouts/page-layout";
 import React from "react";
-import Section2 from "@/ui/About/Sction2";
-import Section3 from "@/ui/About/Sction3";
-import Section5 from "@/ui/About/Sction5";
 import TeamMate from "@/components/molecules/team";
-import Section1 from "@/ui/About/Section1";
-import FlippingMultiplecard from "@/ui/About/FlippingMultiplecard";
+import Section1 from "@/components/molecules/about/Section1";
+import Section2 from "@/components/molecules/about/Sction2";
+import Section3 from "@/components/molecules/about/Sction3";
+import FlippingMultiplecard from "@/components/molecules/about/FlippingMultiplecard";
+import Section5 from "@/components/molecules/about/Sction5";
+import Carousel from "@/components/molecules/about/carousel";
 
 export default function Page() {
   return (
@@ -21,7 +22,8 @@ export default function Page() {
       <Section2 />
       <Section3 />
       <FlippingMultiplecard />
-      <Section5/>
+      <Carousel />
+      <Section5 />
       <TeamMate />
     </PageLayout>
   );
