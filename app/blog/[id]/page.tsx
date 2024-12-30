@@ -3,6 +3,7 @@ import { SiteLayout } from "@/components/layouts/website-layout";
 import Image from "next/image";
 import { icons } from "@/public/assets/icons";
 import { baseUrl } from "@/util/api";
+import moment from "moment";
 
 interface DetailsProps {
   params: {
@@ -51,7 +52,7 @@ export default async function BlogDetails({ params }: DetailsProps) {
                 {post._embedded.author[0].name}
               </span>
             </p>
-            <p className="text-primary">{post.date}</p>
+            <p className="text-primary">{moment(post.date).format("LL")}</p>
           </div>
           <div
             dangerouslySetInnerHTML={{ __html: post.content.rendered }}

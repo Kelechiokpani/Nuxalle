@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import articleBg from "@/public/assets/article -image.png";
 import { baseUrl } from "@/util/api";
 import moment from "moment";
 

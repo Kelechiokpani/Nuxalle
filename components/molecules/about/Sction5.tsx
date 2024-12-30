@@ -4,7 +4,7 @@ import React from "react";
 import styled from "styled-components";
 
 const Section5 = () => {
-  const content: any = [
+  const content = [
     {
       title: "Comprehensive",
       titleColor: "#0778FD",
@@ -84,7 +84,7 @@ const Section5 = () => {
           className="lg:mt-20 grid grid-cols-1 md:grid-cols-2 gap-10"
           style={{ marginTop: "6rem" }}
         >
-          {content.map((section: any, index: any) => (
+          {content.map((section, index) => (
             <ResponsiveDiv key={index} className="lg:p-4 lg:pl-40">
               <h2
                 className="text-3xl font-bold mb-8"
@@ -93,7 +93,7 @@ const Section5 = () => {
                 {section.title}
               </h2>
               <p className="text-muted-foreground mb-8 ax-w-lg mx-auto">
-                {section?.content?.map((paragraph: any, idx: number) => (
+                {section?.content?.map((paragraph, idx) => (
                   <span key={idx} className="text-muted-foreground mb-3">
                     {paragraph}
                   </span>

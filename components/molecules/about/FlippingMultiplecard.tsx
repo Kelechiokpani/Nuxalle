@@ -4,7 +4,6 @@ import React from "react";
 import FlippingCard from "./FlippingCard";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import { cardData } from "@/constants";
-import Carousel from "./carousel";
 
 const FlippingMultiplecard = () => {
   const title = "Our Integrity";

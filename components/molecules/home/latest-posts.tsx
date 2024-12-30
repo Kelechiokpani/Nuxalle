@@ -15,7 +15,7 @@ export default async function LatestPosts({
   textColor?: string;
 }) {
   const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);
-  const posts = await req.json();
+  const posts: any[] = await req.json();
 
   return (
     <div className="space-y-16">
@@ -29,8 +29,8 @@ export default async function LatestPosts({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
         {posts
-          .filter((_: any, index: number) => index < 3)
-          .map((blog: any, index: number) => (
+          .filter((_, index) => index < 3)
+          .map((blog, index) => (
             <BlogCard
               blogData={{
                 id: blog.id,
