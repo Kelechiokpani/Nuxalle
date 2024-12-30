@@ -15,7 +15,7 @@ export default async function LatestPosts({
   textColor?: string;
 }) {
   const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);
-  const posts: any[] = await req.json();
+  const posts = await req.json();
 
   return (
     <div className="space-y-16">
@@ -28,23 +28,24 @@ export default async function LatestPosts({
       />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-        {posts
-          .filter((_, index) => index < 3)
-          .map((blog, index) => (
-            <BlogCard
-              blogData={{
-                id: blog.id,
-                date: blog.date,
-                image: blog._embedded[`wp:featuredmedia`][0].source_url,
-                title: blog.title.rendered,
-                author: blog._embedded.author[0].name,
-                excerpt: blog.excerpt.rendered,
-                tags: blog.tags,
-              }}
-              key={index}
-              theme={theme}
-            />
-          ))}
+        {Array.isArray(posts) &&
+          posts
+            .filter((_, index) => index < 3)
+            .map((blog, index) => (
+              <BlogCard
+                blogData={{
+                  id: blog.id,
+                  date: blog.date,
+                  image: blog._embedded[`wp:featuredmedia`][0].source_url,
+                  title: blog.title.rendered,
+                  author: blog._embedded.author[0].name,
+                  excerpt: blog.excerpt.rendered,
+                  tags: blog.tags,
+                }}
+                key={index}
+                theme={theme}
+              />
+            ))}
       </div>
       <div className="flex justify-center">
         <Link
