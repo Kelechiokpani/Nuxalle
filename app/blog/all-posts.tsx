@@ -9,7 +9,7 @@ function AllPosts() {
   const [posts, setPosts] = useState([]);
   const [getTotalPages, setGetTotalPages] = useState<number>();
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string>("");
 
   const getPosts = async (page: number) => {
     try {
