@@ -1,3 +1,5 @@
+"use client";
+
 import PageLayout from "@/components/layouts/page-layout";
 import React from "react";
 import TeamMate from "@/components/molecules/team";

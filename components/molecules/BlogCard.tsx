@@ -77,12 +77,12 @@ function BlogCard({
               dangerouslySetInnerHTML={{ __html: blogData.excerpt }}
             ></div>
           </div>
-          <div className="flex gap-2 py-5">
+          <div className="flex gap-2 py-5 flex-wrap">
             {blogData.tags?.map((tag, index) => (
               <span
                 key={index}
                 className={cn(
-                  "rounded-[16px] px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold"
+                  "rounded-[16px] px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold capitalize"
                 )}
               >
                 {tag}

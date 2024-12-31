@@ -51,7 +51,7 @@ export default async function BlogDetails({ params }: DetailsProps) {
                 (tag: { name: string }, index: number) => (
                   <span
                     key={index}
-                    className="rounded-[16px] px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold"
+                    className="rounded-[16px] px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold capitalize"
                   >
                     {tag.name}
                   </span>

@@ -98,7 +98,7 @@ export default function Footer() {
                 placeholder="Enter your email"
                 className="bg-white border-none h-12 w-full md:w-[262px]"
               />
-              <Button label="subscribe" />
+              <Button label="subscribe" className="w-full md:w-auto" />
             </div>
           </div>
 

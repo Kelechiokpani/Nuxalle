@@ -13,9 +13,11 @@ import Testimonial from "@/components/molecules/home/Testimonial";
 import LatestPosts from "@/components/molecules/home/latest-posts";
 import { useRouter } from "nextjs-toploader/app";
 import { icons } from "@/public/assets/icons";
+import { motion } from "framer-motion";
 
 export default function Home() {
   const router = useRouter();
+
   return (
     <SiteLayout>
       <HeroSession />
@@ -119,10 +121,22 @@ export default function Home() {
               <div className="flex flex-col lg:flex-row items-center gap-10">
                 <div className="w-full lg:w-1/3">
                   <div className="">
-                    <h1 className="text-2xl sm:text-3xl font-bold text-black">
+                    <motion.h1
+                      initial={{ opacity: 0, x: -30 }}
+                      transition={{ duration: 0.5 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      className="text-2xl sm:text-3xl font-bold text-black"
+                    >
                       Why Join Our Affiliate Program?
-                    </h1>
-                    <p className="text-base font-normal text-[#667085] py-3 mb-2">
+                    </motion.h1>
+                    <motion.p
+                      initial={{ opacity: 0, y: 30 }}
+                      transition={{ duration: 0.5 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      className="text-base font-normal text-[#667085] py-3 mb-2"
+                    >
                       At <span className="text-primary">Nuxalle,</span> we
                       believe in the power of partnerships. Our affiliate
                       program is designed for individuals and businesses who
@@ -131,7 +145,7 @@ export default function Home() {
                       opportunity to earn rewards while playing a key role in
                       introducing African businesses to tools that drive growth
                       and efficiency
-                    </p>
+                    </motion.p>
                     <Button
                       label="More Info"
                       onClick={() => router.push("/affiliates")}
@@ -140,14 +154,20 @@ export default function Home() {
                 </div>
 
                 <div className="w-full lg:w-1/3">
-                  <div className="relative max-w-[336px] h-[419px] m-auto object-cover rounded-[8px]">
+                  <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    transition={{ duration: 0.5 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="relative max-w-[336px] h-[419px] m-auto object-cover rounded-[8px]"
+                  >
                     <Image
                       src="/assets/images/home/img-03.png"
                       alt=""
                       fill
                       className="object-cover rounded-[8px]"
                     />
-                  </div>
+                  </motion.div>
                 </div>
 
                 <div className="w-full lg:w-1/3">
