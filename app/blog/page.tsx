@@ -1,7 +1,6 @@
 // "use client";
 
 import React from "react";
-import PageLayout from "@/components/layouts/page-layout";
 import BlogCard from "@/components/molecules/BlogCard";
 import FeaturedArticle from "@/components/molecules/FeaturedArticle";
 import { cn } from "@/lib/utils";
