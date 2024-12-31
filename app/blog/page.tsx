@@ -6,6 +6,7 @@ import BlogCard from "@/components/molecules/BlogCard";
 import FeaturedArticle from "@/components/molecules/FeaturedArticle";
 import { cn } from "@/lib/utils";
 import { baseUrl } from "@/util/api";
+import AllPosts from "./all-posts";
 
 export interface BlogObject {
   id: string;
@@ -64,31 +65,7 @@ export default async function Page() {
 
         {/* All blog post */}
 
-        <section className=" bg-dark">
-          <div className="container space-y-4">
-            <h2 className="text-2xl text-white font-bold pt-10">
-              All Blog Posts
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-              {Array.isArray(posts) &&
-                posts.map((blog, index) => (
-                  <BlogCard
-                    blogData={{
-                      id: blog.id,
-                      date: blog.date,
-                      image: blog._embedded[`wp:featuredmedia`][0].source_url,
-                      title: blog.title.rendered,
-                      author: blog._embedded.author[0].name,
-                      excerpt: blog.excerpt.rendered,
-                      tags: blog.tags,
-                    }}
-                    key={index}
-                    theme="dark"
-                  />
-                ))}
-            </div>
-          </div>
-        </section>
+        <AllPosts />
       </main>
     </PageLayout>
   );

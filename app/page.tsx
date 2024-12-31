@@ -120,7 +120,7 @@ export default function Home() {
                 <div className="w-full lg:w-1/3">
                   <div className="">
                     <h1 className="text-2xl sm:text-3xl font-bold text-black">
-                      Why Join the Our Affiliate Program?
+                      Why Join Our Affiliate Program?
                     </h1>
                     <p className="text-base font-normal text-[#667085] py-3 mb-2">
                       At <span className="text-primary">Nuxalle,</span> we
@@ -134,7 +134,7 @@ export default function Home() {
                     </p>
                     <Button
                       label="More Info"
-                      onClick={() => router.push("/affiliate")}
+                      onClick={() => router.push("/affiliates")}
                     />
                   </div>
                 </div>

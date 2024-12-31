@@ -45,7 +45,7 @@ export default async function BlogDetails({ params }: DetailsProps) {
           <h2 className="font-bold text-xl md:text-3xl">
             {post.title.rendered}
           </h2>
-          <div className="flex flex-col justify-between text-sm font-bold mt-4 mb-8 md:flex-row">
+          <div className="flex justify-between text-sm font-bold mt-4 mb-8 gap-4 flex-wrap">
             <p>
               Written by{" "}
               <span className="text-primary capitalize">
@@ -55,6 +55,7 @@ export default async function BlogDetails({ params }: DetailsProps) {
             <p className="text-primary">{moment(post.date).format("LL")}</p>
           </div>
           <div
+            className="post-content"
             dangerouslySetInnerHTML={{ __html: post.content.rendered }}
           ></div>
 

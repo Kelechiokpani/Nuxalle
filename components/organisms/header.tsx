@@ -34,7 +34,7 @@ export default function Header() {
         <Logo />
 
         {/* Desktop Navigation for screens lg and up */}
-        <ul className="hidden lg:flex items-center space-x-6">
+        <ul className="hidden xl:flex items-center space-x-6">
           {navlinks.map((nav, index) => (
             <li key={index}>
               <Link
@@ -54,13 +54,13 @@ export default function Header() {
         <div className="">
           <Button
             label="Book a call"
-            className="hidden lg:block"
+            className="hidden xl:block"
             onClick={() => router.push("/book-an-appointment")}
           />
           <button
             onClick={toggleMenu}
             aria-label="Toggle menu"
-            className="lg:hidden"
+            className="xl:hidden"
           >
             {isOpen ? (
               <AiOutlineClose className="w-8 h-8 text-white transition-transform duration-300 transform rotate-180" />
@@ -71,7 +71,7 @@ export default function Header() {
         </div>
 
         {isOpen && (
-          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 lg:hidden transition-transform duration-500 ease-in-out transform bg-dark h-[100vh]">
+          <ul className="absolute top-20 left-0 w-full text-white flex flex-col items-center space-y-6 py-8 transition-transform duration-500 ease-in-out transform bg-dark h-[100vh]">
             {navlinks.map((nav, index) => (
               <li key={index}>
                 <Link

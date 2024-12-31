@@ -23,7 +23,7 @@ export const ComingSoonOr404: React.FC<ComingSoonOr404Props> = ({ type }) => {
         {is404 ? (
           <Image src={notFound} alt="" />
         ) : (
-          <h1 className="text-[70px] md:text-[90px] lg:text-[130px] text-center font-bold text-white">
+          <h1 className="text-5xl md:text-[90px] lg:text-[130px] text-center font-bold text-white">
             Coming Soon
           </h1>
         )}

@@ -110,6 +110,70 @@
   backface-visibility: hidden;
 }
 
+/* for blog post content */
+
+.post-content {
+  line-height: 1.6;
+  /* font-family: Arial, sans-serif; */
+  padding: 20px;
+  margin: 20px 0;
+  color: #333;
+}
+
+/* Add spacing for paragraphs */
+.post-content p {
+  margin-bottom: 1em;
+}
+
+.post-content ul {
+  list-style-type: disc;
+}
+
+/* Style for headings */
+.post-content h1,
+.post-content h2,
+.post-content h3 {
+  margin-top: 0;
+  margin-bottom: 1em;
+  /* color: #333; */
+  font-weight: 600;
+  font-size: 30px;
+}
+
+/* Images inside the content */
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+}
+
+/* Links styling */
+.post-content a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.post-content a:hover {
+  text-decoration: underline;
+}
+
+
+@media (max-width: 768px) {
+  .post-content h1 {
+    font-size: 24px;
+    /* Further reduce font size for h1 */
+  }
+
+  .post-content h2 {
+    font-size: 22px;
+    /* Further reduce font size for h2 */
+  }
+
+  .post-content h3 {
+    font-size: 20px;
+    /* Further reduce font size for h3 */
+  }
+}
 /*  */
 
 @layer components {
