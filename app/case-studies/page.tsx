@@ -1,3 +1,4 @@
+"use client";
 import PageLayout from "@/components/layouts/page-layout";
 import { ComingSoonOr404 } from "@/components/molecules/ComingSoonOr404";
 // import { OurProject } from "@/components/molecules/OurProject";

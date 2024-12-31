@@ -4,6 +4,7 @@ import Image from "next/image";
 import { icons } from "@/public/assets/icons";
 import { baseUrl } from "@/util/api";
 import moment from "moment";
+import AllPosts from "../all-posts";
 
 interface DetailsProps {
   params: {
@@ -81,6 +82,8 @@ export default async function BlogDetails({ params }: DetailsProps) {
           </div>
         </section>
       </main>
+
+      <AllPosts />
     </SiteLayout>
   );
 }

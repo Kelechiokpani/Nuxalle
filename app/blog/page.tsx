@@ -7,6 +7,7 @@ import FeaturedArticle from "@/components/molecules/FeaturedArticle";
 import { cn } from "@/lib/utils";
 import { baseUrl } from "@/util/api";
 import AllPosts from "./all-posts";
+import { SiteLayout } from "@/components/layouts/website-layout";
 
 export interface BlogObject {
   id: string;
@@ -23,12 +24,17 @@ export default async function Page() {
   const posts = await req.json();
 
   return (
-    <PageLayout
-      header={{
-        title: "Blog",
-        sub_title: "Explore, Share and Connect",
-      }}
-    >
+    <SiteLayout>
+      <div className="md:h-[350px] h-[35vh] bg-dark flex flex-col justify-end pb-20 bg-[url('/assets/global-bg.png')] bg-cover">
+        <div className="container flex flex-col gap-4 items-center">
+          <h1 className="text-white text-4xl font-bold text-center flex md:text-6xl lg:gap-4">
+            Blog
+          </h1>
+          <p className="text-center font-normal text-white max-w-xl">
+            Explore, Share and Connect
+          </p>
+        </div>
+      </div>
       <main>
         <FeaturedArticle />
 
@@ -69,6 +75,6 @@ export default async function Page() {
 
         <AllPosts />
       </main>
-    </PageLayout>
+    </SiteLayout>
   );
 }

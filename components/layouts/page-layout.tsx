@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { SiteLayout } from "./website-layout";
 import LetsChat from "../molecules/lets-chat";
@@ -33,9 +31,9 @@ export default function PageLayout({
             {header.title} <Image src={vector} alt="vector" className="mb-9" />
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, y: 30 }}
             transition={{ duration: 0.5 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center font-normal text-white max-w-xl"
           >

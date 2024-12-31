@@ -16,16 +16,16 @@ export default async function FeaturedArticle() {
   return (
     <>
       <section className="bg-dark md:p-10 p-4">
-        <div className="container relative w-full">
+        <div className="container relative md:h-[510px] flex justify-start pl-10 md:pb-10">
           <Image
             src={result[0]._embedded[`wp:featuredmedia`][0].source_url}
             alt="Background"
             layout="fill"
             objectFit="cover"
-            className="absolute inset-0 z-0"
+            className="z-0"
           />
           {/* Overlay Content */}
-          <div className="relative z-10 bg-white w-[90%] md:w-[50%] lg:w-[40%] mx-10 py-4 md:py-[52px] px-[23px]">
+          <div className="relative z-10 bg-white py-4 md:py-10 px-[23px] w-[500px]">
             <section className="space-y-10">
               <div className="space-y-4">
                 <h3 className="font-bold text-base text-primary">
