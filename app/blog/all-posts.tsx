@@ -9,7 +9,6 @@ function AllPosts() {
   const [posts, setPosts] = useState([]);
   const [getTotalPages, setGetTotalPages] = useState<number>();
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [error, setError] = useState<string>("");
 
   const getPosts = async (page: number) => {
     try {
@@ -22,7 +21,6 @@ function AllPosts() {
       setGetTotalPages(parseInt(totalPages, 10));
     } catch (error) {
       console.error(error);
-      setError(error.message);
     }
   };
 
@@ -30,7 +28,6 @@ function AllPosts() {
     getPosts(currentPage);
   }, [currentPage]);
 
-  if (error) return <div>Error: {error} </div>;
   return (
     <section className=" bg-dark">
       <div className="container space-y-4">
