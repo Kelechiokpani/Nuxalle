@@ -55,7 +55,7 @@ export default async function Page() {
                         author: blog._embedded.author[0].name,
                         excerpt: blog.excerpt.rendered,
                         tags: blog._embedded[`wp:term`][1].map(
-                          (term) => term.name
+                          (term: { name: string }) => term.name
                         ),
                       }}
                       orientation={index > 0 ? "horizontal" : "vertical"}

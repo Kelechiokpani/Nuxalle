@@ -41,7 +41,7 @@ function AllPosts() {
                   date: string;
                   _embedded: {
                     "wp:featuredmedia": { source_url: string }[];
-                    "wp:term": { name: string }[];
+                    "wp:term": { name: string }[][];
                     author: { name: string }[];
                   };
                   title: {
