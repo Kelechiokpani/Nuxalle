@@ -40,7 +40,9 @@ export default async function LatestPosts({
                   title: blog.title.rendered,
                   author: blog._embedded.author[0].name,
                   excerpt: blog.excerpt.rendered,
-                  tags: blog.tags,
+                  tags: blog._embedded[`wp:term`][1].map(
+                    (term: { name: string }) => term.name
+                  ),
                 }}
                 key={index}
                 theme={theme}

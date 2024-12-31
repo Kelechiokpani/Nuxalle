@@ -41,6 +41,7 @@ function AllPosts() {
                   date: string;
                   _embedded: {
                     "wp:featuredmedia": { source_url: string }[];
+                    "wp:term": { name: string }[];
                     author: { name: string }[];
                   };
                   title: {
@@ -58,7 +59,7 @@ function AllPosts() {
                     title: blog.title.rendered,
                     author: blog._embedded.author[0].name,
                     excerpt: blog.excerpt.rendered,
-                    // tags: blog.tags,
+                    tags: blog._embedded[`wp:term`][1].map((term) => term.name),
                   }}
                   key={index}
                   theme="dark"

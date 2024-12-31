@@ -15,7 +15,7 @@ export interface BlogObject {
   date: string;
   title: string;
   excerpt: string;
-  // tags: string[];
+  tags: string[];
 }
 
 export default async function Page() {
@@ -54,7 +54,9 @@ export default async function Page() {
                         title: blog.title.rendered,
                         author: blog._embedded.author[0].name,
                         excerpt: blog.excerpt.rendered,
-                        // tags: blog.tags,
+                        tags: blog._embedded[`wp:term`][1].map(
+                          (term) => term.name
+                        ),
                       }}
                       orientation={index > 0 ? "horizontal" : "vertical"}
                     />

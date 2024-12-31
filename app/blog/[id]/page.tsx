@@ -42,9 +42,22 @@ export default async function BlogDetails({ params }: DetailsProps) {
           />
         </div>
         <section className="container py-10">
-          <h2 className="font-bold text-xl md:text-3xl">
+          <h2 className="font-bold text-xl md:text-4xl">
             {post.title.rendered}
           </h2>
+          <div className="flex gap-2 py-5">
+            {Array.isArray(post._embedded[`wp:term`]) &&
+              post._embedded[`wp:term`][1].map(
+                (tag: { name: string }, index: number) => (
+                  <span
+                    key={index}
+                    className="rounded-[16px] px-2.5 py-0.5 bg-primary/10 text-primary text-xs font-semibold"
+                  >
+                    {tag.name}
+                  </span>
+                )
+              )}
+          </div>
           <div className="flex justify-between text-sm font-bold mt-4 mb-8 gap-4 flex-wrap">
             <p>
               Written by{" "}
@@ -58,21 +71,6 @@ export default async function BlogDetails({ params }: DetailsProps) {
             className="post-content"
             dangerouslySetInnerHTML={{ __html: post.content.rendered }}
           ></div>
-
-          {/* <div className="space-x-2 my-6 text-[13px] font-bold">
-            {post.tags?.map((tag, index) => (
-              <span
-                key={index}
-                className="rounded-[16px] p-2"
-                style={{
-                  backgroundColor: post.tagBg ? post.tagBg[index] : undefined,
-                  color: post.tagColor ? post.tagColor[index] : undefined,
-                
-              >
-                {tag}
-              </span>
-            ))}
-          </div> */}
         </section>
         <section className="container hidden">
           <hr />
