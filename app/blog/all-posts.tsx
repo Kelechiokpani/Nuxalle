@@ -70,7 +70,7 @@ function AllPosts() {
           <Pagination
             count={getTotalPages}
             page={currentPage}
-            onChange={(e) => console.log(e)}
+            onChange={(e, p) => setCurrentPage(p)}
             shape="rounded"
             variant="outlined"
             color={"primary"}
