@@ -1,6 +1,8 @@
+import { ReactNode } from "react";
+
 interface SectionData {
   title: string;
-  content: any[];
+  content: string[] | ReactNode[];
   titleColor?: string;
 }
 

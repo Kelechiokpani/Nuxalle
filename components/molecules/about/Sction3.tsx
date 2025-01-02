@@ -13,14 +13,14 @@ const Section3 = () => {
     {
       title: "Our Value",
       content: [
-        <p>
+        <p key={1}>
           At <span className="text-primary">Nuxalle</span>, we are committed to
           delivering the results you deserve. As a result-oriented team, our
-          most important question is, What works? Every time we've asked that
-          question, we've found the answer.
+          most important question is, What works? Every time we&apos;ve asked
+          that question, we&apos;ve found the answer.
         </p>,
         "And that's why we are your best option. We either know what works, or we figure it out. We've done it time and again, steadily achieving the outcomes our clients need. No one does it better than us.",
-        <p>
+        <p key={2}>
           With <span className="text-primary">Nuxalle</span>, you can trust that
           we will do whatever it takes to deliver the best results.
         </p>,
