@@ -28,7 +28,7 @@ export default function RootLayout({
           href={`${baseUrl}/wp-content/themes/your-theme/style.css`}
         />
       </head>
-      <body className={cn(`antialiased`, jakarta.className)}>
+      <body className={cn(`antialiased overflow-x-hidden`, jakarta.className)}>
         <NextTopLoader
           color="#1868DB"
           initialPosition={0.08}

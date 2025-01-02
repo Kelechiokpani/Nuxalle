@@ -288,7 +288,7 @@ export const testimonialData = [
 
 export const cardData = [
   {
-    imageSrc: "/assets/about/SF1.png",
+    imageSrc: "/assets/about/SF1.jpg",
     firstText: [
       { text: "Relentless pursuit of the", color: "text-black" },
       { text: " highest quality ", color: "text-primary" },
@@ -302,7 +302,7 @@ export const cardData = [
     ],
   },
   {
-    imageSrc: "/assets/about/SF2.png",
+    imageSrc: "/assets/about/SF2.jpg",
     firstText: [
       { text: "Challenging the status quo and finding", color: "text-black" },
       { text: " groundbreaking solutions.", color: "text-primary" },
@@ -317,7 +317,7 @@ export const cardData = [
     ],
   },
   {
-    imageSrc: "/assets/about/SF3.png",
+    imageSrc: "/assets/about/SF3.jpg",
     firstText: [
       { text: "Creating", color: "text-primary" },
       { text: " products and services ", color: "text-primary" },
@@ -334,7 +334,7 @@ export const cardData = [
     ],
   },
   {
-    imageSrc: "/assets/about/SF4.png",
+    imageSrc: "/assets/about/SF4.jpg",
     firstText: [
       { text: "Prioritizing the", color: "text-black" },
       { text: " needs and desires", color: "text-primary" },
@@ -350,7 +350,7 @@ export const cardData = [
     ],
   },
   {
-    imageSrc: "/assets/about/SF5.png",
+    imageSrc: "/assets/about/SF5.jpg",
     firstText: [
       { text: "Respecting ", color: "text-black" },
       { text: "diverse perspectives", color: "text-primary" },
@@ -368,7 +368,7 @@ export const cardData = [
     ],
   },
   {
-    imageSrc: "/assets/about/SF6.png",
+    imageSrc: "/assets/about/SF6.jpg",
     firstText: [
       { text: "Fostering a culture where", color: "text-black" },
       {

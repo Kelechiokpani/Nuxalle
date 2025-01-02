@@ -31,9 +31,7 @@ const Image_Text = ({ content, imagePosition = "right" }: ContentProps) => {
         ))}
         <p className="text-muted-foreground mt-8">
           {content.paragraphs[2].split("Nuzelle")[0]}
-          <a href={content.companyLink.url} className="text-primary underline">
-            {content.companyLink.name}
-          </a>
+          <span className="text-primary">{content.companyLink.name}</span>
           {content.paragraphs[2].split("Nuzelle")[1]}
         </p>
       </div>
@@ -44,7 +42,7 @@ const Image_Text = ({ content, imagePosition = "right" }: ContentProps) => {
             alt={content.heading}
             width={700}
             height={400}
-            className="rounded-lg shadow-lg"
+            className="rounded-[23px] shadow-lg"
           />
         </div>
         {/*<img src={content.image.src} alt={content.image.alt} className="rounded-lg shadow-lg"/>*/}

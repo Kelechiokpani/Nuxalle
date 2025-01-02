@@ -61,7 +61,7 @@ const Carousel = () => {
   };
 
   return (
-    <div className="p-4 container">
+    <div className="p-4 py-20 container">
       <Swiper
         // ref={swiperRef}
         onSwiper={(swiper) => {

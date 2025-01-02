@@ -112,7 +112,7 @@ export default function Home() {
         >
           <div className="container">
             <HeadingComponent
-              title="AFFLIATE"
+              title="AFFILIATE"
               subtitle="Grow Together, Earn Together"
               textSize="text-3xl"
             />

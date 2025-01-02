@@ -8,61 +8,38 @@ const Section5 = () => {
     {
       title: "Comprehensive",
       titleColor: "#0778FD",
-      content: [
-        "We employ in-depth examination",
-        "of your business model and",
-        "provide comprehensive, yet",
-        "cost-effective solutions.",
-      ],
+      content:
+        "We employ in-depth examination of your business model and provide comprehensive, yet cost-effective solutions.",
     },
     {
       title: "Committed Timelines",
       titleColor: "#0778FD",
-      content: [
-        "We take pride in our ability to",
-        "work within deadlines while",
-        "consistently exceeding client expectations",
-      ],
+      content:
+        "We take pride in our ability to work within deadlines while consistently exceeding client expectations",
     },
     {
       title: "Quality Services",
       titleColor: "#0778FD",
-      content: [
-        "With a team led by a strong",
-        "growth mindset, you can expect.",
-        "nothing less than excellence in",
-        "our approach and quality in our services",
-      ],
+      content:
+        "With a team led by a strong growth mindset, you can expect nothing less than excellence in our approach and quality in our services",
     },
     {
       title: "Customized Solution",
       titleColor: "#0778FD",
-      content: [
-        "Our solutions and services are",
-        "tailored to specifically meet",
-        "client needs and provide desired results",
-      ],
+      content:
+        "Our solutions and services are tailored to specifically meet client needs and provide desired results",
     },
     {
       title: "Strategic Approach",
       titleColor: "#0778FD",
-      content: [
-        "hrough research and expertise",
-        "our solution-oriented",
-        "consultants provide strategic",
-        "approaches that our clients can",
-        "to effectively succeed in a competitive industry",
-      ],
+      content:
+        "Through research and expertise our solution-oriented consultants provide strategic approaches that our clients can use to effectively succeed in a competitive industry",
     },
     {
       title: "Flexible Pricing",
       titleColor: "#0778FD",
-      content: [
-        "With Nuxalle, you can expect",
-        "high-quality services at flexible",
-        "and budget-friendly rates, all",
-        "while achieving optimal results and productivity",
-      ],
+      content:
+        "With Nuxalle, you can expect high-quality services at flexible and budget-friendly rates, all while achieving optimal results and productivity",
     },
   ];
 
@@ -71,7 +48,7 @@ const Section5 = () => {
 
   return (
     <div
-      className="gap-8 flex justify-center items-center lg:mt-20 "
+      className="gap-8 flex justify-center items-center "
       style={{ background: "#1A1A1A", color: "#fff", fontSize: "16px" }}
     >
       <div className="space-y-6 py-10 container">
@@ -93,11 +70,7 @@ const Section5 = () => {
                 {section.title}
               </h2>
               <p className="text-muted-foreground mb-8 ax-w-lg mx-auto">
-                {section?.content?.map((paragraph, idx) => (
-                  <span key={idx} className="text-muted-foreground mb-3">
-                    {paragraph}
-                  </span>
-                ))}
+                {section.content}
               </p>
             </ResponsiveDiv>
           ))}

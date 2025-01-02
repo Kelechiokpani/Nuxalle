@@ -20,9 +20,15 @@ const TeamMate = () => {
     {
       id: 1,
       image: Nech,
-      role: "Team Lead",
+      role: "Growth Lead",
       fullName: "Chinecherem N.",
-      bio: "The mastermind behind our strategies, Chinecherem. Drives innovation and growth with flair and precision.",
+      bio: (
+        <>
+          Our founder, and the mastermind behind our strategies,
+          <span className="font-bold"> Nech</span>. Drives innovation and growth
+          with flair and precision.
+        </>
+      ),
       linkedIn: linkedin,
       link: "https://www.linkedin.com/in/chinecheremnduka/",
       mail: mail,
@@ -33,7 +39,12 @@ const TeamMate = () => {
       image: Victor,
       role: "Front-End Lead",
       fullName: "Victor Adighibe",
-      bio: "The versatile tech guru, Victor.  Bridges the gap between front and back-end to create solutions.",
+      bio: (
+        <>
+          The versatile tech guru, <span className="font-bold"> Victor</span>.
+          Bridges the gap between front and back-end to create solutions.
+        </>
+      ),
       linkedIn: linkedin,
       link: "https://www.linkedin.com/in/victor-adighibe-b4a89923a/",
       mail: mail,
@@ -44,7 +55,14 @@ const TeamMate = () => {
       image: Mofiyin,
       role: "Product Lead",
       fullName: "Mofiyin Odusola",
-      bio: "Mofiyin transforms big-picture ideas into actionable strategies, driving innovation and delivering exceptional user-centric solutions.",
+      bio: (
+        <>
+          {" "}
+          Our product maestro, <span className="font-bold"> Mo</span>.
+          Transforms ideas into impactful solutions that delivers exceptional
+          user value{" "}
+        </>
+      ),
       linkedIn: linkedin,
       link: "https://www.linkedin.com/in/fiyin-odusola/",
       mail: mail,
@@ -55,7 +73,12 @@ const TeamMate = () => {
       image: Alex,
       role: "Mobile Lead",
       fullName: "Alex Okoji",
-      bio: "Alex is the  powerhouse, engineering seamless mobile and backend functionalities.",
+      bio: (
+        <>
+          <span className="font-bold"> Alex</span> is the powerhouse,
+          engineering seamless mobile and backend functionalities.
+        </>
+      ),
       linkedIn: linkedin,
       link: "#",
       mail: mail,
@@ -66,7 +89,13 @@ const TeamMate = () => {
       image: Emmanuel,
       role: "Back-End Lead",
       fullName: "Emmanuel Samson",
-      bio: "The architect of our mobile and backend solutions, Samson crafts robust systems with ease.",
+      bio: (
+        <>
+          The architect of our mobile and backend solutions,{" "}
+          <span className="font-bold"> Ifeanyi</span> crafts robust systems with
+          ease.{" "}
+        </>
+      ),
       linkedIn: linkedin,
       link: "https://www.linkedin.com/in/ifeanyidotdev",
       mail: mail,
@@ -77,7 +106,13 @@ const TeamMate = () => {
       image: Yetunde,
       role: "Design Lead",
       fullName: "Yetunde Yusuf",
-      bio: "Yetunde, our creative genius, crafts intuitive and visually stunning solutions, ensuring exceptional user experiences.",
+      bio: (
+        <>
+          <span className="font-bold">Yo</span>, our creative genius, crafts
+          intuitive and visually stunning solutions, ensuring exceptional user
+          experiences.
+        </>
+      ),
       linkedIn: linkedin,
       link: "http://linkedin.com/in/yetunde-yusuf-07bb98197",
       mail: mail,
