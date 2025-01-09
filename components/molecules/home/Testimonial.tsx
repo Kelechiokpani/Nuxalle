@@ -8,7 +8,6 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { icons } from "@/public/assets/icons";
 import { cn } from "@/lib/utils";
-import zIndex from "@mui/material/styles/zIndex";
 
 const { arrowLeft, arrowRight, quoteLeft, quoteRight } = icons;
 
