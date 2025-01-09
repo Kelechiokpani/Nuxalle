@@ -1,11 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
   images: {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "nuxalle.com",
+        hostname: "blog.nuxalle.com",
         port: "",
         pathname: "/wp-content/**",
         search: "",

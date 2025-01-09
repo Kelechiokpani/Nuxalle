@@ -1,1 +1,1 @@
-export const baseUrl = "https://nuxalle.com";
+export const baseUrl = "https://blog.nuxalle.com";
