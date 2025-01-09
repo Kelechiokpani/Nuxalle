@@ -57,7 +57,7 @@ const Feedback = () => {
       id: 1,
       quote:
         "I am excited about the potential of Nuxalle's affiliate platform. With their proven track record of innovation and delivering value, I am confident this platform will be a game-changer for anyone looking to maximize their earnings through seamless collaborations",
-      author: "Victor",
+      author: "Mercy",
       subText: "Software Engineer",
       image: "/assets/images/affiliate/img-01.png",
     },

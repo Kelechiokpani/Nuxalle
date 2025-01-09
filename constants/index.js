@@ -253,37 +253,33 @@ export const productData = [
 //Homepage testimonial data
 export const testimonialData = [
   {
-    id: 1,
     quote:
-      "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-    author: "Victor",
-    company: "Janet Cosmetics",
-    image: "/assets/images/home/Victor.png",
+      "Nuxalle stands out as one of the premier digital transformation companies to collaborate with. The founder and the team demonstrate exceptional expertise and an unwavering commitment to delivering on their promises.",
+    author: "NuelGeek",
+    company: "Co-Founder, Dora",
+    image: "/assets/images/home/nuelgeek.jpg",
   },
   {
-    id: 2,
     quote:
       "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
     author: "Emmalex",
     company: "Janet Cosmetics",
     image: "/assets/images/home/Emmalex.png",
   },
-  {
-    id: 3,
-    quote:
-      "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-    author: "Williams",
-    company: "Janet Fashion",
-    image: "/assets/images/home/Williams.png",
-  },
-  {
-    id: 4,
-    quote:
-      "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-    author: "Emmanuel",
-    company: "Janet Cosmetics",
-    image: "/assets/images/home/Emmanuel.png",
-  },
+  // {
+  //   quote:
+  //     "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+  //   author: "Williams",
+  //   company: "Janet Fashion",
+  //   image: "/assets/images/home/Williams.png",
+  // },
+  // {
+  //   quote:
+  //     "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
+  //   author: "Emmanuel",
+  //   company: "Janet Cosmetics",
+  //   image: "/assets/images/home/Emmanuel.png",
+  // },
 ];
 
 export const cardData = [

@@ -4,7 +4,6 @@ import linkedin from "../../public/assets/linkedin.png";
 import mail from "../../public/assets/mail.png";
 import Nech from "../../public/assets/Chinecherem Nduka.png";
 import Victor from "../../public/assets/Victor Adighibe.png";
-import Alex from "../../public/assets/Alex Okoji.png";
 import Emmanuel from "../../public/assets/Emmalex Sampson.png";
 import Mofiyin from "../../public/assets/Mofiyin.png";
 import Yetunde from "../../public/assets/Yetunde.png";
@@ -18,7 +17,6 @@ const TeamMate = () => {
 
   const teamMembers = [
     {
-      id: 1,
       image: Nech,
       role: "Growth Lead",
       fullName: "Chinecherem N.",
@@ -34,24 +32,8 @@ const TeamMate = () => {
       mail: mail,
       mailAddress: "nech@nuxalle.com",
     },
+
     {
-      id: 2,
-      image: Victor,
-      role: "Front-End Lead",
-      fullName: "Victor Adighibe",
-      bio: (
-        <>
-          The versatile tech guru, <span className="font-bold"> Victor</span>.
-          Bridges the gap between front and back-end to create solutions.
-        </>
-      ),
-      linkedIn: linkedin,
-      link: "https://www.linkedin.com/in/victor-adighibe-b4a89923a/",
-      mail: mail,
-      mailAddress: "victoradighibe@nuxalle.com",
-    },
-    {
-      id: 3,
       image: Mofiyin,
       role: "Product Lead",
       fullName: "Mofiyin Odusola",
@@ -69,26 +51,40 @@ const TeamMate = () => {
       mailAddress: "mofiyinodusola@nuxalle.com",
     },
     {
-      id: 4,
-      image: Alex,
-      role: "Mobile Lead",
-      fullName: "Alex Okoji",
+      image: Victor,
+      role: "Engineering Lead",
+      fullName: "Victor Adighibe",
       bio: (
         <>
-          <span className="font-bold"> Alex</span> is the powerhouse,
-          engineering seamless mobile and backend functionalities.
+          The versatile tech guru, <span className="font-bold"> Victor</span>.
+          Bridges the gap between front and back-end to create solutions.
+        </>
+      ),
+      linkedIn: linkedin,
+      link: "https://www.linkedin.com/in/victor-adighibe-b4a89923a/",
+      mail: mail,
+      mailAddress: "victoradighibe@nuxalle.com",
+    },
+    {
+      image: "/assets/about/mercy_duru.jpg",
+      role: "Front-End Lead",
+      fullName: "Mercy Duru ",
+      bio: (
+        <>
+          Our front-end lead,
+          <span className="font-bold"> Mercy</span>. Turns concepts into
+          flawless, user-centric interfaces.
         </>
       ),
       linkedIn: linkedin,
       link: "#",
       mail: mail,
-      mailAddress: "alexokoji@nuxalle.com",
+      mailAddress: "mercyduru@nuxalle.com",
     },
     {
-      id: 5,
       image: Emmanuel,
-      role: "Back-End Lead",
-      fullName: "Emmanuel Samson",
+      role: "Mobile & Back-End Lead",
+      fullName: "Ifeanyi Emmanuel",
       bio: (
         <>
           The architect of our mobile and backend solutions,{" "}
@@ -101,8 +97,8 @@ const TeamMate = () => {
       mail: mail,
       mailAddress: "ifeanyisampson@nuxalle.com",
     },
+
     {
-      id: 6,
       image: Yetunde,
       role: "Design Lead",
       fullName: "Yetunde Yusuf",
@@ -126,8 +122,8 @@ const TeamMate = () => {
 
       {/* Team  */}
       <section className="gap-10 gap-y-16 my-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 container lg:mt-20 ">
-        {teamMembers.map((member) => (
-          <div key={member.id} className=" flex flex-col items-center ">
+        {teamMembers.map((member, index) => (
+          <div key={index} className=" flex flex-col items-center ">
             <Image
               src={member.image}
               alt=""
