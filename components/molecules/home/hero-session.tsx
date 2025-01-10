@@ -33,7 +33,7 @@ function HeroSession() {
                 className="text-[28px] leading-[30px] md:text-[40px] md:leading-[48px] xl:text-[50px] xl:leading-[70px] mb-6 font-bold capitalize"
               >
                 We provide{" "}
-                <span className="text-primary">digital solution </span> for{" "}
+                <span className="text-primary">digital solutions </span> for{" "}
                 <span className="text-primary">
                   <ReactTyped
                     strings={[
