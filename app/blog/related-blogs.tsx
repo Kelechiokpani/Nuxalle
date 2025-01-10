@@ -35,7 +35,7 @@ function RelatedBlogs({ id }: { id: string }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {Array.isArray(posts) &&
             posts
-              .filter((post: { id: string }) => post?.id !== id)
+              .filter((post: { id: number }) => post?.id.toString() !== id)
               .map(
                 (
                   blog: {
