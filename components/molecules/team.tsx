@@ -77,7 +77,7 @@ const TeamMate = () => {
         </>
       ),
       linkedIn: linkedin,
-      link: "#",
+      link: "https://www.linkedin.com/in/mercy-duru",
       mail: mail,
       mailAddress: "mercyduru@nuxalle.com",
     },
@@ -104,7 +104,7 @@ const TeamMate = () => {
       fullName: "Yetunde Yusuf",
       bio: (
         <>
-          <span className="font-bold">Yo</span>, our creative genius, crafts
+          <span className="font-bold">Ye</span>, our creative genius, crafts
           intuitive and visually stunning solutions, ensuring exceptional user
           experiences.
         </>
