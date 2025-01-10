@@ -288,7 +288,7 @@ export const cardData = [
     firstText: [
       { text: "Relentless pursuit of the", color: "text-black" },
       { text: " highest quality ", color: "text-primary" },
-      { text: "in everything we do", color: "text-black" },
+      { text: "in everything we do.", color: "text-black" },
     ],
     secondText: [
       { text: "We are committed to", color: "text-black" },
@@ -317,7 +317,7 @@ export const cardData = [
     firstText: [
       { text: "Creating", color: "text-primary" },
       { text: " products and services ", color: "text-primary" },
-      { text: " that make a ", color: "text-primary" },
+      { text: " that make a difference", color: "text-primary" },
       { text: " in the world.", color: "text-black" },
     ],
     secondText: [
@@ -334,7 +334,7 @@ export const cardData = [
     firstText: [
       { text: "Prioritizing the", color: "text-black" },
       { text: " needs and desires", color: "text-primary" },
-      { text: " of our customers above all else", color: "text-black" },
+      { text: " of our customers above all else.", color: "text-black" },
     ],
     secondText: [
       { text: "We ensure our", color: "text-black" },

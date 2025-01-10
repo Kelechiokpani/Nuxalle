@@ -19,7 +19,7 @@ const slidesData: Slide[] = [
   {
     title: "Our Value Proposition",
     content: [
-      "We sand  out by inventing the future,",
+      "We stand  out by inventing the future,",
       "offering solutions that redefine industries,",
       "and providing end-to-end digital services",
       "that elevate brands to global recognition.",
@@ -28,7 +28,7 @@ const slidesData: Slide[] = [
   {
     title: "How We Think",
     content: [
-      "We think outside the box, and approach",
+      "We think outside the box, an approach",
       "that leads to developing disruptive",
       "solutions not offered by competitors.",
     ],
@@ -38,7 +38,7 @@ const slidesData: Slide[] = [
     content: [
       "We have an African-born global",
       "perspective, understanding the nuances",
-      "of both emerging and developed markets",
+      "of both emerging and developed markets.",
     ],
   },
 ];
