@@ -24,7 +24,7 @@ const FlippingCard = ({
 
   return (
     <div
-      className="perspective-1000 w-72 h-96 mx-auto"
+      className="perspective-1000 w-64 h-80 h- mx-auto"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
