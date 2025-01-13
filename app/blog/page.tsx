@@ -42,7 +42,7 @@ export default async function Page() {
           <section className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {Array.isArray(posts) &&
               posts
-                .filter((_, index) => index < 5)
+                .filter((_, index) => index > 0 && index < 6)
                 .map((blog, index) => (
                   <div
                     key={index}
