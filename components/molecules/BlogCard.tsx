@@ -29,6 +29,10 @@ function BlogCard({
     // tagBg: ["#F9F5FF", "#FDF2FA"],
   },
 }: BlogCardProps) {
+  const truncateExcerpt = (excerpt: string, length = 100) => {
+    const text = excerpt.replace(/<[^>]*>/g, "");
+    return text.length > length ? text.slice(0, length) + "..." : text;
+  };
   return (
     <main>
       <div
@@ -69,13 +73,23 @@ function BlogCard({
               {blogData.title}
             </Link>
 
-            <div
+            {/* <div
               className={cn(
                 "font-normal",
                 theme === "light" ? "text-[#667085]" : "text-white "
               )}
               dangerouslySetInnerHTML={{ __html: blogData.excerpt }}
-            ></div>
+            ></div> */}
+
+            <p
+              className={cn(
+                "font-normal",
+                theme === "light" ? "text-[#667085]" : "text-white "
+              )}
+              // dangerouslySetInnerHTML={{ __html: blogData.excerpt }}
+            >
+              {truncateExcerpt(blogData.excerpt, 120)}
+            </p>
           </div>
           <div className="flex gap-2 py-5 flex-wrap">
             {blogData.tags?.map((tag, index) => (

@@ -84,7 +84,7 @@ const TeamMate = () => {
     {
       image: Emmanuel,
       role: "Mobile & Back-End Lead",
-      fullName: "Ifeanyi Emmanuel",
+      fullName: "Ifeanyi Sampson",
       bio: (
         <>
           The architect of our mobile and backend solutions,{" "}
@@ -104,7 +104,7 @@ const TeamMate = () => {
       fullName: "Yetunde Yusuf",
       bio: (
         <>
-          <span className="font-bold">Ye</span>, our creative genius, crafts
+          <span className="font-bold">Yo</span>, our creative genius, crafts
           intuitive and visually stunning solutions, ensuring exceptional user
           experiences.
         </>
