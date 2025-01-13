@@ -11,8 +11,26 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Nuxalle",
-  description: "Official company website",
+  title: "Nuxalle | Redefining Digital Innovation for Business Acceleration",
+  description:
+    "Discover Nuxalle's cutting-edge digital solutions designed to empower business with innovative strategies and transformative technology solutions. Achieve scalable growth and dominate your market with Nuxalle.",
+  keywords:
+    "digital innovation, business acceleration, digital transformation, business solutions",
+  robots: "index, follow",
+  openGraph: {
+    type: "website",
+    url: "https://www.nuxalle.com",
+    title: "Nuxalle | Redefining Digital Innovation for Business Acceleration",
+    description:
+      "Discover Nuxalle's cutting-edge digital solutions designed to empower business with innovative strategies and transformative technology solutions. Achieve scalable growth and dominate your market with Nuxalle.",
+    images: [
+      {
+        url: "/assets/images/og-image.jpg", // Replace with your image URL
+
+        alt: "Nuxalle - Digital Innovation",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
