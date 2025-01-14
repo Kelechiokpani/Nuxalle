@@ -29,8 +29,13 @@ function BlogCard({
     // tagBg: ["#F9F5FF", "#FDF2FA"],
   },
 }: BlogCardProps) {
+  const decodeHtml = (html: string) => {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    return doc.documentElement.textContent || "";
+  };
+
   const truncateExcerpt = (excerpt: string, length = 100) => {
-    const text = excerpt.replace(/<[^>]*>/g, "");
+    const text = decodeHtml(excerpt.replace(/<[^>]*>/g, ""));
     return text.length > length ? text.slice(0, length) + "..." : text;
   };
   return (
