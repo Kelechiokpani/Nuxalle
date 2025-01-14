@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "Discover Nuxalle's cutting-edge digital solutions designed to empower business with innovative strategies and transformative technology solutions. Achieve scalable growth and dominate your market with Nuxalle.",
     images: [
       {
-        url: "/assets/images/og-image.jpg", // Replace with your image URL
+        url: "https://nuxalle.com/assets/images/og-image.jpg", // Replace with your image URL
 
         alt: "Nuxalle - Digital Innovation",
       },
