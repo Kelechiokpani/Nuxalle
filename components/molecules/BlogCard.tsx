@@ -6,6 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { BlogObject } from "@/app/blog/page";
 import moment from "moment";
+import he from "he";
 
 interface BlogCardProps {
   theme?: "dark" | "light";
@@ -29,13 +30,8 @@ function BlogCard({
     // tagBg: ["#F9F5FF", "#FDF2FA"],
   },
 }: BlogCardProps) {
-  const decodeHtml = (html: string) => {
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    return doc.documentElement.textContent || "";
-  };
-
   const truncateExcerpt = (excerpt: string, length = 100) => {
-    const text = decodeHtml(excerpt.replace(/<[^>]*>/g, ""));
+    const text = he.decode(excerpt.replace(/<[^>]*>/g, ""));
     return text.length > length ? text.slice(0, length) + "..." : text;
   };
   return (
