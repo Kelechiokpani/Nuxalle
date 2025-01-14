@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://nuxalle.com/assets/images/og-image.jpg", // Replace with your image URL
-
         alt: "Nuxalle - Digital Innovation",
       },
     ],
