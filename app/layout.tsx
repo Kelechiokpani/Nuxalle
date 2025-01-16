@@ -45,10 +45,10 @@ export default function RootLayout({
           rel="stylesheet"
           href={`${baseUrl}/wp-content/themes/your-theme/style.css`}
         />
-        <meta
+        {/* <meta
           name="google-site-verification"
           content="7qtBks8BPeOmymFIn0LrMLQennXtnKmxBz0oRYWZ_mE"
-        />
+        /> */}
       </head>
       <body className={cn(`antialiased overflow-x-hidden`, jakarta.className)}>
         <NextTopLoader
