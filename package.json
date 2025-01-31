@@ -8,8 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "pages:build": "npx @cloudflare/next-on-pages",
-"preview": "npm run pages:build && wrangler pages dev",
-"deploy": "npm run pages:build && wrangler pages deploy"
+    "preview": "npm run pages:build && wrangler pages dev",
+    "deploy": "npm run pages:build && wrangler pages deploy"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -66,6 +66,6 @@
     "typescript": "^5"
   },
   "engines": {
-  "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-}
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+  }
 }
