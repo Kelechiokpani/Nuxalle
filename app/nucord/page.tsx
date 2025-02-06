@@ -9,6 +9,9 @@ import avatar from "../../public/assets/GroupAvatar.png";
 import { ToastContainer, toast, Bounce } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");

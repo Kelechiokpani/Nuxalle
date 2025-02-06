@@ -3,9 +3,11 @@ import React from "react";
 import PageLayout from "@/components/layouts/page-layout";
 // import { OurProduct } from "@/components/molecules/OurProduct";
 // import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 // import { productTabs } from "@/constants";
 import IntroducingNucord from "@/components/molecules/introducing-nucord";
+
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
 
 export default function Page() {
   return (

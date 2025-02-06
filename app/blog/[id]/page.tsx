@@ -6,6 +6,9 @@ import { baseUrl } from "@/util/api";
 import moment from "moment";
 import RelatedBlogs from "../related-blogs";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 interface DetailsProps {
   params: {
     id: string;

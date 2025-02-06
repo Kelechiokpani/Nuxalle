@@ -1,7 +1,11 @@
 import axios from "axios";
 import { NextRequest } from "next/server";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export async function POST(request: NextRequest) {
+
     const body = await request.json();
     console.log("Received body:", body);
 

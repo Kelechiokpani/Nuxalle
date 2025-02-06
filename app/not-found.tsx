@@ -2,6 +2,9 @@ import React from "react";
 import { SiteLayout } from "@/components/layouts/website-layout";
 import { ComingSoonOr404 } from "@/components/molecules/ComingSoonOr404";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function page() {
   return (
     <SiteLayout>

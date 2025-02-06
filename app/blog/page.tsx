@@ -17,6 +17,8 @@ export interface BlogObject {
   excerpt: string;
   tags: string[];
 }
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
 
 export default async function Page() {
   const req = await fetch(`${baseUrl}/wp-json/wp/v2/posts?_embed`);

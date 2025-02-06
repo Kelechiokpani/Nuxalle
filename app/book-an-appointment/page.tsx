@@ -5,6 +5,9 @@ import LatestPosts from "@/components/molecules/home/latest-posts";
 import React from "react";
 import { InlineWidget } from "react-calendly";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   return (
     <PageLayout

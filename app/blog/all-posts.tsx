@@ -5,6 +5,10 @@ import { baseUrl } from "@/util/api";
 import React, { useEffect, useState } from "react";
 import Pagination from "@mui/material/Pagination";
 
+
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 function AllPosts() {
   const [posts, setPosts] = useState([]);
   const [getTotalPages, setGetTotalPages] = useState<number>();

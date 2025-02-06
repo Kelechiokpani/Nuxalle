@@ -32,6 +32,11 @@ interface ContentBlockProps {
   imageAlt: string;
   reverse?: boolean;
 }
+
+
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   const ServiceBlock = ({ title, subtitle, data, id }: SectionProps) => {
     const swiperRef = useRef<SwiperType | null>(null);

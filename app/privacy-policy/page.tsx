@@ -2,6 +2,9 @@
 import React from "react";
 import PageLayout from "@/components/layouts/page-layout";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   return (
     <PageLayout

@@ -4,6 +4,9 @@ import { ComingSoonOr404 } from "@/components/molecules/ComingSoonOr404";
 // import { OurProject } from "@/components/molecules/OurProject";
 import React from "react";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   return (
     <PageLayout

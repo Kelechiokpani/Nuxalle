@@ -5,6 +5,9 @@ import PageLayout from "@/components/layouts/page-layout";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
 import { icons } from "@/public/assets/icons";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
 export default function Page() {
   // State Management
   const [openIndex, setOpenIndex] = useState<number | null>(null);

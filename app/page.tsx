@@ -15,6 +15,10 @@ import { useRouter } from "nextjs-toploader/app";
 import { icons } from "@/public/assets/icons";
 import { motion } from "framer-motion";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
+
 export default function Home() {
   const router = useRouter();
 

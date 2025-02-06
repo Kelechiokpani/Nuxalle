@@ -18,6 +18,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge"
+
 const { call, mail, x, facebook, tiktok, instagram, linkedIn } = icons;
 
 interface IconTextProps {
