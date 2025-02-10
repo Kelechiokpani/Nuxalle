@@ -261,25 +261,25 @@ export const testimonialData = [
   },
   {
     quote:
-      "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-    author: "Emmalex",
-    company: "Janet Cosmetics",
-    image: "/assets/images/home/Emmalex.png",
+      "Nuxalle is an exceptional partner in digital transformation. The team, led by a visionary founder, combines expertise with a results-driven approach to consistently deliver value. Their dedication to client success sets them apart in the industry.",
+    author: "Ikhahon Robinson O.",
+    company: "Co-Founder/CTO Heabron",
+    image: "/assets/images/home/Robinson.jpeg",
   },
-  // {
-  //   quote:
-  //     "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-  //   author: "Williams",
-  //   company: "Janet Fashion",
-  //   image: "/assets/images/home/Williams.png",
-  // },
-  // {
-  //   quote:
-  //     "Without any doubt, I recommend Nuxalle as one of the best web design and digital marketing agencies I've worked with. One of the best agencies I've come across so far. I would not hesitate to introduce their work to someone else.",
-  //   author: "Emmanuel",
-  //   company: "Janet Cosmetics",
-  //   image: "/assets/images/home/Emmanuel.png",
-  // },
+  {
+    quote:
+      "Having worked closely with the founder of Nuxalle, I can attest that integrity and a strong work ethic define both him and the entire team. The founder’s vision, combined with the team's expertise, ensures that Nuxalle will consistently deliver on its promises, making them a trusted partner in technology solutions.",
+    author: "Favour Adaeze Ibekwe",
+    company: "Founder, Legally Informed",
+    image: "/assets/images/home/Favour.jpg",
+  },
+  {
+    quote:
+      "Nuxalle is a leading digital transformation company known for its exceptional collaboration. The founder and team showcase outstanding expertise and a steadfast dedication to fulfilling their commitments",
+    author: "Mr Divine",
+    company: "CEO Namecoding Technologies LTD ",
+    image: "/assets/images/home/Divine.jpg",
+  },
 ];
 
 export const cardData = [
