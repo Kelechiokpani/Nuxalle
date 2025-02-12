@@ -59,7 +59,7 @@ const SignUpForm = () => {
         style={{ textAlign: "left" }}
         className="sender-form-field"
         data-sender-form-id="m1rxhrx0av2gormt7lx"
-      />
+      ></div>
       {/* <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
           <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">

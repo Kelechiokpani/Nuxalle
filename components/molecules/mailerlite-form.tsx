@@ -31,6 +31,12 @@ export default function MailerLiteForm({ formId }: MailerLiteFormProps) {
     };
 
     initForm();
+
+    return () => {
+      if (formRef.current) {
+        formRef.current.innerHTML = "";
+      }
+    };
   }, [formId]);
 
   return <div className="ml-embedded" data-form={formId} ref={formRef} />;
