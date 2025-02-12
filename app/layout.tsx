@@ -4,7 +4,6 @@ import NextTopLoader from "nextjs-toploader";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { baseUrl } from "@/util/api";
-import { useEffect } from "react";
 import Script from "next/script";
 
 const jakarta = Plus_Jakarta_Sans({

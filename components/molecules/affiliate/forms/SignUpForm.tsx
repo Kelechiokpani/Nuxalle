@@ -1,57 +1,57 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import Button from "@/components/atoms/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
-import { SignUpFormValidation } from "@/lib/validation";
-import Link from "next/link";
-import { CircleArrowLeft, Eye, EyeOff } from "lucide-react";
-import { useRouter } from "next/navigation";
+// import { useState } from "react";
+// // import Image from "next/image";
+// import { z } from "zod";
+// import { zodResolver } from "@hookform/resolvers/zod";
+// import { useForm } from "react-hook-form";
+// // import Button from "@/components/atoms/button";
+// // import {
+// //   Form,
+// //   FormControl,
+// //   FormField,
+// //   FormItem,
+// //   FormLabel,
+// //   FormMessage,
+// // } from "@/components/ui/form";
+// // import { Input } from "@/components/ui/input";
+// // import { Checkbox } from "@/components/ui/checkbox";
+// // import { SignUpFormValidation } from "@/lib/validation";
+// // import Link from "next/link";
+// // // import { CircleArrowLeft, Eye, EyeOff } from "lucide-react";
+// // import { useRouter } from "next/navigation";
 
 const SignUpForm = () => {
-  const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+  // const router = useRouter();
+  // // const [showPassword, setShowPassword] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
+  // const [errorMessage, setErrorMessage] = useState("");
 
-  const form = useForm<z.infer<typeof SignUpFormValidation>>({
-    resolver: zodResolver(SignUpFormValidation),
-    defaultValues: {
-      fullName: "",
-      email: "",
-      password: "",
-      acceptTerms: false,
-    },
-  });
+  // const form = useForm<z.infer<typeof SignUpFormValidation>>({
+  //   resolver: zodResolver(SignUpFormValidation),
+  //   defaultValues: {
+  //     fullName: "",
+  //     email: "",
+  //     password: "",
+  //     acceptTerms: false,
+  //   },
+  // });
 
-  const onSubmit = async (values: z.infer<typeof SignUpFormValidation>) => {
-    setIsLoading(true);
-    setErrorMessage("");
+  // const onSubmit = async (values: z.infer<typeof SignUpFormValidation>) => {
+  //   setIsLoading(true);
+  //   setErrorMessage("");
 
-    const initialData = {
-      full_name: values.fullName,
-      email: values.email,
-      password: values.password,
-      terms_signed: values.acceptTerms,
-    };
+  //   const initialData = {
+  //     full_name: values.fullName,
+  //     email: values.email,
+  //     password: values.password,
+  //     terms_signed: values.acceptTerms,
+  //   };
 
-    sessionStorage.setItem("initialData", JSON.stringify(initialData));
+  //   sessionStorage.setItem("initialData", JSON.stringify(initialData));
 
-    router.push("/affiliates/complete-sign-up");
-  };
+  //   router.push("/affiliates/complete-sign-up");
+  // };
 
   return (
     <div className="lg:py-10 w-full">
