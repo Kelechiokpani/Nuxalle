@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+
 // import { useState } from "react";
 // // import Image from "next/image";
 // import { z } from "zod";
@@ -53,13 +56,35 @@ const SignUpForm = () => {
   //   router.push("/affiliates/complete-sign-up");
   // };
 
+  const formRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname(); // Detect route changes
+
+  useEffect(() => {
+    const initForm = () => {
+      if ((window as any).SF) {
+        (window as any).SF.loadForm("m1rxhrx0av2gormt7lx"); // Replace with actual form ID
+      } else {
+        console.error("Sender Form script not loaded.");
+      }
+    };
+
+    initForm(); // Run when component mounts and when route changes
+
+    return () => {
+      if (formRef.current) {
+        formRef.current.innerHTML = ""; // Clear form when unmounting
+      }
+    };
+  }, [pathname]); // Re-run when the route changes
+
   return (
     <div className="lg:py-10 w-full">
       <div
         style={{ textAlign: "left" }}
         className="sender-form-field"
         data-sender-form-id="m1rxhrx0av2gormt7lx"
-      ></div>
+        ref={formRef}
+      />
       {/* <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
           <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">

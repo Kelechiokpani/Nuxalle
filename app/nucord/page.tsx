@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SiteLayout } from "@/components/layouts/website-layout";
 import LetsChat from "@/components/molecules/lets-chat";
 import Loader from "@/components/atoms/Loader";
@@ -93,6 +93,7 @@ export default function Page() {
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form> */}
             <MailerLiteForm formId="28CUc9" />
+            {/* <div className="ml-embedded" data-form="28CUc9" />; */}
           </div>
         </div>
 
