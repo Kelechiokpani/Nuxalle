@@ -101,7 +101,6 @@ export default function Footer() {
               />
               <Button label="subscribe" className="w-full md:w-auto" />
             </div> */}
-            <div className="ml-embedded" data-form="vHYSlI"></div>
             <MailerLiteForm formId="vHYSlI" />
           </div>
 

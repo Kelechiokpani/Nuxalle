@@ -8,7 +8,7 @@ interface MailerLiteFormProps {
 
 declare global {
   interface Window {
-    ml: (command: string, ...args: any[]) => void;
+    ml: (...args: any[]) => void;
   }
 }
 
@@ -16,11 +16,22 @@ export default function MailerLiteForm({ formId }: MailerLiteFormProps) {
   const formRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (formRef.current) {
-      window.ml("account", "1327222");
-      window.ml("embedForm", formId, formRef.current);
-    }
+    let attempts = 0;
+    const maxAttempts = 10;
+
+    const initForm = () => {
+      if (typeof window.ml === "function") {
+        window.ml("embedForm", formId, formRef.current);
+      } else if (attempts < maxAttempts) {
+        attempts++;
+        setTimeout(initForm, 500);
+      } else {
+        console.error("Failed to load MailerLite script");
+      }
+    };
+
+    initForm();
   }, [formId]);
 
-  return <div ref={formRef} />;
+  return <div className="ml-embedded" data-form={formId} ref={formRef} />;
 }

@@ -92,7 +92,6 @@ export default function Page() {
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form> */}
-            <div className="ml-embedded" data-form="28CUc9"></div>
             <MailerLiteForm formId="28CUc9" />
           </div>
         </div>
