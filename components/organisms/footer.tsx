@@ -4,6 +4,7 @@ import Button from "../atoms/button";
 import Logo from "../atoms/logo";
 import Link from "next/link";
 import { Input } from "../ui/input";
+import MailerLiteForm from "../molecules/mailerlite-form";
 
 export default function Footer() {
   const socialLinks = [
@@ -101,6 +102,7 @@ export default function Footer() {
               <Button label="subscribe" className="w-full md:w-auto" />
             </div> */}
             <div className="ml-embedded" data-form="vHYSlI"></div>
+            <MailerLiteForm formId="vHYSlI" />
           </div>
 
           <div className="flex flex-col md:flex-row justify-between space-y-10 md:space-y-0">

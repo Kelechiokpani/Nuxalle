@@ -8,6 +8,7 @@ import Image from "next/image";
 import avatar from "../../public/assets/GroupAvatar.png";
 import { ToastContainer, toast, Bounce } from "react-toastify";
 import "react-toastify/ReactToastify.css";
+import MailerLiteForm from "@/components/molecules/mailerlite-form";
 
 type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge";
@@ -92,6 +93,7 @@ export default function Page() {
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form> */}
             <div className="ml-embedded" data-form="28CUc9"></div>
+            <MailerLiteForm formId="28CUc9" />
           </div>
         </div>
 
