@@ -6,10 +6,17 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import Button from "@/components/atoms/button";
-import {Form, FormControl, FormField, FormItem, FormLabel, FormMessage} from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
-import { SignUpFormValidation } from '@/lib/validation';
+import { SignUpFormValidation } from "@/lib/validation";
 import Link from "next/link";
 import { CircleArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -19,7 +26,7 @@ const SignUpForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-    
+
   const form = useForm<z.infer<typeof SignUpFormValidation>>({
     resolver: zodResolver(SignUpFormValidation),
     defaultValues: {
@@ -29,27 +36,31 @@ const SignUpForm = () => {
       acceptTerms: false,
     },
   });
-    
+
   const onSubmit = async (values: z.infer<typeof SignUpFormValidation>) => {
     setIsLoading(true);
     setErrorMessage("");
-    
-    const initialData = {
-        full_name: values.fullName,
-        email: values.email,
-        password: values.password,
-        terms_signed: values.acceptTerms,
-    };
-    
-    sessionStorage.setItem('initialData', JSON.stringify(initialData));
-        
-    router.push('/affiliates/complete-sign-up');
 
+    const initialData = {
+      full_name: values.fullName,
+      email: values.email,
+      password: values.password,
+      terms_signed: values.acceptTerms,
+    };
+
+    sessionStorage.setItem("initialData", JSON.stringify(initialData));
+
+    router.push("/affiliates/complete-sign-up");
   };
 
   return (
     <div className="lg:py-10 w-full">
-      <Form {...form}>
+      <div
+        style={{ textAlign: "left" }}
+        className="sender-form-field"
+        data-sender-form-id="m1rxhrx0av2gormt7lx"
+      />
+      {/* <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
           <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
             <div
@@ -199,7 +210,7 @@ const SignUpForm = () => {
             {errorMessage && <p className="error-message">*{errorMessage}</p>}   
           </div>
         </form>
-      </Form>
+      </Form> */}
     </div>
   );
 };

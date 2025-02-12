@@ -277,7 +277,7 @@ export const testimonialData = [
     quote:
       "Nuxalle is a leading digital transformation company known for its exceptional collaboration. The founder and team showcase outstanding expertise and a steadfast dedication to fulfilling their commitments",
     author: "Mr Divine",
-    company: "CEO Namecoding Technologies LTD ",
+    company: "CEO, Namecoding Technologies LTD ",
     image: "/assets/images/home/Divine.jpg",
   },
 ];

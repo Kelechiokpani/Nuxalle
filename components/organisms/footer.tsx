@@ -92,14 +92,15 @@ export default function Footer() {
                 We&apos;ll send you a news letter per week. No Spam.
               </p>
             </div>
-            <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
+            {/* <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
               <Input
                 type="email"
                 placeholder="Enter your email"
                 className="bg-white border-none h-12 w-full md:w-[262px]"
               />
               <Button label="subscribe" className="w-full md:w-auto" />
-            </div>
+            </div> */}
+            <div className="ml-embedded" data-form="vHYSlI"></div>
           </div>
 
           <div className="flex flex-col md:flex-row justify-between space-y-10 md:space-y-0">

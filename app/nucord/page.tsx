@@ -64,7 +64,7 @@ export default function Page() {
               else.
             </p>
             {/* Email Form */}
-            <form
+            {/* <form
               onSubmit={handleSubmit}
               className="flex flex-col items-center gap-3 w-full max-w-[617px]"
             >
@@ -90,7 +90,8 @@ export default function Page() {
                 <ToastContainer theme="dark" transition={Bounce} />
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
-            </form>
+            </form> */}
+            <div className="ml-embedded" data-form="28CUc9"></div>
           </div>
         </div>
 
