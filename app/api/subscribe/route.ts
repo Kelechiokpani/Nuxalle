@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-
-
 type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge";
 
