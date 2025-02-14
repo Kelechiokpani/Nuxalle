@@ -9,43 +9,49 @@ import avatar from "../../public/assets/GroupAvatar.png";
 import { ToastContainer, toast, Bounce } from "react-toastify";
 import "react-toastify/ReactToastify.css";
 import MailerLiteForm from "@/components/molecules/mailerlite-form";
+import {Input} from "@/components/ui/input";
+import Button from "@/components/atoms/button";
 
 type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge";
 
 export default function Page() {
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const validateEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!validateEmail.test(email)) {
-      setError("Please enter a valid email address");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+
+  const subscribe = async () => {
+    if (!email) {
+      setMessage("Please enter a valid email.");
       return;
     }
-    setError("");
-    setLoading(true);
 
-    try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      if (res.ok) {
-        console.log("You have successfully joined the waitlist!");
-        toast.success("You have successfully joined the waitlist!");
-        setEmail("");
-      } else {
-        console.log("Failed to join the waitlist.");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      toast.error("Failed to join the waitlist.");
-    } finally {
-      setLoading(false);
+    setLoading(true);
+    setMessage("");
+
+    const response = await fetch("/api/waitlist", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+
+    const data = await response.json();
+    setLoading(false);
+
+    if (response.ok) {
+      setSubscribed(true);
+      setMessage("Thank you for joining our waitlist! You're now at the forefront of innovation!!");
+      setEmail("");
+
+      setTimeout(() => {
+        setSubscribed(false);
+        // setEmail("");
+        setMessage("");
+      }, 10000);
+    } else {
+      setMessage(data?.message || "Something went wrong. Please try again.");
     }
   };
 
@@ -64,6 +70,30 @@ export default function Page() {
               new features, exclusive updates, and special offers before anyone
               else.
             </p>
+
+            {message ? (<p className="text-1xl text-white font-bold">{message}</p>): (
+                <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
+                  <Input
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      type="email"
+                      placeholder="Enter your email"
+                      className="bg-white border-none h-12 w-full md:w-[262px]"
+                      disabled={subscribed}
+                  />
+                  <Button
+                      onClick={subscribe}
+                      disabled={loading || subscribed}
+                      label={loading ? "Please wait..." : subscribed ? "Joined Nuxalle!" : "Join Waitlist"}
+                      // className="w-full md:w-auto"
+                      className={`w-full md:w-auto h-12 px-4 rounded ${
+                          loading ? "bg-gray-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"
+                      }`}
+                  />
+                </div>
+            )}
+
             {/* Email Form */}
             {/* <form
               onSubmit={handleSubmit}
@@ -92,7 +122,7 @@ export default function Page() {
               </div>
               {error && <p className="text-red-500 text-sm">{error}</p>}
             </form> */}
-            <MailerLiteForm formId="28CUc9" />
+            {/*<MailerLiteForm formId="28CUc9" />*/}
             {/* <div className="ml-embedded" data-form="28CUc9" />; */}
           </div>
         </div>
