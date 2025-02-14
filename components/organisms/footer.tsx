@@ -1,5 +1,6 @@
+"use client"
 import { icons } from "@/public/assets/icons";
-import React from "react";
+import React, {useState} from "react";
 import Button from "../atoms/button";
 import Logo from "../atoms/logo";
 import Link from "next/link";
@@ -29,7 +30,6 @@ export default function Footer() {
       link: "https://www.instagram.com/nuxalle/",
     },
   ];
-
   const footerLinks = [
     {
       header: "Quick links",
@@ -80,6 +80,45 @@ export default function Footer() {
     },
   ];
 
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [subscribed, setSubscribed] = useState(false);
+
+  const subscribe = async () => {
+    if (!email) {
+      setMessage("Please enter a valid email.");
+      return;
+    }
+
+    setLoading(true);
+    setMessage("");
+
+    const response = await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+
+    const data = await response.json();
+    setLoading(false);
+
+    if (response.ok) {
+      setSubscribed(true);
+      setMessage(data?.message);
+      setEmail("");
+
+      setTimeout(() => {
+        setSubscribed(false);
+        // setEmail("");
+        setMessage("");
+      }, 10000);
+    } else {
+      setMessage(data?.message || "Something went wrong. Please try again.");
+    }
+  };
+
+
   return (
     <div className="bg-dark">
       <div className="container mx-auto px-4">
@@ -93,28 +132,44 @@ export default function Footer() {
                 We&apos;ll send you a news letter per week. No Spam.
               </p>
             </div>
-            {/* <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                className="bg-white border-none h-12 w-full md:w-[262px]"
-              />
-              <Button label="subscribe" className="w-full md:w-auto" />
-            </div> */}
-            <MailerLiteForm formId="vHYSlI" />
+            {message ? (<p className="text-1xl text-white font-bold">{message}</p>): (
+                <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
+                  <Input
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      type="email"
+                      placeholder="Enter your email"
+                      className="bg-white border-none h-12 w-full md:w-[262px]"
+                      disabled={subscribed}
+                  />
+                  <Button
+                      onClick={subscribe}
+                      disabled={loading || subscribed}
+                      label={loading ? "Please wait..." : subscribed ? "Subscribed!" : "Subscribe"}
+                      // className="w-full md:w-auto"
+                      className={`w-full md:w-auto h-12 px-4 rounded ${
+                          loading ? "bg-gray-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"
+                      }`}
+                  />
+                </div>
+            )}
+
+
+            {/*<MailerLiteForm formId="vHYSlI" />*/}
           </div>
 
           <div className="flex flex-col md:flex-row justify-between space-y-10 md:space-y-0">
             <div className="space-y-3">
-              <Logo />
+              <Logo/>
               <p className="text-white font-semibold">
                 Reimagine what is possible
               </p>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-16">
               {footerLinks.map((column, index) => (
-                <div key={index} className="flex flex-col gap-5">
-                  <h1 className="font-bold text-white text-xl capitalize">
+                  <div key={index} className="flex flex-col gap-5">
+                    <h1 className="font-bold text-white text-xl capitalize">
                     {column.header}
                   </h1>
                   <div className="flex flex-col gap-4">
