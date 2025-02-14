@@ -132,6 +132,7 @@ export default function Footer() {
                 We&apos;ll send you a news letter per week. No Spam.
               </p>
             </div>
+
             {message ? (<p className="text-1xl text-white font-bold">{message}</p>): (
                 <div className="flex flex-col md:flex-row gap-4 items-center w-full md:w-auto">
                   <Input

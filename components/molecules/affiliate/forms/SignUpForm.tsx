@@ -1,242 +1,214 @@
 "use client";
-
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
+import { useState } from "react";
+import Image from "next/image";
+import { z } from "zod";
+// import { toFormikValidationSchema } from "zod-formik-adapter";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import Button from "@/components/atoms/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Checkbox } from "@/components/ui/checkbox";
+import { SignUpFormValidation } from "@/lib/validation";
+import Link from "next/link";
+import { CircleArrowLeft, Eye, EyeOff } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {useFormik} from "formik";
 
-// import { useState } from "react";
-// // import Image from "next/image";
-// import { z } from "zod";
-// import { zodResolver } from "@hookform/resolvers/zod";
-// import { useForm } from "react-hook-form";
-// // import Button from "@/components/atoms/button";
-// // import {
-// //   Form,
-// //   FormControl,
-// //   FormField,
-// //   FormItem,
-// //   FormLabel,
-// //   FormMessage,
-// // } from "@/components/ui/form";
-// // import { Input } from "@/components/ui/input";
-// // import { Checkbox } from "@/components/ui/checkbox";
-// // import { SignUpFormValidation } from "@/lib/validation";
-// // import Link from "next/link";
-// // // import { CircleArrowLeft, Eye, EyeOff } from "lucide-react";
-// // import { useRouter } from "next/navigation";
+const SignUpFormSchema = z.object({
+    firstname: z.string().min(2, "First Name is required"),
+    lastname: z.string().min(2, "Last Name is required"),
+    // phone: z.string().min(2, "Phone number is required"),
+    email: z.string().email("Invalid email"),
+    acceptTerms: z.literal(true, {
+        errorMap: () => ({ message: "You must accept the Terms" }),
+    }),
+}) as any;
+
+const validate = (values: any) => {
+    const result = SignUpFormSchema.safeParse(values);
+    if (!result.success) {
+        return result.error.flatten().fieldErrors; // Returns errors in Formik format
+    }
+    return {}; // No errors
+};
 
 const SignUpForm = () => {
-  // const router = useRouter();
-  // // const [showPassword, setShowPassword] = useState(false);
-  // const [isLoading, setIsLoading] = useState(false);
-  // const [errorMessage, setErrorMessage] = useState("");
+    const router = useRouter();
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
 
-  // const form = useForm<z.infer<typeof SignUpFormValidation>>({
-  //   resolver: zodResolver(SignUpFormValidation),
-  //   defaultValues: {
-  //     fullName: "",
-  //     email: "",
-  //     password: "",
-  //     acceptTerms: false,
-  //   },
-  // });
+    const formik = useFormik({
+        initialValues: {
+            firstname: "",
+            lastname: "",
+            email: "",
+            // phone:"",
+            acceptTerms: false,
+        },
+        validate,
+        onSubmit: async (values:any) => {
+            console.log("Submitting Form:", values);
 
-  // const onSubmit = async (values: z.infer<typeof SignUpFormValidation>) => {
-  //   setIsLoading(true);
-  //   setErrorMessage("");
+            setLoading(true);
+            setMessage("");
 
-  //   const initialData = {
-  //     full_name: values.fullName,
-  //     email: values.email,
-  //     password: values.password,
-  //     terms_signed: values.acceptTerms,
-  //   };
+            try {
+                const response = await fetch("/api/affiliate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(values),
+                });
 
-  //   sessionStorage.setItem("initialData", JSON.stringify(initialData));
+                const data = await response.json();
 
-  //   router.push("/affiliates/complete-sign-up");
-  // };
-
-  const formRef = useRef<HTMLDivElement>(null);
-  const pathname = usePathname(); // Detect route changes
-
-  useEffect(() => {
-    const initForm = () => {
-      if ((window as any).SF) {
-        (window as any).SF.loadForm("m1rxhrx0av2gormt7lx"); // Replace with actual form ID
-      } else {
-        console.error("Sender Form script not loaded.");
-      }
-    };
-
-    initForm(); // Run when component mounts and when route changes
-
-    return () => {
-      if (formRef.current) {
-        formRef.current.innerHTML = ""; // Clear form when unmounting
-      }
-    };
-  }, [pathname]); // Re-run when the route changes
+                if (!response.ok) {
+                    console.error("API Error:", data);
+                    setError(data.message || "Failed to register as an affiliate.");
+                } else {
+                    setMessage(data?.message);
+                    console.log(data, "api data")
+                    formik.resetForm()
+                    // sessionStorage.setItem("initialData", JSON.stringify(values));
+                    // router.push("/affiliates/complete-sign-up");
+                }
+            } catch (error) {
+                console.error("Request Failed:", error);
+                setError("Something went wrong. Please try again.");
+            } finally {
+                setLoading(false);
+            }
+        },
+    });
 
   return (
-    <div className="lg:py-10 w-full">
-      <div
-        style={{ textAlign: "left" }}
-        className="sender-form-field"
-        data-sender-form-id="m1rxhrx0av2gormt7lx"
-        ref={formRef}
-      />
-      {/* <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="auth-form">
-          <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
-            <div
-              className="space-x-1.5 flex items-center cursor-pointer"
-              onClick={() => router.back()}
-            >
-              <CircleArrowLeft />
-              <span>Go back</span>
-            </div>
-            <div className="">
-              <p>
-                Have an account?{" "}
-                <Link href={"/sign-in"} className="ml-px text-primary">
-                  Sign In{" "}
-                </Link>
-              </p>
-            </div>
-          </div>
-          <div className="text-primary font-bold text-xl sm:text-3xl my-10 lg:my-16">
-            <h1 className="form-title">Register As An Affiliate</h1>
-          </div>
-
-          <div className="space-y-6 w-full xl:w-4/5">
-            <FormField
-              control={form.control}
-              name="fullName"
-              render={({ field }) => (
-                <FormItem className="">
-                  <div className="">
-                    <FormLabel className="affiliate-form__label">
-                      Full Name
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Your name"
-                        className="affiliate-form__input"
-                        {...field}
-                      />
-                    </FormControl>
+      <div className="lg:py-10 w-full">
+          <div className="auth-form">
+              <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
+                  <div className="space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>
+                      <CircleArrowLeft/>
+                      <span>Go back</span>
                   </div>
-                  <FormMessage className="shad-form-message" />
-                </FormItem>
-              )}
-            />
+                  {/*<p>*/}
+                  {/*    Have an account? <Link href="/sign-in" className="ml-px text-primary">Sign In</Link>*/}
+                  {/*</p>*/}
+              </div>
 
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <div className="">
-                    <FormLabel className="affiliate-form__label">
-                      Email
-                    </FormLabel>
-                    <FormControl>
+              <h1 className="text-primary font-bold text-xl sm:text-3xl my-10 lg:my-16">Register As An Affiliate</h1>
+
+              <div className="space-y-6 w-full xl:w-4/5">
+                  {/* First Name */}
+                  <div>
+                      <label className="affiliate-form__label">First Name</label>
                       <Input
-                        placeholder="Your email"
-                        className="affiliate-form__input"
-                        {...field}
-                      />
-                    </FormControl>
-                  </div>
-                  <FormMessage className="shad-form-message" />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <div className="">
-                    <FormLabel className="affiliate-form__label">
-                      Password
-                    </FormLabel>
-                    <FormControl>
-                      <div className="relative">
-                        <Input
-                          type={!showPassword ? "password" : "text"}
-                          placeholder="Password"
+                          type="text"
+                          name="firstname"
+                          placeholder="Your firstname"
                           className="affiliate-form__input"
-                          {...field}
-                        />
-                        <button
-                          type="button"
-                          className="absolute right-4 top-1/2 -translate-y-1/2"
-                          onClick={() => setShowPassword((prev) => !prev)}
-                        >
-                          {!showPassword ? (
-                            <EyeOff color="#B0B3AD" />
-                          ) : (
-                            <Eye color="#B0B3AD" />
-                          )}
-                        </button>
-                      </div>
-                    </FormControl>
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          value={formik.values.firstname}
+                      />
+                      {formik.errors.firstname && formik.touched.firstname && (
+                          <p className="text-red-500 text-sm">{String(formik.errors.firstname)}</p>
+                      )}
                   </div>
-                  <FormMessage className="shad-form-message" />
-                </FormItem>
-              )}
-            />
 
-            <FormField
-              control={form.control}
-              name="acceptTerms"
-              render={({ field }) => (
-                <FormItem className="flex-1">
-                    <div className="flex flex-row items-center mx-2.5 space-x-2 space-y-0">
-                        <FormControl>
-                            <Checkbox
-                              checked={field.value}
-                              onCheckedChange={field.onChange}
-                              className="affiliate-form__checkbox"
-                            />
-                        </FormControl>
-                        <div className="leading-none">
-                            <FormLabel className="affiliate-form-checkbox__label">
-                              By clicking this box, you accept the Nuxalle Affiliate
-                              program{" "}
-                              <Link href="/privacy-policy" className="text-primary underline">
-                                Terms and Conditions
-                              </Link>
-                            </FormLabel>
-                        </div>
-                    </div>
-                    <FormMessage className="shad-form-message" />
-                </FormItem>
-              )}
-            />
-            
-            <Button
-                className="flex items-center justify-center w-full text-base md:text-xl"
-                type="submit"
-                disabled={isLoading}
-            >
-                <span>Create Account</span>
-                {isLoading && (
-                  <Image
-                    src="/assets/loader.svg"
-                    alt="loader"
-                    width={22}
-                    height={22}
-                    className="ml-2 animate-spin"
-                  />
-                )}
-            </Button>
-            {errorMessage && <p className="error-message">*{errorMessage}</p>}   
+                  {/* Last Name */}
+                  <div>
+                      <label className="affiliate-form__label">Last Name</label>
+                      <Input
+                          type="text"
+                          name="lastname"
+                          placeholder="Your lastname"
+                          className="affiliate-form__input"
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          value={formik.values.lastname}
+                      />
+                      {formik.errors.lastname && formik.touched.lastname && (
+                          <p className="text-red-500 text-sm">{String(formik.errors.lastname)}</p>
+                      )}
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                      <label className="affiliate-form__label">Email</label>
+                      <Input
+                          type="email"
+                          name="email"
+                          placeholder="Your email"
+                          className="affiliate-form__input"
+                          onChange={formik.handleChange}
+                          onBlur={formik.handleBlur}
+                          value={formik.values.email}
+                      />
+                      {formik.errors.email && formik.touched.email && (
+                          <p className="text-red-500 text-sm">{String(formik.errors.email)}</p>
+                      )}
+                  </div>
+
+
+                  {/* Phone Number */}
+                  {/*<div>*/}
+                  {/*    <label className="affiliate-form__label">Phone Number</label>*/}
+                  {/*    <Input*/}
+                  {/*        type="phone"*/}
+                  {/*        name="phone"*/}
+                  {/*        placeholder="Your phone number"*/}
+                  {/*        className="affiliate-form__input"*/}
+                  {/*        onChange={formik.handleChange}*/}
+                  {/*        onBlur={formik.handleBlur}*/}
+                  {/*        value={formik.values.phone}*/}
+                  {/*    />*/}
+                  {/*    {formik.errors.phone && formik.touched.phone && (*/}
+                  {/*        <p className="text-red-500 text-sm">{String(formik.errors.phone)}</p>*/}
+                  {/*    )}*/}
+                  {/*</div>*/}
+
+                  {/* Accept Terms */}
+                  <div className="flex items-center space-x-2">
+                      <Checkbox
+                          checked={formik.values.acceptTerms}
+                          onCheckedChange={(value) => formik.setFieldValue("acceptTerms", value)}
+                      />
+                      <label className="text-sm">
+                          By clicking this box, you accept the{" "}
+                          <Link href="/privacy-policy" className="text-primary underline">Terms and Conditions</Link>
+                      </label>
+                  </div>
+
+                  {formik.errors.acceptTerms && formik.touched.acceptTerms && (
+                      <p className="text-red-500 text-sm">{String(formik.errors.acceptTerms)}</p>
+                  )}
+
+
+                  {/* Submit Button */}
+                  <Button type="submit"
+                          onClick={formik.handleSubmit}
+                          className="w-full text-base md:text-xl flex items-center justify-center"
+                          disabled={loading}>
+                      {loading ? "Please wait..." : "Join Affiliate"}
+                      {loading && <Image src="/assets/loader.svg" alt="Loading..." width={22} height={22}
+                                         className="ml-2 animate-spin"/>}
+                  </Button>
+
+                  {/* Error Message */}
+                  {message && <p className="text-green-600 text-sm mt-2 font-bold">{message}</p>}
+                  {error && <p className="text-red-500 text-sm mt-2 font-bold">{error}</p>}
+              </div>
           </div>
-        </form>
-      </Form> */}
-    </div>
+      </div>
   );
 };
 

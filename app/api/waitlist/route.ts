@@ -30,7 +30,7 @@ export async function POST(req: Request) {
         const data = await response.json();
 
         if (!response.ok) {
-            return NextResponse.json({ message: data.message || "Failed to subscribe" }, { status: response.status });
+            return NextResponse.json({ message: data.message || "Failed to Join Waitlist" }, { status: response.status });
         }
 
         return NextResponse.json({ message: "Thank you for joining our waitlist! You're now at the forefront of innovation!!" }, { status: 200 });
