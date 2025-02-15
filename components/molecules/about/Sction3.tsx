@@ -5,7 +5,7 @@ const Section3 = () => {
     {
       title: "Our Mission",
       content: [
-        "We are on a mission to empower businesses, organizations, and individuals to achieve their full potential with the foremost technologies strategies.",
+        "We are on a mission to empower businesses, organizations, and individuals to achieve their full potential with the foremost technologies and strategies.",
         "We aim  to Invent the future through revolutionary products and solutions that help the businesses of today, become the businesses of tomorrow.",
       ],
       titleColor: "#fff",
