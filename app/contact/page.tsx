@@ -1,29 +1,18 @@
 "use client";
-
 import { z } from "zod";
 import PageLayout from "@/components/layouts/page-layout";
 import { icons } from "@/public/assets/icons";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import Button from "@/components/atoms/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import ContactUsForm from "@/components/molecules/affiliate/forms/ContactUsForm";
 import React from "react";
+
 
 type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge"
 
 const { call, mail, x, facebook, tiktok, instagram, linkedIn } = icons;
+
 
 interface IconTextProps {
   icon: React.ReactNode;
@@ -143,6 +132,8 @@ export default function Page() {
               </div>
             </div>
             <ContactUsForm/>
+
+
             {/*<div className="w-full lg:flex-1 pt-12 px-2 lg:px-10 relative">*/}
             {/*  <Form {...form}>*/}
             {/*    <form onSubmit={form.handleSubmit(onSubmit)}>*/}
