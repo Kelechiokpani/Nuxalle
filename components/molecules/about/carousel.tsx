@@ -89,7 +89,7 @@ const Carousel = () => {
                       {slide.title}
                     </h2>
                     {slide?.content?.map((paragraph, idx: number) => (
-                      <p key={idx} className="text-muted-foreground mb-1">
+                      <p key={idx} className=" mb-1 text-sm lg:text-base font-normal text-[#888888]">
                         {paragraph}
                       </p>
                     ))}
@@ -100,7 +100,7 @@ const Carousel = () => {
                     src={forward}
                     width={30}
                     height={30}
-                    className="mt-5 cursor-pointer"
+                    className="mt-5 text-primary cursor-pointer"
                     alt="forward"
                     onClick={handlePrev}
                   />

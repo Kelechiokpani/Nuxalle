@@ -308,7 +308,7 @@ export const cardData = [
       { text: "create solutions", color: "text-primary" },
       {
         text: " that push boundaries and solve real-world problems.",
-        color: "text-back",
+        color: "text-black",
       },
     ],
   },

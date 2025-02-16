@@ -140,7 +140,7 @@ const TeamMate = () => {
                   {member.fullName}
                 </h1>
               </div>
-              <p className="text-center text-sm">{member.bio}</p>
+              <p className="text-center text-sm lg:text-base font-normal text-[#888888]">{member.bio}</p>
 
               <div className="flex gap-2">
                 <a href={member.link} target="_blank" rel="noopener noreferrer">

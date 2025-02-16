@@ -86,10 +86,10 @@ const ContactUsForm = () => {
         <div className="lg:py-10 w-full p-6 m-6">
             <div className="auth-form">
                 <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
-                    <div className="space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>
-                        <CircleArrowLeft/>
-                        <span>Go back</span>
-                    </div>
+                    {/*<div className="space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>*/}
+                    {/*    <CircleArrowLeft/>*/}
+                    {/*    <span>Go back</span>*/}
+                    {/*</div>*/}
 
                 </div>
 
