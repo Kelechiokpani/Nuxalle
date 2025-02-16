@@ -203,7 +203,7 @@ const SignUpForm = () => {
                                          className="ml-2 animate-spin"/>}
                   </Button>
 
-                  {/* Error Message */}
+                  {/* Error and Message */}
                   {message && <p className="text-green-600 text-sm mt-2 font-bold">{message}</p>}
                   {error && <p className="text-red-500 text-sm mt-2 font-bold">{error}</p>}
               </div>

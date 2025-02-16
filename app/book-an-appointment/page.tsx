@@ -17,16 +17,26 @@ export default function Page() {
         sub_title: "Interact with our team and get a quick response",
       }}
     >
-      <div className="container py-20 space-y-10">
-        <div className="">
-          <InlineWidget url="https://calendly.com/nuxalle-inc/30min" />
+        <div className="container py-20 space-y-10">
+
+
+            {/*<div className="">*/}
+            {/*    <InlineWidget url="https://calendly.com/nuxalle-inc/30min"/>*/}
+            {/*</div>*/}
+
+            <div className="w-full ">
+                <iframe
+                    src="https://calendly.com/nuxalle-inc/30min"
+                    className="w-full  h-[600px]  border-none"
+                    scrolling="yes"
+                ></iframe>
+            </div>
+            <LatestPosts
+                theme="light"
+                dashColor="bg-black"
+                textColor="text-black"
+            />
         </div>
-        <LatestPosts
-          theme="light"
-          dashColor="bg-black"
-          textColor="text-black"
-        />
-      </div>
     </PageLayout>
   );
 }
