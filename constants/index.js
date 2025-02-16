@@ -22,7 +22,7 @@ export const serviceLayerData = {
       icon: "/assets/icons/service/service_cat/service-cat-03.svg",
       title: "Digital Services",
       description:
-        "Our digital services are crafted to elevate your brand and maximize your online presence digital transformation efforts. We provide a comprehensive range of services like digital marketing, experience and interface design, and data analytics. Our approach is results-driven, ensuring that every campaign and project we undertake delivers measurable outcomes and drives business growth.",
+        "Our digital services are crafted to elevate your brand and maximize your online presence and digital transformation efforts. We provide a comprehensive range of services like digital marketing, experience and interface design, and data analytics. Our approach is results-driven, ensuring that every campaign and project we undertake delivers measurable outcomes and drives business growth.",
       link: "/services#digital-services",
     },
   ],

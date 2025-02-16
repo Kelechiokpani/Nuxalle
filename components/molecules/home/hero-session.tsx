@@ -56,7 +56,7 @@ function HeroSession() {
                 className="font-normal sm:text-base text-[#B0B0B0] mb-10"
               >
                 We are a digital transformation company harnessing the power of
-                technology to redefine the way businesses operate.With a
+                technology to redefine the way businesses operate. With a
                 globally distributed team of passionate experts we collaborate
                 closely with clients around the world to tackle real challenges
                 head-on. Our passion lies in developing and offering products
