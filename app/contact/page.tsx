@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import ContactUsForm from "@/components/molecules/affiliate/forms/ContactUsForm";
+import React from "react";
 
 type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge"
@@ -140,138 +142,138 @@ export default function Page() {
                 </a>
               </div>
             </div>
+            <ContactUsForm/>
+            {/*<div className="w-full lg:flex-1 pt-12 px-2 lg:px-10 relative">*/}
+            {/*  <Form {...form}>*/}
+            {/*    <form onSubmit={form.handleSubmit(onSubmit)}>*/}
+            {/*      <div className="flex flex-col sm:flex-row gap-6 mb-10">*/}
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="firstname"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">*/}
+            {/*                First Name*/}
+            {/*              </FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Input*/}
+            {/*                  type="text"*/}
+            {/*                  className="form-input"*/}
+            {/*                  {...field}*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
 
-            <div className="w-full lg:flex-1 pt-12 px-2 lg:px-10 relative">
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
-                  <div className="flex flex-col sm:flex-row gap-6 mb-10">
-                    <FormField
-                      control={form.control}
-                      name="firstname"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">
-                            First Name
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              type="text"
-                              className="form-input"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="lastname"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">*/}
+            {/*                Last Name*/}
+            {/*              </FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Input*/}
+            {/*                  type="text"*/}
+            {/*                  className="form-input"*/}
+            {/*                  {...field}*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
+            {/*      </div>*/}
 
-                    <FormField
-                      control={form.control}
-                      name="lastname"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">
-                            Last Name
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              type="text"
-                              className="form-input"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+            {/*      <div className="flex flex-col sm:flex-row gap-6 mb-10">*/}
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="email"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">Email</FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Input*/}
+            {/*                  type="email"*/}
+            {/*                  className="form-input"*/}
+            {/*                  {...field}*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="phonenumber"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">*/}
+            {/*                Phone Number*/}
+            {/*              </FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Input*/}
+            {/*                  type="text"*/}
+            {/*                  className="form-input"*/}
+            {/*                  {...field}*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
+            {/*      </div>*/}
 
-                  <div className="flex flex-col sm:flex-row gap-6 mb-10">
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">Email</FormLabel>
-                          <FormControl>
-                            <Input
-                              type="email"
-                              className="form-input"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="phonenumber"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">
-                            Phone Number
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              type="text"
-                              className="form-input"
-                              {...field}
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+            {/*      <div className="flex gap-6 mb-10">*/}
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="subject"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">Subject</FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Textarea*/}
+            {/*                  className="form-textarea"*/}
+            {/*                  {...field}*/}
+            {/*                  placeholder="Write your message.."*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
+            {/*      </div>*/}
 
-                  <div className="flex gap-6 mb-10">
-                    <FormField
-                      control={form.control}
-                      name="subject"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">Subject</FormLabel>
-                          <FormControl>
-                            <Textarea
-                              className="form-textarea"
-                              {...field}
-                              placeholder="Write your message.."
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+            {/*      <div className="flex gap-6 mb-10">*/}
+            {/*        <FormField*/}
+            {/*          control={form.control}*/}
+            {/*          name="message"*/}
+            {/*          render={({ field }) => (*/}
+            {/*            <FormItem className="flex-1">*/}
+            {/*              <FormLabel className="form-label">Message</FormLabel>*/}
+            {/*              <FormControl>*/}
+            {/*                <Textarea*/}
+            {/*                  className="form-textarea"*/}
+            {/*                  {...field}*/}
+            {/*                  placeholder="Write your message.."*/}
+            {/*                />*/}
+            {/*              </FormControl>*/}
+            {/*              <FormMessage />*/}
+            {/*            </FormItem>*/}
+            {/*          )}*/}
+            {/*        />*/}
+            {/*      </div>*/}
 
-                  <div className="flex gap-6 mb-10">
-                    <FormField
-                      control={form.control}
-                      name="message"
-                      render={({ field }) => (
-                        <FormItem className="flex-1">
-                          <FormLabel className="form-label">Message</FormLabel>
-                          <FormControl>
-                            <Textarea
-                              className="form-textarea"
-                              {...field}
-                              placeholder="Write your message.."
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-
-                  <div className="inline-flex justify-end w-full mt-6">
-                    <Button label="Send Message" className="lg:h-16" />
-                  </div>
-                  <div className="bg-[url('/assets/letter_send.png')] bg-no-repeat bg-contain bg-bottom h-20 mr-32 sm:mr-16 lg:mr-4 lg:h-32"></div>
-                </form>
-              </Form>
-            </div>
+            {/*      <div className="inline-flex justify-end w-full mt-6">*/}
+            {/*        <Button label="Send Message" className="lg:h-16" />*/}
+            {/*      </div>*/}
+            {/*      <div className="bg-[url('/assets/letter_send.png')] bg-no-repeat bg-contain bg-bottom h-20 mr-32 sm:mr-16 lg:mr-4 lg:h-32"></div>*/}
+            {/*    </form>*/}
+            {/*  </Form>*/}
+            {/*</div>*/}
           </div>
         </div>
       </section>

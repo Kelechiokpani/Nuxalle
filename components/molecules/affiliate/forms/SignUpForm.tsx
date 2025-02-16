@@ -1,21 +1,11 @@
 "use client";
-import { usePathname } from "next/navigation";
 import React, { useEffect, useRef } from "react";
 import { useState } from "react";
 import Image from "next/image";
 import { z } from "zod";
-// import { toFormikValidationSchema } from "zod-formik-adapter";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+
 import Button from "@/components/atoms/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SignUpFormValidation } from "@/lib/validation";
