@@ -83,7 +83,7 @@ const ContactUsForm = () => {
     });
 
     return (
-        <div className="lg:py-10 w-full p-6 m-6">
+        <div className="lg:py-10 w-full p-6 lg:m-6 ">
             <div className="auth-form">
                 <div className="flex justify-between font-semibold text-sm md:text-base text-[#667085]">
                     {/*<div className="space-x-1.5 flex items-center cursor-pointer" onClick={() => router.back()}>*/}
@@ -96,16 +96,15 @@ const ContactUsForm = () => {
                 {/*<h1 className="text-primary font-bold text-xl sm:text-3xl my-6 lg:my-16">Schedule a consultation with Us</h1>*/}
 
                 <div className="space-y-6 w-full mt-6">
-                    {/* First Name */}
-                    <div className="grid grid-cols-2 gap-4">
+                    {/* Name Fields */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label className="affiliate-form__label">First Name</label>
                             <Input
                                 type="text"
                                 name="firstname"
-                                placeholder="firstname"
-                                className="affiliate-form__input "
-                                // className="border-0 border-b-2 border-gray-300 focus:border-black focus:ring-0 focus:outline-none"
+                                placeholder="First Name"
+                                className="affiliate-form__input"
                                 onChange={formik.handleChange}
                                 onBlur={formik.handleBlur}
                                 value={formik.values.firstname}
@@ -115,13 +114,12 @@ const ContactUsForm = () => {
                             )}
                         </div>
 
-                        {/* Last Name */}
                         <div>
                             <label className="affiliate-form__label">Last Name</label>
                             <Input
                                 type="text"
                                 name="lastname"
-                                placeholder="lastname"
+                                placeholder="Last Name"
                                 className="affiliate-form__input"
                                 onChange={formik.handleChange}
                                 onBlur={formik.handleBlur}
@@ -133,14 +131,14 @@ const ContactUsForm = () => {
                         </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                        {/* Email */}
+                    {/* Contact Fields */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label className="affiliate-form__label">Email</label>
                             <Input
                                 type="email"
                                 name="email"
-                                placeholder="email"
+                                placeholder="Email"
                                 className="affiliate-form__input"
                                 onChange={formik.handleChange}
                                 onBlur={formik.handleBlur}
@@ -151,14 +149,12 @@ const ContactUsForm = () => {
                             )}
                         </div>
 
-
-                        {/*Phone Number */}
                         <div>
                             <label className="affiliate-form__label">Phone Number</label>
                             <Input
-                                type="phone"
+                                type="tel"
                                 name="phone"
-                                placeholder="phone number"
+                                placeholder="Phone Number"
                                 className="affiliate-form__input"
                                 onChange={formik.handleChange}
                                 onBlur={formik.handleBlur}
@@ -170,14 +166,13 @@ const ContactUsForm = () => {
                         </div>
                     </div>
 
-                    {/* subject */}
-
+                    {/* Subject */}
                     <div>
                         <label className="affiliate-form__label">Subject</label>
                         <Input
                             type="text"
                             name="subject"
-                            placeholder="subject"
+                            placeholder="Subject"
                             className="affiliate-form__input"
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -188,13 +183,13 @@ const ContactUsForm = () => {
                         )}
                     </div>
 
-                    {/* message */}
+                    {/* Message */}
                     <div>
-                        <label className="affiliate-form__label"> Message </label>
+                        <label className="affiliate-form__label">Message</label>
                         <Textarea
                             rows={5}
                             name="message"
-                            placeholder=" message"
+                            placeholder="Your Message..."
                             className="affiliate-form__input"
                             onChange={formik.handleChange}
                             onBlur={formik.handleBlur}
@@ -205,23 +200,32 @@ const ContactUsForm = () => {
                         )}
                     </div>
 
-
                     {/* Submit Button */}
                     <div className="flex justify-end">
-                        <Button type="submit"
-                                onClick={formik.handleSubmit}
-                                className="w-3rem text-base md:text-sm flex items-center justify-center"
-                                disabled={loading}>
-                            {loading ? "Please wait..." : "send message"}
-                            {loading && <Image src="/assets/loader.svg" alt="Loading..." width={22} height={22}
-                                               className="ml-2 animate-spin"/>}
+                        <Button
+                            type="submit"
+                            onClick={formik.handleSubmit}
+                            className="w-full sm:w-auto text-base md:text-sm flex items-center justify-center"
+                            disabled={loading}
+                        >
+                            {loading ? "Please wait..." : "Send Message"}
+                            {loading && (
+                                <Image
+                                    src="/assets/loader.svg"
+                                    alt="Loading..."
+                                    width={22}
+                                    height={22}
+                                    className="ml-2 animate-spin"
+                                />
+                            )}
                         </Button>
                     </div>
 
-                    {/* Error and Message */}
+                    {/* Success/Error Messages */}
                     {message && <p className="text-green-600 text-sm mt-2 font-bold">{message}</p>}
                     {error && <p className="text-red-500 text-sm mt-2 font-bold">{error}</p>}
                 </div>
+
             </div>
         </div>
     );
