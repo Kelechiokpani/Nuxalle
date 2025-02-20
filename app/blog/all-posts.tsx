@@ -72,6 +72,7 @@ function AllPosts() {
             )}
         </div>
 
+
         <div className="flex justify-center">
           <Pagination
             count={getTotalPages}
