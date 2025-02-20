@@ -6,6 +6,11 @@ import OurOffer from "@/components/molecules/affiliate/OurOffer";
 import Feedback from "@/components/molecules/affiliate/Feedback";
 import Counter from "@/components/molecules/affiliate/Counter";
 
+
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
+
 export default function Page() {
   return (
     <SiteLayout>

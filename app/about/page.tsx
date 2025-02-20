@@ -10,6 +10,11 @@ import FlippingMultiplecard from "@/components/molecules/about/FlippingMultiplec
 import Section5 from "@/components/molecules/about/Sction5";
 import Carousel from "@/components/molecules/about/carousel";
 
+
+type Runtime = "nodejs" | "edge";
+export const runtime: Runtime = "edge";
+
+
 export default function Page() {
   return (
     <PageLayout
