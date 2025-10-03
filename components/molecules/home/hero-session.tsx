@@ -25,6 +25,7 @@ function HeroSession() {
               >
                 Welcome to Nuxalle
               </motion.h2>
+
               <motion.h1
                 initial={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
@@ -135,6 +136,7 @@ function HeroSession() {
                     </h2>
                   </div>
                 </motion.div>
+
               </motion.div>
             </div>
           </div>

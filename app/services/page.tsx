@@ -6,7 +6,6 @@ import PageLayout from "@/components/layouts/page-layout";
 import ServiceCard from "@/components/atoms/ServiceCard";
 import { serviceLayerData, contentBlocks } from "@/constants";
 import { HeadingComponent } from "@/components/molecules/HeadingComponent";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
@@ -38,7 +37,9 @@ type Runtime = "nodejs" | "edge";
 export const runtime: Runtime = "edge";
 
 export default function Page() {
+
   const ServiceBlock = ({ title, subtitle, data, id }: SectionProps) => {
+
     const swiperRef = useRef<SwiperType | null>(null);
 
     return (
